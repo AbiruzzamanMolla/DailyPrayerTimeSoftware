@@ -272,6 +272,14 @@
                     </StackPanel>
                 </Border>
 
+                <!-- Weekly summary in words (Weekly tab), built from the tracker numbers -->
+                <Border x:Name="WeekSummaryCard" Style="{StaticResource GlassCard}" Background="{DynamicResource ThemeCardBackgroundBrush}" Padding="20" Margin="0,10,0,0" Visibility="Collapsed">
+                    <StackPanel>
+                        <TextBlock Text="{DynamicResource Wk_Title}" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.7" FontSize="10" FontWeight="Bold" Margin="0,0,0,8"/>
+                        <TextBlock x:Name="WeekSummaryText" Foreground="{DynamicResource ThemeTextBrush}" FontSize="13" TextWrapping="Wrap" LineHeight="20"/>
+                    </StackPanel>
+                </Border>
+
                 <!-- Daily View Content -->
                 <StackPanel x:Name="DailySection">
                     <!-- Daily Prayers Grid -->

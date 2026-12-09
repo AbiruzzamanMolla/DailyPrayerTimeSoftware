@@ -390,6 +390,9 @@ namespace DailyPrayerTime.Native
 
                 UpdateQadhaSummary();
 
+                if (WeekSummaryCard != null)
+                    WeekSummaryCard.Visibility = tabName == "TabWeekly" ? Visibility.Visible : Visibility.Collapsed;
+
                 switch (tabName)
                 {
                     case "TabDaily":
@@ -408,6 +411,7 @@ namespace DailyPrayerTime.Native
                         HistoryList.Visibility = Visibility.Visible;
                         LoadWeeklyHistory();
                         UpdateAggregateProgress(7);
+                        UpdateWeekSummary();
                         break;
                     case "TabMonthly":
                         OverallProgressTitle.Text = LocalizationManager.Instance.GetString("Tracker_MonthlyCompletion");
@@ -425,6 +429,13 @@ namespace DailyPrayerTime.Native
                         break;
                 }
             }
+        }
+
+        /// <summary>Weekly summary card: the week's tracker numbers in plain sentences.</summary>
+        private void UpdateWeekSummary()
+        {
+            var stats = WeeklySummaryService.Compute(DateTime.Today, IsPrayerEnded);
+            WeekSummaryText.Text = WeeklySummaryService.Text(stats);
         }
 
         private void UpdateAggregateProgress(int days)

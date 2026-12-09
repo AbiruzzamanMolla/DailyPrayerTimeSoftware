@@ -27,7 +27,7 @@
       "items": [
         { "term": "Amalan harian", "text": "Centang salat fardu, sunah, witir, dan nafilah serta zikir pagi dan petang. Salat fardu yang belum dicentang setelah waktunya habis dihitung terlewat (qada)." },
         { "term": "Popup", "text": "Setelah jamaah, aplikasi menanyakan bagian salat yang sudah Anda kerjakan, dan pada malam hari menampilkan ringkasan singkat. Pilih Nanti untuk melewati tanpa menyimpan." },
-        { "term": "Mingguan, bulanan, dan tahunan", "text": "Lihat perkembangan Anda dari waktu ke waktu. Tombol Kartu membuat gambar ringkasan bulanan yang bisa dibagikan." },
+        { "term": "Mingguan, bulanan, dan tahunan", "text": "Lihat perkembangan Anda dari waktu ke waktu. Tombol Kartu membuat gambar ringkasan bulanan yang bisa dibagikan. Tab Mingguan juga merangkum pekan dalam beberapa kalimat: salat wajib yang ditunaikan, hari dengan kelima salat, salat yang paling sering terlewat, dan perbandingan dengan hari yang sama pekan lalu." },
         { "term": "Cadangan dan sinkronisasi", "text": "Ekspor atau pulihkan data, jadwalkan cadangan otomatis, atau masuk dengan Google untuk menyinkronkan data pelacak, tasbih, Ramadan, dan siklus." },
         { "term": "Papan peringkat", "text": "Opsional dan nonaktif secara bawaan. Jika ikut, total bulanan Anda tampil dengan nama Anda atau secara anonim." }
       ]

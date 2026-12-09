@@ -27,7 +27,7 @@
       "items": [
         { "term": "Daily deeds", "text": "Tick the fard, sunnah, witr and nafl prayers and your morning and evening adhkar. A fard prayer left unticked after its time ends is counted as missed (qadha)." },
         { "term": "Popups", "text": "After jamaat the app asks which parts of the prayer you completed, and at night it shows a short summary of the day. Choose Later to skip without saving." },
-        { "term": "Weekly, monthly and yearly", "text": "See your progress over time. The Card button creates a shareable image of your monthly summary." },
+        { "term": "Weekly, monthly and yearly", "text": "See your progress over time. The Card button creates a shareable image of your monthly summary. The Weekly tab also sums up the week in a few sentences: obligatory prayers prayed, days with all five, the prayer missed most, and a comparison with the same days last week." },
         { "term": "Backup and cloud sync", "text": "Export or restore your data, schedule automatic backups, or sign in with Google to sync your tracker, tasbih, Ramadan and cycle data." },
         { "term": "Leaderboard", "text": "Optional and off by default. If you join, your monthly totals are shown with your name or anonymously." }
       ]

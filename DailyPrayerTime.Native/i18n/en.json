@@ -853,5 +853,20 @@
   "Ask_Error": "Something went wrong while searching. Please try again.",
   "Ask_KindQuran": "Quran",
   "Ask_KindHadith": "Hadith",
-  "Ask_Open": "Open in Library"
+  "Ask_Open": "Open in Library",
+  "Wk_Title": "This week in words",
+  "Wk_Empty": "Nothing has been tracked this week yet.",
+  "Wk_FardFmt": "This week you prayed {0} of {1} obligatory prayers.",
+  "Wk_FullDaysFmt": "Days with all five prayed: {0}.",
+  "Wk_MissedFmt": "Missed most often: {0} ({1}×).",
+  "Wk_MoreFmt": "That is {0} more than on the same days last week.",
+  "Wk_FewerFmt": "That is {0} fewer than on the same days last week.",
+  "Wk_Same": "That is the same as on the same days last week.",
+  "Wk_SunnahFmt": "sunnah prayers {0}",
+  "Wk_TahajjudFmt": "tahajjud days {0}",
+  "Wk_AdhkarFmt": "adhkar days {0}",
+  "Wk_FastFmt": "fasting days {0}",
+  "Wk_TasbihFmt": "tasbih {0}",
+  "Wk_AlsoFmt": "Also: {0}.",
+  "Wk_ListSep": ", "
 }

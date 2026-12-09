@@ -853,5 +853,20 @@
   "Ask_Error": "Terjadi kesalahan saat mencari. Silakan coba lagi.",
   "Ask_KindQuran": "Al-Qur'an",
   "Ask_KindHadith": "Hadis",
-  "Ask_Open": "Buka di Pustaka"
+  "Ask_Open": "Buka di Pustaka",
+  "Wk_Title": "Pekan ini dalam kata-kata",
+  "Wk_Empty": "Belum ada yang dicatat pekan ini.",
+  "Wk_FardFmt": "Pekan ini Anda menunaikan {0} dari {1} salat wajib.",
+  "Wk_FullDaysFmt": "Pada {0} hari Anda menunaikan kelima salat.",
+  "Wk_MissedFmt": "Yang paling sering terlewat: {0} ({1} kali).",
+  "Wk_MoreFmt": "Itu {0} lebih banyak dari hari yang sama pekan lalu.",
+  "Wk_FewerFmt": "Itu {0} lebih sedikit dari hari yang sama pekan lalu.",
+  "Wk_Same": "Sama dengan hari yang sama pekan lalu.",
+  "Wk_SunnahFmt": "{0} salat sunah",
+  "Wk_TahajjudFmt": "tahajud pada {0} hari",
+  "Wk_AdhkarFmt": "zikir pada {0} hari",
+  "Wk_FastFmt": "{0} hari puasa",
+  "Wk_TasbihFmt": "{0} tasbih",
+  "Wk_AlsoFmt": "Juga: {0}.",
+  "Wk_ListSep": ", "
 }
