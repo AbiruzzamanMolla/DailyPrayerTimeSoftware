@@ -189,7 +189,7 @@ namespace DailyPrayerTime.Native
 
                 var dayLabel = new System.Windows.Controls.TextBlock
                 {
-                    Text = $"Day {d}:",
+                    Text = string.Format(LocalizationManager.Instance.GetString("Ram_DayFmt"), d),
                     Foreground = System.Windows.Media.Brushes.White,
                     Opacity = 0.4,
                     FontSize = 10,

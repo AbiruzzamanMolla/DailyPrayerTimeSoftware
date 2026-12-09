@@ -318,6 +318,7 @@ namespace DailyPrayerTime.Native
         {
             Loaded += (s, e) =>
             {
+                UpdatePlayButtonUI(); // localized Play label
                 var win = System.Windows.Window.GetWindow(this);
                 if (win != null)
                     win.KeyDown += Window_KeyDown;
@@ -542,13 +543,13 @@ namespace DailyPrayerTime.Native
             if (PlayPauseText == null || PlayPauseButton == null) return;
             if (_isAutoPlaying)
             {
-                PlayPauseText.Text = "⏸ Pause";
+                PlayPauseText.Text = "⏸ " + LocalizationManager.Instance.GetString("Tasbih_Pause");
                 PlayPauseButton.Background = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(239, 68, 68));
             }
             else
             {
-                PlayPauseText.Text = "▶ Play";
-                PlayPauseButton.Background = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(16, 185, 129));
+                PlayPauseText.Text = "▶ " + LocalizationManager.Instance.GetString("Tasbih_Play");
+                PlayPauseButton.SetResourceReference(System.Windows.Controls.Border.BackgroundProperty, "ThemeButtonBgBrush");
             }
         }
     }

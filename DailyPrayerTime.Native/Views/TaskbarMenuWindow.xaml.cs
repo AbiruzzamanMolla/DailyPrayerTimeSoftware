@@ -344,13 +344,13 @@ namespace DailyPrayerTime.Native.Views
         {
             if (SettingsManager.Current.DndModeEnabled)
             {
-                DndIcon.Text = "🔇";
+                DndIcon.Data = System.Windows.Media.Geometry.Parse("M4 10v4h4l5 4V6L8 10z M16 9l5 6 M21 9l-5 6");
                 DndText.Opacity = 1.0;
                 DndText.Foreground = (Brush)Application.Current.Resources["ThemeSecondaryBrush"];
             }
             else
             {
-                DndIcon.Text = "🔊";
+                DndIcon.Data = System.Windows.Media.Geometry.Parse("M4 10v4h4l5 4V6L8 10z M16 9a4 4 0 0 1 0 6 M18.5 6.5a7.5 7.5 0 0 1 0 11");
                 DndText.Opacity = 0.75;
                 DndText.Foreground = Brushes.White;
             }

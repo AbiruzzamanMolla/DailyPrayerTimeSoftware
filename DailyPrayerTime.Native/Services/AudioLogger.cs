@@ -12,6 +12,14 @@ namespace DailyPrayerTime.Native
         {
             string appData = StorageService.GetAppDataPath();
             LogFile = Path.Combine(appData, "audio_log.txt");
+            // Keep the log small: roll over once it passes 1 MB.
+            try
+            {
+                var info = new FileInfo(LogFile);
+                if (info.Exists && info.Length > 1024 * 1024)
+                    File.Move(LogFile, LogFile + ".old", overwrite: true);
+            }
+            catch { }
         }
 
         public static void Log(string message)

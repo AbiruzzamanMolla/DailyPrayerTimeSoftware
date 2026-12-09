@@ -5,6 +5,41 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- **Islamic Calendar Tab**: New seventh bottom tab with a month grid showing Gregorian, Hijri (Umm al-Qura plus the user's Hijri adjustment) and Bangla dates (revised Bangladesh calendar: 1 Boishakh = 14 April, Falgun 30 days in leap years). Lists Islamic events for the month and the next five upcoming events; night observances are marked on the evening they begin. Bangla dates can be hidden. Week starts on Saturday for Bangla and Arabic.
+- **Library Tab (Quran, Hadith, Adhkar)**: New eighth bottom tab with three offline sections, using content provided free by [QuranEnc.com](https://quranenc.com), [HadeethEnc.com](https://hadeethenc.com) and [IslamHouse.com](https://islamhouse.com) and shown unchanged with source and version:
+  - **Quran**: Uthmani Arabic text for all 114 surahs with translations in Bangla (Rowwad), English (Saheeh International / Noor), Hindi, Indonesian, Malayalam, Tamil and Telugu, plus translator footnotes. Surah names in every UI language. Remembers the last surah and chosen translation; "Arabic only" mode.
+  - **Hadith**: Full HadeethEnc library in Bangla and English (other languages fall back to English) with Arabic text, grade, source, explanation and lessons; category tree and search.
+  - **Adhkar**: Dhikr and dua hadith (morning/evening, after salah, sleep, travel, home, masjid, hardship) in all app languages.
+- **Hadith of the Day**: A short hadith on the Home tab, changing daily; opens in the Library. Can be turned off in Settings.
+- **Content Sources Card**: Settings › Support lists QuranEnc, HadeethEnc and IslamHouse.
+- **Content Fetch Tool**: `tools/content/fetch_content.py` downloads the bundled content into `Assets/Content`; `check` mode reports outdated translations before a release.
+- **Leaderboard Opt-In**: New "Show me on the global leaderboard" setting. New installs start opted out, so monthly statistics are only published after the user turns it on; existing users stay on the board. Opting out removes the current month's entry.
+
+### Changed
+
+- **Library Redesign**: Quran opens on a searchable surah index (name or number, verse counts, Arabic names) with a "Continue reading" card that returns to the last surah and verse. The reader has a header with previous/next surah, text-size control, per-verse copy (with reference) and footnote toggle, and hairline-separated verses instead of boxed cards. Hadith and Adhkar get a search field with a clear button, topic chips (sub-topics in a dropdown), a result count, a two-line preview on each card, and copy / open-on-HadeethEnc actions.
+- **Emoji Removed From the Interface**: Settings tabs, section titles, help bullets, Tasbih, Tracker, Cycle, Leaderboard, taskbar menu, update banner, sign-in and card-export windows now use the line icon set or plain text. Decorative emoji were removed from translations.
+- **Deed and Daily Summary Popups**: Localized in all eight languages, sentence-case titles instead of yellow capitals, a "Later" button (also Esc) that closes without saving, and prayer names in the UI language. Empty rows (no deeds) are hidden.
+- **Home Layout**: Content is aligned to the top instead of being vertically centred, removing the empty band above the hero card (Zen mode still centres).
+- **Full Localization Pass**: Settings (Leaderboard, Cycle, Cloud sync, theme presets, logs), Tasbih, Tracker, Cycle, Leaderboard, sign-in window, the home prayer grid and tracker, sync/status messages and Ramadan day labels now follow the UI language instead of showing English. Deed checkboxes ("4 Sunnah", "Morning adhkar", ...) display translated while stored tracker data stays unchanged. Tracker and highlight dates use the UI language's month and Hijri names.
+- **Shorter Countdown Units**: Bangla, Hindi, Malayalam, Tamil, Telugu and Indonesian use short unit forms (e.g. `0ঘ 45মি 26সে`), so the hero countdown no longer gets clipped; previous values were transliterated English letters or full words.
+
+### Fixed
+
+- **Tomorrow's Prayer Times**: Next Fajr, Isha's end, Tahajjud and the night-third were calculated with the Muslim World League method regardless of the selected method, Asr school, Aladhan API or manual angles. Tomorrow now uses the same source and settings as today.
+- **App Left Running Overnight**: Prayer times and the deed tracker were only refreshed at Fajr, so the Suhur alarm compared against yesterday's time and never fired, and early deed popups wrote to yesterday's file. Both now roll over at midnight. Repeated refresh calls while an API request is in flight are skipped.
+- **Adhan Alarm**: Each prayer is checked on its own, so an alarm whose trigger falls before the prayer's start time (e.g. Fajr jamaat shortly after Fajr begins) still fires. The Tahajjud Adhan now honours the Adhan volume.
+- **Log Growth**: `audio_log.txt` gained a "skipped" line every second (7 MB observed). Per-second skip messages were removed and the log rolls over at 1 MB.
+- **Notifications**: A failing Windows toast no longer interrupts the timer; the "ending soon" warning is no longer sent for sunrise and respects the per-prayer reminder setting.
+- **Missing Translations**: Suhur/Iftar popups showed `Label_EndsAt` / `Label_BeginsAt`; Dhikr, Durood, DND, tray, overlay, jamaat-reminder mode and update strings were missing in Arabic, Hindi, Indonesian, Malayalam, Tamil and Telugu (two overlay strings in Bangla). All eight languages now have the same key set.
+- **Telugu Duas**: Transliterations, names and parts of translations were written in Devanagari (Hindi script); they are now in Telugu script.
+- **Jumu'ah Missed-Prayer Count**: The tracker compared the display name `JUMU'AH` against `JUMUAH`, so a missed Jumu'ah was never counted. Logic now uses the prayer key.
+- **Theme Preset Reset on Save**: Opening Settings selected the stored preset and overwrote custom colors (a rose theme turned green after Save). The preset now reflects the actual colors, or "Custom".
+
 ## [2.11.0] - 2026-11-16
 
 ### Added

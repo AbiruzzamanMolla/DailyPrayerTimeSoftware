@@ -39,7 +39,7 @@ namespace DailyPrayerTime.Native.Views
             switch (info.Status)
             {
                 case CycleStatus.Hayd:
-                    StatusEmoji.Text = "🔴";
+                    StatusEmoji.Text = "●"; StatusEmoji.Foreground = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(0xEF, 0x44, 0x44));
                     StatusText.Text = LocalizationManager.Instance.GetString("Cycle_Hayd") ?? "Menstruation (Hayd)";
                     StatusDetail.Text = info.PeriodDayNumber > 0
                         ? string.Format(LocalizationManager.Instance.GetString("Cycle_DayOfPeriod") ?? "Day {0}", info.PeriodDayNumber)
@@ -47,7 +47,7 @@ namespace DailyPrayerTime.Native.Views
                     StatusPrediction.Text = "";
                     break;
                 case CycleStatus.Tuhr:
-                    StatusEmoji.Text = "🟢";
+                    StatusEmoji.Text = "●"; StatusEmoji.Foreground = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(0x22, 0xC5, 0x5E));
                     StatusText.Text = LocalizationManager.Instance.GetString("Cycle_Tuhr") ?? "Pure (Tuhur)";
                     int safeDays = _cycleService.GetDaysUntilNextPeriod();
                     StatusDetail.Text = safeDays >= 0
@@ -58,15 +58,15 @@ namespace DailyPrayerTime.Native.Views
                         : "";
                     break;
                 case CycleStatus.Istihadah:
-                    StatusEmoji.Text = "🟡";
+                    StatusEmoji.Text = "●"; StatusEmoji.Foreground = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(0xEA, 0xB3, 0x08));
                     StatusText.Text = LocalizationManager.Instance.GetString("Cycle_Istihadah") ?? "Irregular Bleeding";
-                    StatusDetail.Text = "Consult a scholar for specific rulings";
+                    StatusDetail.Text = LocalizationManager.Instance.GetString("Cyc_ConsultScholar");
                     StatusPrediction.Text = "";
                     break;
                 default:
-                    StatusEmoji.Text = "⚪";
+                    StatusEmoji.Text = "●"; StatusEmoji.Foreground = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(0x9C, 0xA3, 0xAF));
                     StatusText.Text = LocalizationManager.Instance.GetString("Cycle_Unknown") ?? "No data";
-                    StatusDetail.Text = "Tap 'Start Period' to begin tracking";
+                    StatusDetail.Text = LocalizationManager.Instance.GetString("Cyc_TapStart");
                     StatusPrediction.Text = "";
                     break;
             }

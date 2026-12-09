@@ -130,6 +130,7 @@ namespace DailyPrayerTime.Native.Services
         public async Task PushMyStatsAsync()
         {
             if (!AuthService.Instance.IsSignedIn) return;
+            if (SettingsManager.Current.LeaderboardParticipate != true) return;
 
             try
             {
@@ -222,6 +223,38 @@ namespace DailyPrayerTime.Native.Services
                 Debug.WriteLine(errorLog);
                 AppLogger.Log(errorLog + Environment.NewLine + ex.StackTrace);
             }
+        }
+
+        /// <summary>
+        /// Opt in to or out of the public leaderboard. Opting out removes the
+        /// user's current-month entry from Firestore; Hall of Fame records are kept.
+        /// </summary>
+        public async Task SetParticipationAsync(bool participate)
+        {
+            SettingsManager.Current.LeaderboardParticipate = participate;
+            SettingsManager.Save();
+
+            if (AuthService.Instance.IsSignedIn)
+            {
+                if (participate)
+                {
+                    await PushMyStatsAsync();
+                }
+                else
+                {
+                    try
+                    {
+                        await FirestoreRestHelper.DeleteDocumentAsync("leaderboard", AuthService.Instance.Uid!);
+                    }
+                    catch (Exception ex)
+                    {
+                        AppLogger.Log($"Failed to remove leaderboard entry: {ex.Message}");
+                    }
+                }
+            }
+
+            _cachedEntries.Clear(); // Force refresh
+            await GetLeaderboardAsync();
         }
 
         public async Task ToggleAnonymousAsync(bool anonymous)

@@ -18,7 +18,7 @@
             </Grid.RowDefinitions>
 
             <StackPanel Grid.Row="0" HorizontalAlignment="Center" Margin="0,10,0,15">
-                <TextBlock Text="☁" FontSize="32" HorizontalAlignment="Center" Margin="0,0,0,8"/>
+                <Path Data="M7 18h10a4 4 0 0 0 0-8a6 6 0 0 0-11.5 1.5A3.3 3.3 0 0 0 7 18z" Width="30" Height="30" Stretch="Uniform" StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Stroke="{DynamicResource ThemeTextBrush}" HorizontalAlignment="Center" Margin="0,0,0,8"/>
                 <TextBlock Text="{DynamicResource Cycle_CloudSync}" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource ThemeTextBrush}" HorizontalAlignment="Center"/>
                 <TextBlock Text="{DynamicResource Cycle_SyncEnabled}" FontSize="11" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.6" HorizontalAlignment="Center" Margin="0,4,0,0" TextWrapping="Wrap" TextAlignment="Center" MaxWidth="280"/>
             </StackPanel>
@@ -32,7 +32,7 @@
                     </Button.Resources>
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
                         <TextBlock Text="G" FontWeight="Bold" FontSize="16" VerticalAlignment="Center" Margin="0,0,10,0"/>
-                        <TextBlock Text="Sign in with Google" VerticalAlignment="Center"/>
+                        <TextBlock Text="{DynamicResource S_SignInGoogle}" VerticalAlignment="Center"/>
                     </StackPanel>
                 </Button>
                 <TextBlock x:Name="ErrorText" Foreground="{DynamicResource ThemeWarningBrush}" FontSize="10" HorizontalAlignment="Center" TextWrapping="Wrap" Visibility="Collapsed" Margin="0,4,0,0"/>

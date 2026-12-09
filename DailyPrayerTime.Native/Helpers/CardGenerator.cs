@@ -18,7 +18,7 @@ namespace DailyPrayerTime.Native.Helpers
         public static string GenerateMonthlyCard(DailyDeeds deeds, int totalPrayersCompleted, int totalDaysTracked, double completionRate, int daysInMonth, int totalAdhkarCompleted, int totalNafalCompleted, int totalTasbihCount, System.Collections.Generic.Dictionary<string, int> monthlyPrayerStats)
         {
             string monthName = DateTime.ParseExact(deeds.Date.Substring(0, 7) + "-01", "yyyy-MM-dd", null).ToString("MMMM yyyy");
-            string fastingText = deeds.Sawm ? "🌙 Fasting: Completed" : "🌙 Fasting: Not Tracked";
+            string fastingText = deeds.Sawm ? "Fasting: Completed" : "Fasting: Not Tracked";
             return GenerateCard(
                 false,
                 monthName.ToUpper(),
@@ -152,10 +152,14 @@ namespace DailyPrayerTime.Native.Helpers
                 HorizontalAlignment = HorizontalAlignment.Center,
                 Margin = new Thickness(0, 0, 0, 20)
             };
-            iconBorder.Child = new TextBlock
+            iconBorder.Child = new System.Windows.Shapes.Path
             {
-                Text = "🕌",
-                FontSize = 48,
+                Data = Geometry.Parse("M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"),
+                Stroke = new SolidColorBrush(Color.FromRgb(0x10, 0xB9, 0x81)),
+                StrokeThickness = 1.8,
+                Stretch = Stretch.Uniform,
+                Width = 44,
+                Height = 44,
                 HorizontalAlignment = HorizontalAlignment.Center,
                 VerticalAlignment = VerticalAlignment.Center
             };
@@ -243,9 +247,9 @@ namespace DailyPrayerTime.Native.Helpers
             statsGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
             statsGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
 
-            statsGrid.Children.Add(CreateStatCard("📿", totalPrayersCompleted.ToString(), "Prayers", 0));
-            statsGrid.Children.Add(CreateStatCard("📅", totalDaysTracked.ToString(), "Days Tracked", 1));
-            statsGrid.Children.Add(CreateStatCard("📊", daysInPeriod.ToString(), isWeekly ? "Days in Week" : "Days in Month", 2));
+            statsGrid.Children.Add(CreateStatCard("", totalPrayersCompleted.ToString(), "Prayers", 0));
+            statsGrid.Children.Add(CreateStatCard("", totalDaysTracked.ToString(), "Days Tracked", 1));
+            statsGrid.Children.Add(CreateStatCard("", daysInPeriod.ToString(), isWeekly ? "Days in Week" : "Days in Month", 2));
 
             statsStack.Children.Add(statsGrid);
 
@@ -258,9 +262,9 @@ namespace DailyPrayerTime.Native.Helpers
             statsGrid2.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
             statsGrid2.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
 
-            statsGrid2.Children.Add(CreateStatCard("📖", totalAdhkarCompleted.ToString(), "Adhkar", 0));
-            statsGrid2.Children.Add(CreateStatCard("🌙", totalNafalCompleted.ToString(), "Nafal", 1));
-            statsGrid2.Children.Add(CreateStatCard("🕌", totalTasbihCount.ToString(), "Tasbih", 2));
+            statsGrid2.Children.Add(CreateStatCard("", totalAdhkarCompleted.ToString(), "Adhkar", 0));
+            statsGrid2.Children.Add(CreateStatCard("", totalNafalCompleted.ToString(), "Nafal", 1));
+            statsGrid2.Children.Add(CreateStatCard("", totalTasbihCount.ToString(), "Tasbih", 2));
 
             statsStack.Children.Add(statsGrid2);
 
@@ -389,12 +393,15 @@ namespace DailyPrayerTime.Native.Helpers
             {
                 HorizontalAlignment = HorizontalAlignment.Center
             };
-            stack.Children.Add(new TextBlock
+            if (!string.IsNullOrEmpty(emoji))
             {
-                Text = emoji,
-                FontSize = 36,
-                HorizontalAlignment = HorizontalAlignment.Center
-            });
+                stack.Children.Add(new TextBlock
+                {
+                    Text = emoji,
+                    FontSize = 36,
+                    HorizontalAlignment = HorizontalAlignment.Center
+                });
+            }
             stack.Children.Add(new TextBlock
             {
                 Text = value,

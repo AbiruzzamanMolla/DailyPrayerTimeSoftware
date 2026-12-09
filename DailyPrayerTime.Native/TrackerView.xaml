@@ -107,12 +107,12 @@
                 <Border Style="{StaticResource GlassCard}" Padding="12,8" Margin="0,0,0,15" Background="#20111827">
                     <Grid>
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                            <TextBlock Text="NOW:" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.6" FontSize="9" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                            <TextBlock Text="{DynamicResource Trk_Now}" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.6" FontSize="9" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,8,0"/>
                             <TextBlock x:Name="MiniPrayerName" Text="DHUHR" Foreground="{DynamicResource ThemeSecondaryBrush}" FontSize="11" FontWeight="Bold" VerticalAlignment="Center"/>
                         </StackPanel>
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                              <TextBlock x:Name="MiniCountdown" Text="01:23:45" Foreground="{DynamicResource ThemeTextBrush}" FontSize="11" FontWeight="SemiBold" VerticalAlignment="Center"/>
-                             <TextBlock Text="LEFT" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.5" FontSize="9" VerticalAlignment="Center" Margin="5,0,0,0"/>
+                             <TextBlock Text="{DynamicResource Trk_Left}" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.5" FontSize="9" VerticalAlignment="Center" Margin="5,0,0,0"/>
                         </StackPanel>
                     </Grid>
                 </Border>
@@ -120,20 +120,20 @@
                 <!-- Page Header -->
                 <Grid Margin="0,0,0,20">
                     <StackPanel>
-                        <TextBlock Text="Divine Tracker" Foreground="{DynamicResource ThemeTextBrush}" FontSize="24" FontWeight="Bold"/>
-                        <TextBlock Text="Visualize your spiritual journey" Foreground="{DynamicResource ThemeSecondaryBrush}" FontSize="12" Opacity="0.8" Margin="2,2,0,0"/>
+                        <TextBlock Text="{DynamicResource Trk_Title}" Foreground="{DynamicResource ThemeTextBrush}" FontSize="24" FontWeight="Bold"/>
+                        <TextBlock Text="{DynamicResource Trk_Subtitle}" Foreground="{DynamicResource ThemeSecondaryBrush}" FontSize="12" Opacity="0.8" Margin="2,2,0,0"/>
                     </StackPanel>
                     <StackPanel HorizontalAlignment="Right" VerticalAlignment="Center" Orientation="Horizontal">
-                        <Button x:Name="ShareCardBtn" Click="ShareCard_Click" Style="{StaticResource PremiumGlassButton}" Margin="0,0,10,0" ToolTip="Generate shareable card">
+                        <Button x:Name="ShareCardBtn" Click="ShareCard_Click" Style="{StaticResource PremiumGlassButton}" Margin="0,0,10,0" ToolTip="{DynamicResource Trk_CardTip}">
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="🎴" FontSize="12" VerticalAlignment="Center" Margin="0,0,6,0"/>
-                                <TextBlock Text="Card" FontSize="10" Foreground="{DynamicResource ThemeTextBrush}" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                <Path Data="M4 5h16v14H4z M4 16l5-5l4 4l3-3l4 4" Width="12" Height="12" Stretch="Uniform" StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Stroke="{DynamicResource ThemeTextBrush}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                <TextBlock Text="{DynamicResource Trk_Card}" FontSize="10" Foreground="{DynamicResource ThemeTextBrush}" FontWeight="SemiBold" VerticalAlignment="Center"/>
                             </StackPanel>
                         </Button>
-                        <Button x:Name="CloudSyncBtn" Click="CloudSync_Click" Style="{StaticResource PremiumGlassButton}" Margin="0,0,10,0" ToolTip="Sync to cloud">
+                        <Button x:Name="CloudSyncBtn" Click="CloudSync_Click" Style="{StaticResource PremiumGlassButton}" Margin="0,0,10,0" ToolTip="{DynamicResource Trk_SyncTip}">
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="☁" FontSize="12" VerticalAlignment="Center" Margin="0,0,6,0"/>
-                                <TextBlock Text="Sync" FontSize="10" Foreground="{DynamicResource ThemeTextBrush}" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                <Path Data="M7 18h10a4 4 0 0 0 0-8a6 6 0 0 0-11.5 1.5A3.3 3.3 0 0 0 7 18z" Width="13" Height="13" Stretch="Uniform" StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Stroke="{DynamicResource ThemeTextBrush}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                <TextBlock Text="{DynamicResource Trk_Sync}" FontSize="10" Foreground="{DynamicResource ThemeTextBrush}" FontWeight="SemiBold" VerticalAlignment="Center"/>
                             </StackPanel>
                         </Button>
                         <StackPanel>
@@ -205,7 +205,7 @@
                                         BorderBrush="{DynamicResource ThemeCardBorderBrush}" BorderThickness="1" Padding="10,5">
                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                         <TextBlock Text="&#x2190;" Foreground="{DynamicResource ThemeSecondaryBrush}" FontSize="12" VerticalAlignment="Center" Margin="0,0,6,0"/>
-                                        <TextBlock Text="BACK" Foreground="{DynamicResource ThemeSecondaryBrush}" FontSize="10" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                        <TextBlock Text="{DynamicResource Trk_Back}" Foreground="{DynamicResource ThemeSecondaryBrush}" FontSize="10" FontWeight="SemiBold" VerticalAlignment="Center"/>
                                     </StackPanel>
                                 </Border>
                                 <ControlTemplate.Triggers>
@@ -265,9 +265,9 @@
                         <Grid x:Name="SawmGrid" Margin="0,12,0,0">
                             <StackPanel Orientation="Horizontal" x:Name="SawmIndicator">
                                 <Border Width="8" Height="8" CornerRadius="4" Background="{DynamicResource ThemeWarningBrush}" VerticalAlignment="Center" Margin="0,0,6,0"/>
-                                <TextBlock Text="FASTING ACTIVE" Foreground="{DynamicResource ThemeWarningBrush}" FontSize="10" FontWeight="Bold"/>
+                                <TextBlock Text="{DynamicResource Trk_FastingActive}" Foreground="{DynamicResource ThemeWarningBrush}" FontSize="10" FontWeight="Bold"/>
                             </StackPanel>
-                            <CheckBox x:Name="SawmToggle" Content="FASTING TODAY?" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="10" FontWeight="Bold" Click="SawmToggle_Click"/>
+                            <CheckBox x:Name="SawmToggle" Content="{DynamicResource Trk_FastingQ}" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="10" FontWeight="Bold" Click="SawmToggle_Click"/>
                         </Grid>
                     </StackPanel>
                 </Border>
@@ -275,7 +275,7 @@
                 <!-- Daily View Content -->
                 <StackPanel x:Name="DailySection">
                     <!-- Daily Prayers Grid -->
-                <TextBlock Text="MANDATORY PRAYERS" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.6" FontSize="11" FontWeight="Bold" Margin="4,8,0,12"/>
+                <TextBlock Text="{DynamicResource Trk_Mandatory}" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.6" FontSize="11" FontWeight="Bold" Margin="4,8,0,12"/>
                 <ItemsControl x:Name="PrayerList">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
@@ -311,7 +311,7 @@
                                         </ItemsControl.ItemsPanel>
                                         <ItemsControl.ItemTemplate>
                                             <DataTemplate>
-                                                <CheckBox Content="{Binding Label}" IsChecked="{Binding IsChecked}" 
+                                                <CheckBox Content="{Binding DisplayLabel}" IsChecked="{Binding IsChecked}" 
                                                           IsEnabled="{Binding IsEnabled}"
                                                           Margin="0,0,16,10" 
                                                           Click="RakatCheck_Click">
@@ -340,7 +340,7 @@
                 </ItemsControl>
 
                 <!-- Nafal Section -->
-                <TextBlock Text="EXTRA WORSHIP &amp; NAFAL" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.6" FontSize="11" FontWeight="Bold" Margin="4,15,0,12"/>
+                <TextBlock Text="{DynamicResource Trk_Extra}" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.6" FontSize="11" FontWeight="Bold" Margin="4,15,0,12"/>
                 
                 <!-- Specialized Nafal Card -->
                 <Border Style="{StaticResource GlassCard}">
@@ -362,8 +362,8 @@
                                 </Style>
                             </Grid.Style>
                             <StackPanel>
-                                <TextBlock Text="DUHA / ISHRAQ" Foreground="{DynamicResource ThemeTextBrush}" FontWeight="Bold" FontSize="14"/>
-                                <TextBlock Text="Sunnah Mu'akkadah" Foreground="{DynamicResource ThemeSecondaryBrush}" FontSize="9" FontWeight="Bold" Opacity="0.8"/>
+                                <TextBlock Text="{DynamicResource Trk_Duha}" Foreground="{DynamicResource ThemeTextBrush}" FontWeight="Bold" FontSize="14"/>
+                                <TextBlock Text="{DynamicResource Trk_SunnahMuakkadah}" Foreground="{DynamicResource ThemeSecondaryBrush}" FontSize="9" FontWeight="Bold" Opacity="0.8"/>
                             </StackPanel>
                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                                 <Button Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}" Width="28" Height="28" Click="NafalCount_Click" Tag="Duha:-2" Background="{DynamicResource ThemeCardBgBrush}">
@@ -395,8 +395,8 @@
                                 </Style>
                             </Grid.Style>
                             <StackPanel>
-                                <TextBlock Text="AWWABIN" Foreground="{DynamicResource ThemeTextBrush}" FontWeight="Bold" FontSize="14"/>
-                                <TextBlock Text="After Maghrib" Foreground="{DynamicResource ThemeSecondaryBrush}" FontSize="9" FontWeight="Bold" Opacity="0.8"/>
+                                <TextBlock Text="{DynamicResource Trk_Awwabin}" Foreground="{DynamicResource ThemeTextBrush}" FontWeight="Bold" FontSize="14"/>
+                                <TextBlock Text="{DynamicResource Trk_AfterMaghrib}" Foreground="{DynamicResource ThemeSecondaryBrush}" FontSize="9" FontWeight="Bold" Opacity="0.8"/>
                             </StackPanel>
                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                                 <Button Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}" Width="28" Height="28" Click="NafalCount_Click" Tag="Awwabin:-2" Background="{DynamicResource ThemeCardBgBrush}">
@@ -428,8 +428,8 @@
                                 </Style>
                             </Grid.Style>
                             <StackPanel>
-                                <TextBlock Text="TAHAJJUD" Foreground="{DynamicResource ThemeTextBrush}" FontWeight="Bold" FontSize="14"/>
-                                <TextBlock Text="Night Prayer" Foreground="{DynamicResource ThemeSecondaryBrush}" FontSize="9" FontWeight="Bold" Opacity="0.8"/>
+                                <TextBlock Text="{DynamicResource Trk_Tahajjud}" Foreground="{DynamicResource ThemeTextBrush}" FontWeight="Bold" FontSize="14"/>
+                                <TextBlock Text="{DynamicResource Trk_NightPrayer}" Foreground="{DynamicResource ThemeSecondaryBrush}" FontSize="9" FontWeight="Bold" Opacity="0.8"/>
                             </StackPanel>
                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                                 <Button Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}" Width="28" Height="28" Click="NafalCount_Click" Tag="Tahajjud:-2" Background="{DynamicResource ThemeCardBgBrush}">

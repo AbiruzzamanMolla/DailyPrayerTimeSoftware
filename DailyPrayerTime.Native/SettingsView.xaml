@@ -188,37 +188,37 @@
             <UniformGrid Columns="6">
                 <RadioButton x:Name="TabSettingsPrayer" Style="{StaticResource SettingsTabStyle}" IsChecked="True" Checked="SettingsTab_Checked" Tag="0" Cursor="Hand">
                     <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,4">
-                        <TextBlock Text="🕋" FontSize="15" HorizontalAlignment="Center" Margin="0,0,0,1"/>
+                        <Path Data="M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18z M12 7v5l3 2" Width="15" Height="15" Stretch="Uniform" StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" HorizontalAlignment="Center" Margin="0,1,0,3"/>
                         <TextBlock Text="{DynamicResource DailyPrayer_Tab}" FontSize="9" FontWeight="SemiBold" HorizontalAlignment="Center"/>
                     </StackPanel>
                 </RadioButton>
                 <RadioButton x:Name="TabSettingsTracker" Style="{StaticResource SettingsTabStyle}" Checked="SettingsTab_Checked" Tag="1" Cursor="Hand">
                     <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,4">
-                        <TextBlock Text="📊" FontSize="15" HorizontalAlignment="Center" Margin="0,0,0,1"/>
+                        <Path Data="M5 20V11 M12 20V5 M19 20v-7" Width="15" Height="15" Stretch="Uniform" StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" HorizontalAlignment="Center" Margin="0,1,0,3"/>
                         <TextBlock Text="{DynamicResource Tracker_Tab}" FontSize="9" FontWeight="SemiBold" HorizontalAlignment="Center"/>
                     </StackPanel>
                 </RadioButton>
                 <RadioButton x:Name="TabSettingsReminder" Style="{StaticResource SettingsTabStyle}" Checked="SettingsTab_Checked" Tag="2" Cursor="Hand">
                     <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,4">
-                        <TextBlock Text="🔔" FontSize="15" HorizontalAlignment="Center" Margin="0,0,0,1"/>
+                        <Path Data="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z M10 20.5a2 2 0 0 0 4 0" Width="15" Height="15" Stretch="Uniform" StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" HorizontalAlignment="Center" Margin="0,1,0,3"/>
                         <TextBlock Text="{DynamicResource Notifications_Tab}" FontSize="9" FontWeight="SemiBold" HorizontalAlignment="Center"/>
                     </StackPanel>
                 </RadioButton>
                 <RadioButton x:Name="TabSettingsTheme" Style="{StaticResource SettingsTabStyle}" Checked="SettingsTab_Checked" Tag="3" Cursor="Hand">
                     <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,4">
-                        <TextBlock Text="🎨" FontSize="15" HorizontalAlignment="Center" Margin="0,0,0,1"/>
+                        <Path Data="M4 5h16v14H4z M4 10h16 M10 10v9" Width="15" Height="15" Stretch="Uniform" StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" HorizontalAlignment="Center" Margin="0,1,0,3"/>
                         <TextBlock Text="{DynamicResource Layout_Tab}" FontSize="9" FontWeight="SemiBold" HorizontalAlignment="Center"/>
                     </StackPanel>
                 </RadioButton>
                 <RadioButton x:Name="TabSettingsSupport" Style="{StaticResource SettingsTabStyle}" Checked="SettingsTab_Checked" Tag="4" Cursor="Hand">
                     <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,4">
-                        <TextBlock Text="⚙️" FontSize="15" HorizontalAlignment="Center" Margin="0,0,0,1"/>
+                        <Path Data="M4 7h9 M17 7h3 M4 17h3 M11 17h9 M15 5v4 M9 15v4" Width="15" Height="15" Stretch="Uniform" StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" HorizontalAlignment="Center" Margin="0,1,0,3"/>
                         <TextBlock Text="{DynamicResource Support_Tab}" FontSize="9" FontWeight="SemiBold" HorizontalAlignment="Center"/>
                     </StackPanel>
                 </RadioButton>
                 <RadioButton x:Name="TabSettingsHelp" Style="{StaticResource SettingsTabStyle}" Checked="SettingsTab_Checked" Tag="5" Cursor="Hand">
                     <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,4">
-                        <TextBlock Text="📄" FontSize="15" HorizontalAlignment="Center" Margin="0,0,0,1"/>
+                        <Path Data="M7 3h7l4 4v14H7z M10 12h5 M10 16h5" Width="15" Height="15" Stretch="Uniform" StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" HorizontalAlignment="Center" Margin="0,1,0,3"/>
                         <TextBlock Text="{DynamicResource Tab_Help}" FontSize="9" FontWeight="SemiBold" HorizontalAlignment="Center"/>
                     </StackPanel>
                 </RadioButton>
@@ -543,27 +543,29 @@
                                     </ComboBox>
                                     <Button Content="{DynamicResource Tracker_ChooseLocation}" Click="ChooseAutoBackupLocation_Click" Padding="10,4" Background="{DynamicResource ThemeCardBgBrush}" Foreground="{DynamicResource ThemeTextBrush}" BorderBrush="#40FFFFFF" Cursor="Hand"/>
                                 </StackPanel>
-                                <TextBlock x:Name="AutoBackupLocationText" Text="Not set" FontSize="10" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.5" Margin="0,5,0,0" TextWrapping="Wrap"/>
+                                <TextBlock x:Name="AutoBackupLocationText" Text="{DynamicResource S_NotSet}" FontSize="10" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.5" Margin="0,5,0,0" TextWrapping="Wrap"/>
                             </StackPanel>
                         </Border>
 
                         <!-- Leaderboard Settings -->
                         <Border Style="{StaticResource PremiumCardStyle}">
                             <StackPanel>
-                                <TextBlock Text="🏆 Leaderboard" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource ThemeWarningBrush}" Margin="0,0,0,8"/>
-                                <TextBlock Text="Compete with other users based on prayer completion rate." FontSize="11" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.6" Margin="0,0,0,10" TextWrapping="Wrap"/>
+                                <TextBlock Text="{DynamicResource Leaderboard_Title}" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource ThemeWarningBrush}" Margin="0,0,0,8"/>
+                                <TextBlock Text="{DynamicResource S_Leaderboard_Desc}" FontSize="11" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.6" Margin="0,0,0,10" TextWrapping="Wrap"/>
+                                <CheckBox x:Name="LeaderboardParticipateInput" Content="{DynamicResource Leaderboard_Participate}" Margin="0,4" Foreground="{DynamicResource ThemeTextBrush}" Checked="LeaderboardParticipate_Changed" Unchecked="LeaderboardParticipate_Changed"/>
+                                <TextBlock Text="{DynamicResource Leaderboard_ParticipateHint}" FontSize="10" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.5" Margin="20,2,0,6" TextWrapping="Wrap"/>
                                 <CheckBox x:Name="LeaderboardAnonymousInput" Content="{DynamicResource Leaderboard_HideMyName}" Margin="0,4" Foreground="{DynamicResource ThemeTextBrush}" Checked="LeaderboardAnonymous_Changed" Unchecked="LeaderboardAnonymous_Changed"/>
-                                <TextBlock Text="When enabled, your name shows as 'Anonymous' on the leaderboard." FontSize="10" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.5" Margin="20,2,0,0" TextWrapping="Wrap"/>
+                                <TextBlock Text="{DynamicResource S_Leaderboard_AnonHint}" FontSize="10" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.5" Margin="20,2,0,0" TextWrapping="Wrap"/>
                             </StackPanel>
                         </Border>
 
                         <!-- Cycle Tracker Settings -->
                         <Border Style="{StaticResource PremiumCardStyle}">
                             <StackPanel>
-                                <TextBlock Text="🌙 Cycle Tracker" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource ThemeSecondaryBrush}" Margin="0,0,0,8"/>
-                                <TextBlock Text="Track menstrual cycle with Islamic rulings. Auto-pauses prayer tracking during menstruation." FontSize="11" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.6" Margin="0,0,0,10" TextWrapping="Wrap"/>
-                                <CheckBox x:Name="CycleEnabledInput" Content="Enable Cycle Tracker" Margin="0,4" Foreground="{DynamicResource ThemeTextBrush}"/>
-                                <TextBlock Text="Select your madhab for accurate rulings:" FontSize="11" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.7" Margin="0,8,0,4"/>
+                                <TextBlock Text="{DynamicResource Cycle_Title}" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource ThemeSecondaryBrush}" Margin="0,0,0,8"/>
+                                <TextBlock Text="{DynamicResource S_Cycle_Desc}" FontSize="11" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.6" Margin="0,0,0,10" TextWrapping="Wrap"/>
+                                <CheckBox x:Name="CycleEnabledInput" Content="{DynamicResource S_Cycle_Enable}" Margin="0,4" Foreground="{DynamicResource ThemeTextBrush}"/>
+                                <TextBlock Text="{DynamicResource S_Cycle_Madhab}" FontSize="11" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.7" Margin="0,8,0,4"/>
                                 <ComboBox x:Name="CycleMadhabInput" Width="150" Foreground="{DynamicResource ThemeTextBrush}">
                                     <ComboBoxItem Content="Sistani" Tag="Sistani"/>
                                     <ComboBoxItem Content="Hanafi" Tag="Hanafi"/>
@@ -577,18 +579,18 @@
                         <!-- Cloud Sync Settings -->
                         <Border Style="{StaticResource PremiumCardStyle}">
                             <StackPanel>
-                                <TextBlock Text="☁ Cloud Sync" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource ThemeSecondaryBrush}" Margin="0,0,0,8"/>
-                                <TextBlock Text="Sync your tracker, tasbih, ramadan, and cycle data to Firebase cloud." FontSize="11" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.6" Margin="0,0,0,10" TextWrapping="Wrap"/>
-                                <CheckBox x:Name="CloudSyncEnabledInput" Content="Enable Cloud Sync" Margin="0,4" Foreground="{DynamicResource ThemeTextBrush}"/>
-                                <TextBlock x:Name="CloudSyncStatusText" Text="Not signed in" FontSize="10" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.5" Margin="20,4,0,0"/>
-                                <Button x:Name="CloudSyncSignInBtn" Content="Sign in with Google" Click="CloudSyncSignIn_Click" Margin="0,8,0,0" Padding="12,6" Background="#4285F4" Foreground="{DynamicResource ThemeTextBrush}" Cursor="Hand" FontSize="11" FontWeight="SemiBold">
+                                <TextBlock Text="{DynamicResource Cycle_CloudSync}" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource ThemeSecondaryBrush}" Margin="0,0,0,8"/>
+                                <TextBlock Text="{DynamicResource S_Cloud_Desc}" FontSize="11" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.6" Margin="0,0,0,10" TextWrapping="Wrap"/>
+                                <CheckBox x:Name="CloudSyncEnabledInput" Content="{DynamicResource S_Cloud_Enable}" Margin="0,4" Foreground="{DynamicResource ThemeTextBrush}"/>
+                                <TextBlock x:Name="CloudSyncStatusText" Text="{DynamicResource S_NotSignedIn}" FontSize="10" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.5" Margin="20,4,0,0"/>
+                                <Button x:Name="CloudSyncSignInBtn" Content="{DynamicResource S_SignInGoogle}" Click="CloudSyncSignIn_Click" Margin="0,8,0,0" Padding="12,6" Background="#4285F4" Foreground="{DynamicResource ThemeTextBrush}" Cursor="Hand" FontSize="11" FontWeight="SemiBold">
                                     <Button.Resources>
                                         <Style TargetType="Border">
                                             <Setter Property="CornerRadius" Value="6"/>
                                         </Style>
                                     </Button.Resources>
                                 </Button>
-                                <Button x:Name="CloudSyncSignOutBtn" Content="Sign Out" Click="CloudSyncSignOut_Click" Margin="0,6,0,0" Padding="12,6" Background="{DynamicResource ThemePrimaryBrush}" Foreground="{DynamicResource ThemeTextBrush}" Cursor="Hand" FontSize="11" Visibility="Collapsed">
+                                <Button x:Name="CloudSyncSignOutBtn" Content="{DynamicResource S_SignOut}" Click="CloudSyncSignOut_Click" Margin="0,6,0,0" Padding="12,6" Background="{DynamicResource ThemePrimaryBrush}" Foreground="{DynamicResource ThemeTextBrush}" Cursor="Hand" FontSize="11" Visibility="Collapsed">
                                     <Button.Resources>
                                         <Style TargetType="Border">
                                             <Setter Property="CornerRadius" Value="6"/>
@@ -632,7 +634,7 @@
 
                                 <!-- Audio Selection -->
                                 <TextBlock Text="{DynamicResource i18n_Adhan_SoundSelection}" FontWeight="SemiBold" Margin="0,5,0,5" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.8"/>
-                                <ComboBox x:Name="AdhanPresetCombo" Margin="0,0,0,5" Padding="5" SelectionChanged="AdhanPresetCombo_SelectionChanged" ToolTip="Select built-in audio" Foreground="{DynamicResource ThemeTextBrush}">
+                                <ComboBox x:Name="AdhanPresetCombo" Margin="0,0,0,5" Padding="5" SelectionChanged="AdhanPresetCombo_SelectionChanged" ToolTip="{DynamicResource S_AdhanPresetTip}" Foreground="{DynamicResource ThemeTextBrush}">
                                     <ComboBoxItem Content="{DynamicResource i18n_Adhan_SelectBuiltin}" Tag="" Foreground="{DynamicResource ThemeTextBrush}"/>
                                     <ComboBoxItem Content="{DynamicResource i18n_Adhan_Makkah}" Tag="Athan_Makkah.mp3" Foreground="{DynamicResource ThemeTextBrush}"/>
                                     <ComboBoxItem Content="{DynamicResource i18n_Adhan_Madinah}" Tag="Athan_Madinah_-_Alafasi.mp3" Foreground="{DynamicResource ThemeTextBrush}"/>
@@ -652,7 +654,7 @@
                                     <TextBox x:Name="AdhanSoundPathInput" Padding="5" IsReadOnly="True" Background="{DynamicResource ThemeCardBgBrush}" Foreground="{DynamicResource ThemeTextBrush}" BorderBrush="#40FFFFFF" Grid.Column="0"/>
                                     <StackPanel Grid.Column="1" Orientation="Horizontal">
                                         <Button Content="{DynamicResource i18n_Btn_Browse}" Click="BrowseAdhan_Click" Padding="10,0" Margin="5,0,0,0" Height="28" Background="{DynamicResource ThemeCardBgBrush}" Foreground="{DynamicResource ThemeTextBrush}" BorderBrush="#40FFFFFF"/>
-                                        <Button Content="{DynamicResource i18n_Test_Adhan}" Click="TestAdhan_Click" Padding="10,0" Margin="5,0,0,0" Height="28" Background="{DynamicResource ThemeCardBgBrush}" Foreground="{DynamicResource ThemeSecondaryBrush}" BorderBrush="#40FFFFFF" Cursor="Hand" ToolTip="Test Adhan Playback"/>
+                                        <Button Content="{DynamicResource i18n_Test_Adhan}" Click="TestAdhan_Click" Padding="10,0" Margin="5,0,0,0" Height="28" Background="{DynamicResource ThemeCardBgBrush}" Foreground="{DynamicResource ThemeSecondaryBrush}" BorderBrush="#40FFFFFF" Cursor="Hand" ToolTip="{DynamicResource S_TestAdhanTip}"/>
                                     </StackPanel>
                                 </Grid>
 
@@ -742,9 +744,9 @@
                                          </Grid.RowDefinitions>
 
                                          <!-- Headers -->
-                                         <TextBlock Grid.Row="0" Grid.Column="0" Text="Prayer" FontWeight="SemiBold" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.5" FontSize="10" Margin="0,0,0,4"/>
-                                         <TextBlock Grid.Row="0" Grid.Column="1" Text="Start offset (mins before)" FontWeight="SemiBold" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.5" FontSize="10" Margin="0,0,0,4"/>
-                                         <TextBlock Grid.Row="0" Grid.Column="3" Text="End offset (mins after)" FontWeight="SemiBold" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.5" FontSize="10" Margin="0,0,0,4"/>
+                                         <TextBlock Grid.Row="0" Grid.Column="0" Text="{DynamicResource S_Col_Prayer}" FontWeight="SemiBold" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.5" FontSize="10" Margin="0,0,0,4"/>
+                                         <TextBlock Grid.Row="0" Grid.Column="1" Text="{DynamicResource S_Col_StartOffset}" FontWeight="SemiBold" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.5" FontSize="10" Margin="0,0,0,4"/>
+                                         <TextBlock Grid.Row="0" Grid.Column="3" Text="{DynamicResource S_Col_EndOffset}" FontWeight="SemiBold" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.5" FontSize="10" Margin="0,0,0,4"/>
 
                                          <!-- Fajr -->
                                          <TextBlock Grid.Row="1" Grid.Column="0" Text="{DynamicResource i18n_Prayer_Fajr}" VerticalAlignment="Center" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.8" FontSize="11" Margin="0,4"/>
@@ -837,7 +839,7 @@
                         <!-- Suhur & Iftar Alarms -->
                         <Border Style="{StaticResource PremiumCardStyle}">
                             <StackPanel>
-                                <TextBlock Text="⏰ Suhur &amp; Iftar Alarms" FontWeight="Bold" FontSize="14" Margin="0,0,0,6" Foreground="{DynamicResource ThemeSecondaryBrush}"/>
+                                <TextBlock Text="{DynamicResource S_SuhurIftarAlarms}" FontWeight="Bold" FontSize="14" Margin="0,0,0,6" Foreground="{DynamicResource ThemeSecondaryBrush}"/>
                                 
                                 <!-- Suhur Alarm -->
                                 <Grid Margin="0,4,0,8">
@@ -845,20 +847,20 @@
                                         <ColumnDefinition Width="*"/>
                                         <ColumnDefinition Width="Auto"/>
                                     </Grid.ColumnDefinitions>
-                                    <CheckBox x:Name="SuhurAlarmEnabledInput" Content="Enable Suhur Alarm" Foreground="{DynamicResource ThemeTextBrush}" VerticalAlignment="Center"/>
+                                    <CheckBox x:Name="SuhurAlarmEnabledInput" Content="{DynamicResource S_EnableSuhurAlarm}" Foreground="{DynamicResource ThemeTextBrush}" VerticalAlignment="Center"/>
                                     <StackPanel Grid.Column="1" Orientation="Horizontal">
-                                        <TextBlock Text="Offset:" VerticalAlignment="Center" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.7" FontSize="11" Margin="10,0,5,0"/>
+                                        <TextBlock Text="{DynamicResource S_Offset}" VerticalAlignment="Center" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.7" FontSize="11" Margin="10,0,5,0"/>
                                         <ComboBox x:Name="SuhurAlarmOffsetInput" Width="70" Foreground="{DynamicResource ThemeTextBrush}" Padding="3">
-                                            <ComboBoxItem Content="5 Min" Tag="5"/>
-                                            <ComboBoxItem Content="10 Min" Tag="10"/>
-                                            <ComboBoxItem Content="15 Min" Tag="15"/>
-                                            <ComboBoxItem Content="20 Min" Tag="20"/>
-                                            <ComboBoxItem Content="30 Min" Tag="30"/>
+                                            <ComboBoxItem Content="{DynamicResource Min_5}" Tag="5"/>
+                                            <ComboBoxItem Content="{DynamicResource Min_10}" Tag="10"/>
+                                            <ComboBoxItem Content="{DynamicResource Min_15}" Tag="15"/>
+                                            <ComboBoxItem Content="{DynamicResource Min_20}" Tag="20"/>
+                                            <ComboBoxItem Content="{DynamicResource Min_30}" Tag="30"/>
                                         </ComboBox>
-                                        <TextBlock Text="Mode:" VerticalAlignment="Center" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.7" FontSize="11" Margin="10,0,5,0"/>
+                                        <TextBlock Text="{DynamicResource S_Mode}" VerticalAlignment="Center" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.7" FontSize="11" Margin="10,0,5,0"/>
                                         <ComboBox x:Name="SuhurAlarmModeInput" Width="95" Foreground="{DynamicResource ThemeTextBrush}" Padding="3">
-                                            <ComboBoxItem Content="Popup" Tag="Popup"/>
-                                            <ComboBoxItem Content="FullScreen" Tag="FullScreen"/>
+                                            <ComboBoxItem Content="{DynamicResource S_Mode_Popup}" Tag="Popup"/>
+                                            <ComboBoxItem Content="{DynamicResource S_Mode_FullScreen}" Tag="FullScreen"/>
                                         </ComboBox>
                                     </StackPanel>
                                 </Grid>
@@ -869,20 +871,20 @@
                                         <ColumnDefinition Width="*"/>
                                         <ColumnDefinition Width="Auto"/>
                                     </Grid.ColumnDefinitions>
-                                    <CheckBox x:Name="IftarAlarmEnabledInput" Content="Enable Iftar Alarm" Foreground="{DynamicResource ThemeTextBrush}" VerticalAlignment="Center"/>
+                                    <CheckBox x:Name="IftarAlarmEnabledInput" Content="{DynamicResource S_EnableIftarAlarm}" Foreground="{DynamicResource ThemeTextBrush}" VerticalAlignment="Center"/>
                                     <StackPanel Grid.Column="1" Orientation="Horizontal">
-                                        <TextBlock Text="Offset:" VerticalAlignment="Center" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.7" FontSize="11" Margin="10,0,5,0"/>
+                                        <TextBlock Text="{DynamicResource S_Offset}" VerticalAlignment="Center" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.7" FontSize="11" Margin="10,0,5,0"/>
                                         <ComboBox x:Name="IftarAlarmOffsetInput" Width="70" Foreground="{DynamicResource ThemeTextBrush}" Padding="3">
-                                            <ComboBoxItem Content="5 Min" Tag="5"/>
-                                            <ComboBoxItem Content="10 Min" Tag="10"/>
-                                            <ComboBoxItem Content="15 Min" Tag="15"/>
-                                            <ComboBoxItem Content="20 Min" Tag="20"/>
-                                            <ComboBoxItem Content="30 Min" Tag="30"/>
+                                            <ComboBoxItem Content="{DynamicResource Min_5}" Tag="5"/>
+                                            <ComboBoxItem Content="{DynamicResource Min_10}" Tag="10"/>
+                                            <ComboBoxItem Content="{DynamicResource Min_15}" Tag="15"/>
+                                            <ComboBoxItem Content="{DynamicResource Min_20}" Tag="20"/>
+                                            <ComboBoxItem Content="{DynamicResource Min_30}" Tag="30"/>
                                         </ComboBox>
-                                        <TextBlock Text="Mode:" VerticalAlignment="Center" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.7" FontSize="11" Margin="10,0,5,0"/>
+                                        <TextBlock Text="{DynamicResource S_Mode}" VerticalAlignment="Center" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.7" FontSize="11" Margin="10,0,5,0"/>
                                         <ComboBox x:Name="IftarAlarmModeInput" Width="95" Foreground="{DynamicResource ThemeTextBrush}" Padding="3">
-                                            <ComboBoxItem Content="Popup" Tag="Popup"/>
-                                            <ComboBoxItem Content="FullScreen" Tag="FullScreen"/>
+                                            <ComboBoxItem Content="{DynamicResource S_Mode_Popup}" Tag="Popup"/>
+                                            <ComboBoxItem Content="{DynamicResource S_Mode_FullScreen}" Tag="FullScreen"/>
                                         </ComboBox>
                                     </StackPanel>
                                 </Grid>
@@ -909,7 +911,7 @@
                                     <Button Content="{DynamicResource i18n_Btn_TestDhikr}" Click="TestDhikr_Click" Margin="10,0,0,0" Padding="10,0" Height="28" Background="{DynamicResource ThemeCardBgBrush}" Foreground="{DynamicResource ThemeSecondaryBrush}" BorderBrush="#40FFFFFF" Cursor="Hand"/>
                                 </StackPanel>
                                 
-                                <TextBlock Text="Select Dhikr sounds to play (বাজানোর জন্য যিকির নির্বাচন করুন):" FontSize="11" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.8" Margin="0,10,0,4"/>
+                                <TextBlock Text="{DynamicResource S_DhikrSoundsSelect}" FontSize="11" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.8" Margin="0,10,0,4"/>
                                 <ScrollViewer VerticalScrollBarVisibility="Auto" MaxHeight="80" Margin="0,0,0,4">
                                     <WrapPanel x:Name="DhikrFilesPanel" Orientation="Horizontal"/>
                                 </ScrollViewer>
@@ -1023,16 +1025,16 @@
                                 <TextBlock Text="{DynamicResource i18n_Section_Appearance}" FontWeight="Bold" FontSize="14" Margin="0,0,0,6" Foreground="{DynamicResource ThemeSecondaryBrush}"/>
                                 
                                 <StackPanel Margin="0,0,0,8" Orientation="Horizontal">
-                                    <TextBlock Text="Theme Preset (থিম প্রিসেট):" VerticalAlignment="Center" Margin="0,0,10,0" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.7" FontSize="11"/>
+                                    <TextBlock Text="{DynamicResource S_ThemePreset}" VerticalAlignment="Center" Margin="0,0,10,0" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.7" FontSize="11"/>
                                     <ComboBox x:Name="ThemePresetCombo" Width="200" Padding="5" SelectionChanged="ThemePresetCombo_SelectionChanged" Foreground="{DynamicResource ThemeTextBrush}">
-                                        <ComboBoxItem Content="Custom (কাস্টম)" Tag="custom" Foreground="{DynamicResource ThemeTextBrush}"/>
-                                        <ComboBoxItem Content="Greenish Glassmorphic (সবুজ গ্লাস)" Tag="green" Foreground="{DynamicResource ThemeTextBrush}"/>
-                                        <ComboBoxItem Content="Ocean Blue (মহাসাগর নীল)" Tag="blue" Foreground="{DynamicResource ThemeTextBrush}"/>
-                                        <ComboBoxItem Content="Golden Royal (সোনার রাজকীয়)" Tag="gold" Foreground="{DynamicResource ThemeTextBrush}"/>
-                                        <ComboBoxItem Content="Rose Crimson (গোলাপ লাল)" Tag="rose" Foreground="{DynamicResource ThemeTextBrush}"/>
-                                        <ComboBoxItem Content="Dark Theme (ডার্ক থিম)" Tag="dark" Foreground="{DynamicResource ThemeTextBrush}"/>
-                                        <ComboBoxItem Content="Light Theme (লাইট থিম)" Tag="light" Foreground="{DynamicResource ThemeTextBrush}"/>
-                                        <ComboBoxItem Content="Windows System Follow (সিস্টেম অনুকরণ)" Tag="system" Foreground="{DynamicResource ThemeTextBrush}"/>
+                                        <ComboBoxItem Content="{DynamicResource Theme_Custom}" Tag="custom" Foreground="{DynamicResource ThemeTextBrush}"/>
+                                        <ComboBoxItem Content="{DynamicResource Theme_Green}" Tag="green" Foreground="{DynamicResource ThemeTextBrush}"/>
+                                        <ComboBoxItem Content="{DynamicResource Theme_Blue}" Tag="blue" Foreground="{DynamicResource ThemeTextBrush}"/>
+                                        <ComboBoxItem Content="{DynamicResource Theme_Gold}" Tag="gold" Foreground="{DynamicResource ThemeTextBrush}"/>
+                                        <ComboBoxItem Content="{DynamicResource Theme_Rose}" Tag="rose" Foreground="{DynamicResource ThemeTextBrush}"/>
+                                        <ComboBoxItem Content="{DynamicResource Theme_Dark}" Tag="dark" Foreground="{DynamicResource ThemeTextBrush}"/>
+                                        <ComboBoxItem Content="{DynamicResource Theme_Light}" Tag="light" Foreground="{DynamicResource ThemeTextBrush}"/>
+                                        <ComboBoxItem Content="{DynamicResource Theme_System}" Tag="system" Foreground="{DynamicResource ThemeTextBrush}"/>
                                     </ComboBox>
                                 </StackPanel>
                                 <StackPanel Margin="0,0,0,8" Orientation="Horizontal">
@@ -1124,7 +1126,7 @@
                                         <TextBlock Text="{DynamicResource i18n_Updates_Desc}" TextWrapping="Wrap" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.7" FontSize="11"/>
                                         <TextBlock x:Name="VersionDisplay" Text="Version: 2.10.0" Foreground="{DynamicResource ThemeTextBrush}" Margin="0,4,0,0" FontSize="12" FontWeight="SemiBold"/>
                                     </StackPanel>
-                                    <Button Grid.Column="1" Content="Check Updates" Click="CheckForUpdates_Click" Margin="10,0,0,0" Padding="12,6" Background="{DynamicResource ThemePrimaryBrush}" Foreground="{DynamicResource ThemeTextBrush}" BorderThickness="0" VerticalAlignment="Center" Cursor="Hand">
+                                    <Button Grid.Column="1" Content="{DynamicResource S_CheckUpdates}" Click="CheckForUpdates_Click" Margin="10,0,0,0" Padding="12,6" Background="{DynamicResource ThemePrimaryBrush}" Foreground="{DynamicResource ThemeTextBrush}" BorderThickness="0" VerticalAlignment="Center" Cursor="Hand">
                                         <Button.Resources>
                                             <Style TargetType="Border">
                                                 <Setter Property="CornerRadius" Value="4"/>
@@ -1185,7 +1187,7 @@
                             <StackPanel>
                                 <TextBlock Text="{DynamicResource i18n_ContactUs_Title}" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource ThemeSecondaryBrush}" Margin="0,0,0,6"/>
                                 <TextBlock Text="{DynamicResource i18n_ContactUs_SignInPrompt}" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.7" FontSize="11" Margin="0,0,0,10" TextWrapping="Wrap"/>
-                                <Button Content="🔑 Sign in with Google" Click="CloudSyncSignIn_Click" HorizontalAlignment="Left" Padding="15,6" Background="#4285F4" Foreground="{DynamicResource ThemeTextBrush}" FontWeight="Bold" BorderThickness="0" Cursor="Hand">
+                                <Button Content="{DynamicResource S_SignInGoogle}" Click="CloudSyncSignIn_Click" HorizontalAlignment="Left" Padding="15,6" Background="#4285F4" Foreground="{DynamicResource ThemeTextBrush}" FontWeight="Bold" BorderThickness="0" Cursor="Hand">
                                     <Button.Resources>
                                         <Style TargetType="Border">
                                             <Setter Property="CornerRadius" Value="6"/>
@@ -1198,14 +1200,14 @@
                         <!-- Active Users Today -->
                         <Border Style="{StaticResource PremiumCardStyle}">
                             <StackPanel>
-                                <TextBlock Text="👥 Active Users" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource ThemeSecondaryBrush}" Margin="0,0,0,8"/>
-                                <TextBlock Text="See how many users are active today using this software." FontSize="11" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.6" Margin="0,0,0,10" TextWrapping="Wrap"/>
+                                <TextBlock Text="{DynamicResource S_ActiveUsers}" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource ThemeSecondaryBrush}" Margin="0,0,0,8"/>
+                                <TextBlock Text="{DynamicResource S_ActiveUsersDesc}" FontSize="11" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.6" Margin="0,0,0,10" TextWrapping="Wrap"/>
                                 <StackPanel Orientation="Horizontal" Margin="0,4">
-                                    <TextBlock Text="Active today:" Foreground="{DynamicResource ThemeTextBrush}" FontSize="12" VerticalAlignment="Center"/>
+                                    <TextBlock Text="{DynamicResource S_ActiveToday}" Foreground="{DynamicResource ThemeTextBrush}" FontSize="12" VerticalAlignment="Center"/>
                                     <TextBlock x:Name="ActiveUserCountText" Text="Loading..." Foreground="{DynamicResource ThemeSecondaryBrush}" FontWeight="Bold" FontSize="13" Margin="8,0,0,0" VerticalAlignment="Center"/>
                                 </StackPanel>
                                 <TextBlock x:Name="ActiveUserLastFetchText" Text="" FontSize="10" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.5" Margin="0,2,0,8"/>
-                                <Button x:Name="RefreshActiveUserBtn" Content="Refresh" Click="RefreshActiveUser_Click" Padding="12,6" Background="{DynamicResource ThemeCardBgBrush}" Foreground="{DynamicResource ThemeTextBrush}" BorderBrush="#40FFFFFF" Cursor="Hand" FontSize="11" FontWeight="SemiBold">
+                                <Button x:Name="RefreshActiveUserBtn" Content="{DynamicResource S_Refresh}" Click="RefreshActiveUser_Click" Padding="12,6" Background="{DynamicResource ThemeCardBgBrush}" Foreground="{DynamicResource ThemeTextBrush}" BorderBrush="#40FFFFFF" Cursor="Hand" FontSize="11" FontWeight="SemiBold">
                                     <Button.Resources>
                                         <Style TargetType="Border">
                                             <Setter Property="CornerRadius" Value="6"/>
@@ -1221,22 +1223,22 @@
                                 <TextBlock Text="{DynamicResource Section_Official}" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource ThemeSecondaryBrush}" Margin="0,0,0,8"/>
                                 <WrapPanel>
                                     <TextBlock Margin="0,0,20,6" Foreground="{DynamicResource ThemeTextBrush}" FontSize="11">
-                                        🌐 <Bold><Run Text="{DynamicResource Label_Website}"/>:</Bold> <Hyperlink NavigateUri="https://abiruzzamanmolla.github.io/DailyPrayerTimeSoftware/" RequestNavigate="Hyperlink_RequestNavigate"><Run Text="{DynamicResource Btn_OfficialSite}"/></Hyperlink>
+                                        <Bold><Run Text="{DynamicResource Label_Website}"/>:</Bold> <Hyperlink NavigateUri="https://abiruzzamanmolla.github.io/DailyPrayerTimeSoftware/" RequestNavigate="Hyperlink_RequestNavigate"><Run Text="{DynamicResource Btn_OfficialSite}"/></Hyperlink>
                                     </TextBlock>
                                     <TextBlock Margin="0,0,20,6" Foreground="{DynamicResource ThemeTextBrush}" FontSize="11">
-                                        📢 <Bold>Telegram:</Bold> <Hyperlink NavigateUri="https://telegram.me/dailyprayertimersoftware" RequestNavigate="Hyperlink_RequestNavigate">Join Channel</Hyperlink>
+                                        <Bold>Telegram:</Bold> <Hyperlink NavigateUri="https://telegram.me/dailyprayertimersoftware" RequestNavigate="Hyperlink_RequestNavigate">Join Channel</Hyperlink>
                                     </TextBlock>
                                     <TextBlock Margin="0,0,20,6" Foreground="{DynamicResource ThemeTextBrush}" FontSize="11">
-                                        👤 <Bold>Facebook:</Bold> <Hyperlink NavigateUri="https://www.facebook.com/dailyprayertimer/" RequestNavigate="Hyperlink_RequestNavigate">Official Page</Hyperlink>
+                                        <Bold>Facebook:</Bold> <Hyperlink NavigateUri="https://www.facebook.com/dailyprayertimer/" RequestNavigate="Hyperlink_RequestNavigate">Official Page</Hyperlink>
                                     </TextBlock>
                                     <TextBlock Margin="0,0,20,6" Foreground="{DynamicResource ThemeTextBrush}" FontSize="11">
-                                        🔒 <Bold>Privacy Policy:</Bold> <Hyperlink NavigateUri="https://github.com/AbiruzzamanMolla/DailyPrayerTimeSoftware/blob/main/PRIVACY.md" RequestNavigate="Hyperlink_RequestNavigate">View Policy</Hyperlink>
+                                        <Bold>Privacy Policy:</Bold> <Hyperlink NavigateUri="https://github.com/AbiruzzamanMolla/DailyPrayerTimeSoftware/blob/main/PRIVACY.md" RequestNavigate="Hyperlink_RequestNavigate">View Policy</Hyperlink>
                                     </TextBlock>
                                     <TextBlock Margin="0,0,20,6" Foreground="{DynamicResource ThemeTextBrush}" FontSize="11">
-                                        💻 <Bold>Source Code:</Bold> <Hyperlink NavigateUri="https://github.com/AbiruzzamanMolla/DailyPrayerTimeSoftware" RequestNavigate="Hyperlink_RequestNavigate">GitHub Repository</Hyperlink>
+                                        <Bold>Source Code:</Bold> <Hyperlink NavigateUri="https://github.com/AbiruzzamanMolla/DailyPrayerTimeSoftware" RequestNavigate="Hyperlink_RequestNavigate">GitHub Repository</Hyperlink>
                                     </TextBlock>
                                     <TextBlock Margin="0,0,20,6" Foreground="{DynamicResource ThemeTextBrush}" FontSize="11">
-                                        🛍️ <Bold>Microsoft Store:</Bold> <Hyperlink NavigateUri="https://apps.microsoft.com/detail/9NJPH9QSXC2R" RequestNavigate="Hyperlink_RequestNavigate">Store App</Hyperlink>
+                                        <Bold>Microsoft Store:</Bold> <Hyperlink NavigateUri="https://apps.microsoft.com/detail/9NJPH9QSXC2R" RequestNavigate="Hyperlink_RequestNavigate">Store App</Hyperlink>
                                     </TextBlock>
                                 </WrapPanel>
                             </StackPanel>
@@ -1248,15 +1250,35 @@
                                 <TextBlock Text="{DynamicResource i18n_Section_Sponsors}" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource ThemeSecondaryBrush}" Margin="0,0,0,8"/>
                                 <WrapPanel>
                                     <TextBlock Margin="0,0,20,6" Foreground="{DynamicResource ThemeTextBrush}" FontSize="11">
-                                        📺 <Hyperlink NavigateUri="https://www.youtube.com/@islamicaudiobook" RequestNavigate="Hyperlink_RequestNavigate">Islamic Audiobook YT</Hyperlink>
+                                        <Hyperlink NavigateUri="https://www.youtube.com/@islamicaudiobook" RequestNavigate="Hyperlink_RequestNavigate">Islamic Audiobook YT</Hyperlink>
                                     </TextBlock>
                                     <TextBlock Margin="0,0,20,6" Foreground="{DynamicResource ThemeTextBrush}" FontSize="11">
-                                        📚 <Hyperlink NavigateUri="https://www.youtube.com/@BBPodium" RequestNavigate="Hyperlink_RequestNavigate">Book Review YT (BB Podium)</Hyperlink>
+                                        <Hyperlink NavigateUri="https://www.youtube.com/@BBPodium" RequestNavigate="Hyperlink_RequestNavigate">Book Review YT (BB Podium)</Hyperlink>
                                     </TextBlock>
                                     <TextBlock Margin="0,0,20,6" Foreground="{DynamicResource ThemeTextBrush}" FontSize="11">
-                                        🌐 <Hyperlink NavigateUri="https://audiobookbangla.com" RequestNavigate="Hyperlink_RequestNavigate">Audiobook Bangla</Hyperlink>
+                                        <Hyperlink NavigateUri="https://audiobookbangla.com" RequestNavigate="Hyperlink_RequestNavigate">Audiobook Bangla</Hyperlink>
                                     </TextBlock>
                                 </WrapPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Content sources (attribution required by QuranEnc / HadeethEnc / IslamHouse) -->
+                        <Border Style="{StaticResource PremiumCardStyle}">
+                            <StackPanel>
+                                <TextBlock Text="{DynamicResource Section_ContentSources}" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource ThemeSecondaryBrush}" Margin="0,0,0,8"/>
+                                <TextBlock Text="{DynamicResource ContentSources_Note}" FontSize="11" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.7" TextWrapping="Wrap" Margin="0,0,0,8"/>
+                                <WrapPanel>
+                                    <TextBlock Margin="0,0,20,6" Foreground="{DynamicResource ThemeTextBrush}" FontSize="11">
+                                        <Hyperlink NavigateUri="https://quranenc.com" RequestNavigate="Hyperlink_RequestNavigate">QuranEnc.com</Hyperlink>
+                                    </TextBlock>
+                                    <TextBlock Margin="0,0,20,6" Foreground="{DynamicResource ThemeTextBrush}" FontSize="11">
+                                        <Hyperlink NavigateUri="https://hadeethenc.com" RequestNavigate="Hyperlink_RequestNavigate">HadeethEnc.com</Hyperlink>
+                                    </TextBlock>
+                                    <TextBlock Margin="0,0,20,6" Foreground="{DynamicResource ThemeTextBrush}" FontSize="11">
+                                        <Hyperlink NavigateUri="https://islamhouse.com" RequestNavigate="Hyperlink_RequestNavigate">IslamHouse.com</Hyperlink>
+                                    </TextBlock>
+                                </WrapPanel>
+                                <CheckBox x:Name="ShowDailyHadithInput" Content="{DynamicResource Setting_ShowDailyHadith}" Margin="0,6,0,0" Foreground="{DynamicResource ThemeTextBrush}"/>
                             </StackPanel>
                         </Border>
 
@@ -1276,14 +1298,14 @@
             </TabItem>
 
             <!-- TAB 6: DOCUMENT (Exhaustive High-Fidelity Guide) -->
-            <TabItem Header="📄 Document">
+            <TabItem Header="Document">
                 <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,5,5,0">
                     <StackPanel Margin="0,0,5,20">
                         
                         <!-- WELCOME SECTION -->
                         <Border Style="{StaticResource PremiumCardStyle}">
                             <StackPanel>
-                                <TextBlock Text="📖 Daily Prayer Timer — Comprehensive User Documentation" FontWeight="Bold" FontSize="18" Foreground="{DynamicResource ThemeSecondaryBrush}" Margin="0,0,0,8"/>
+                                <TextBlock Text="Daily Prayer Timer — Comprehensive User Documentation" FontWeight="Bold" FontSize="18" Foreground="{DynamicResource ThemeSecondaryBrush}" Margin="0,0,0,8"/>
                                 <TextBlock TextWrapping="Wrap" FontSize="12.5" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.9" LineHeight="20">
                                     Assalamu Alaikum! Welcome to the official User Guide for the Daily Prayer Timer (Native Windows Edition). This comprehensive handbook details every single section, utility, settings page, and hidden convenience of the application, ensuring you can tailor the software perfectly to your daily schedule and spiritual routine.
                                 </TextBlock>
@@ -1293,24 +1315,24 @@
                         <!-- PRAYER TIMES ENGINE -->
                         <Border Style="{StaticResource PremiumCardStyle}">
                             <StackPanel>
-                                <TextBlock Text="🕋 Core Prayer Times &amp; Calculation Engine" FontWeight="Bold" FontSize="15" Foreground="{DynamicResource ThemeSecondaryBrush}" Margin="0,0,0,6"/>
+                                <TextBlock Text="Core Prayer Times &amp; Calculation Engine" FontWeight="Bold" FontSize="15" Foreground="{DynamicResource ThemeSecondaryBrush}" Margin="0,0,0,6"/>
                                 <TextBlock TextWrapping="Wrap" FontSize="12" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.8" LineHeight="18" Margin="0,0,0,8">
                                     At the heart of the software is a robust astronomical calculation system based on your geographical coordinates (Latitude &amp; Longitude).
                                 </TextBlock>
                                 <BulletDecorator Margin="0,2,0,2">
-                                    <BulletDecorator.Bullet><TextBlock Text="📍" FontSize="11"/></BulletDecorator.Bullet>
+                                    <BulletDecorator.Bullet><Ellipse Width="5" Height="5" Fill="{DynamicResource ThemeSecondaryBrush}" Margin="0,6,0,0" VerticalAlignment="Top"/></BulletDecorator.Bullet>
                                     <TextBlock TextWrapping="Wrap" FontSize="11.5" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.8" Margin="10,0,0,0"><Bold>Automatic Location Autocomplete:</Bold> Powered by LocationIQ API. Type your city, village, or district name in the search box, and click Search. The software instantly fetches and inputs the exact Latitude, Longitude, and formatted display name automatically.</TextBlock>
                                 </BulletDecorator>
                                 <BulletDecorator Margin="0,2,0,2">
-                                    <BulletDecorator.Bullet><TextBlock Text="⚙️" FontSize="11"/></BulletDecorator.Bullet>
+                                    <BulletDecorator.Bullet><Ellipse Width="5" Height="5" Fill="{DynamicResource ThemeSecondaryBrush}" Margin="0,6,0,0" VerticalAlignment="Top"/></BulletDecorator.Bullet>
                                     <TextBlock TextWrapping="Wrap" FontSize="11.5" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.8" Margin="10,0,0,0"><Bold>25 Calculation Methods:</Bold> Supports all major regional bodies, including Karachi, ISNA, Moonsighting Committee, Makkah, JAKIM (Malaysia), MoRA (Indonesia), Egypt, Gulf, and a fully custom <Bold>Manual Angle</Bold> selection where you can set custom Fajr and Isha astronomical twilight angles directly.</TextBlock>
                                 </BulletDecorator>
                                 <BulletDecorator Margin="0,2,0,2">
-                                    <BulletDecorator.Bullet><TextBlock Text="🕒" FontSize="11"/></BulletDecorator.Bullet>
+                                    <BulletDecorator.Bullet><Ellipse Width="5" Height="5" Fill="{DynamicResource ThemeSecondaryBrush}" Margin="0,6,0,0" VerticalAlignment="Top"/></BulletDecorator.Bullet>
                                     <TextBlock TextWrapping="Wrap" FontSize="11.5" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.8" Margin="10,0,0,0"><Bold>Suhur &amp; Iftar Offsets:</Bold> Granularly pad calculations. Add or subtract minutes from computed Suhur and Iftar timings to align exactly with your local mosque or regional criteria.</TextBlock>
                                 </BulletDecorator>
                                 <BulletDecorator Margin="0,2,0,2">
-                                    <BulletDecorator.Bullet><TextBlock Text="📅" FontSize="11"/></BulletDecorator.Bullet>
+                                    <BulletDecorator.Bullet><Ellipse Width="5" Height="5" Fill="{DynamicResource ThemeSecondaryBrush}" Margin="0,6,0,0" VerticalAlignment="Top"/></BulletDecorator.Bullet>
                                     <TextBlock TextWrapping="Wrap" FontSize="11.5" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.8" Margin="10,0,0,0"><Bold>Hijri Adjustments:</Bold> Easily adjust the Hijri calendar date offset (e.g., -2, -1, 0, +1, +2 days) to synchronize the Islamic calendar day with local moon sightings perfectly.</TextBlock>
                                 </BulletDecorator>
                             </StackPanel>
@@ -1319,24 +1341,24 @@
                         <!-- IM-DEPTH NOTIFICATION ENGINE -->
                         <Border Style="{StaticResource PremiumCardStyle}">
                             <StackPanel>
-                                <TextBlock Text="🔔 Adhan, Reminders, and Audio Customization" FontWeight="Bold" FontSize="15" Foreground="{DynamicResource ThemeSecondaryBrush}" Margin="0,0,0,6"/>
+                                <TextBlock Text="Adhan, Reminders, and Audio Customization" FontWeight="Bold" FontSize="15" Foreground="{DynamicResource ThemeSecondaryBrush}" Margin="0,0,0,6"/>
                                 <TextBlock TextWrapping="Wrap" FontSize="12" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.8" LineHeight="18" Margin="0,0,0,8">
                                     The software features a dual auditory/visual notification platform designed to keep you aware of prayer times in real-time, whether active or silent.
                                 </TextBlock>
                                 <BulletDecorator Margin="0,2,0,2">
-                                    <BulletDecorator.Bullet><TextBlock Text="📢" FontSize="11"/></BulletDecorator.Bullet>
+                                    <BulletDecorator.Bullet><Ellipse Width="5" Height="5" Fill="{DynamicResource ThemeSecondaryBrush}" Margin="0,6,0,0" VerticalAlignment="Top"/></BulletDecorator.Bullet>
                                     <TextBlock TextWrapping="Wrap" FontSize="11.5" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.8" Margin="10,0,0,0"><Bold>Adhan Sound Toggles &amp; Presets:</Bold> Choose built-in high-quality MP3 tracks (Makkah, Madinah, Alafasy, Nasser Al-Qatami, Mohammad Al-Menshawy) or upload your own favorite custom Adhan MP3/WAV file. Includes independent toggles for Fajr, Dhuhr, Asr, Maghrib, and Isha.</TextBlock>
                                 </BulletDecorator>
                                 <BulletDecorator Margin="0,2,0,2">
-                                    <BulletDecorator.Bullet><TextBlock Text="🔔" FontSize="11"/></BulletDecorator.Bullet>
+                                    <BulletDecorator.Bullet><Ellipse Width="5" Height="5" Fill="{DynamicResource ThemeSecondaryBrush}" Margin="0,6,0,0" VerticalAlignment="Top"/></BulletDecorator.Bullet>
                                     <TextBlock TextWrapping="Wrap" FontSize="11.5" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.8" Margin="10,0,0,0"><Bold>Pre-Adhan Alerts:</Bold> Set an offset (e.g., 10 minutes before) to receive a gentle Windows toast reminder so you can prepare for wudu and prayer ahead of time.</TextBlock>
                                 </BulletDecorator>
                                 <BulletDecorator Margin="0,2,0,2">
-                                    <BulletDecorator.Bullet><TextBlock Text="🕌" FontSize="11"/></BulletDecorator.Bullet>
+                                    <BulletDecorator.Bullet><Ellipse Width="5" Height="5" Fill="{DynamicResource ThemeSecondaryBrush}" Margin="0,6,0,0" VerticalAlignment="Top"/></BulletDecorator.Bullet>
                                     <TextBlock TextWrapping="Wrap" FontSize="11.5" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.8" Margin="10,0,0,0"><Bold>Jamaat Reminders &amp; Timer Popups:</Bold> Log custom congregation (Jamaat) times. The app pops up a beautiful countdown window prior to established Jamaat, helping you catch congregational prayers.</TextBlock>
                                 </BulletDecorator>
                                 <BulletDecorator Margin="0,2,0,2">
-                                    <BulletDecorator.Bullet><TextBlock Text="🌙" FontSize="11"/></BulletDecorator.Bullet>
+                                    <BulletDecorator.Bullet><Ellipse Width="5" Height="5" Fill="{DynamicResource ThemeSecondaryBrush}" Margin="0,6,0,0" VerticalAlignment="Top"/></BulletDecorator.Bullet>
                                     <TextBlock TextWrapping="Wrap" FontSize="11.5" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.8" Margin="10,0,0,0"><Bold>Tahajjud Adhan Alerts:</Bold> Enable independent audio notifications for Tahajjud (night prayer), calculated dynamically during the final third of the night.</TextBlock>
                                 </BulletDecorator>
                             </StackPanel>
@@ -1345,20 +1367,20 @@
                         <!-- SPIRITUAL JOURNAL TRACKER -->
                         <Border Style="{StaticResource PremiumCardStyle}">
                             <StackPanel>
-                                <TextBlock Text="📊 Spiritual Tracker &amp; Progress Journal" FontWeight="Bold" FontSize="15" Foreground="{DynamicResource ThemeSecondaryBrush}" Margin="0,0,0,6"/>
+                                <TextBlock Text="Spiritual Tracker &amp; Progress Journal" FontWeight="Bold" FontSize="15" Foreground="{DynamicResource ThemeSecondaryBrush}" Margin="0,0,0,6"/>
                                 <TextBlock TextWrapping="Wrap" FontSize="12" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.8" LineHeight="18" Margin="0,0,0,8">
                                     Keep track of your spiritual consistency with a built-in progress log and data syncing features.
                                 </TextBlock>
                                 <BulletDecorator Margin="0,2,0,2">
-                                    <BulletDecorator.Bullet><TextBlock Text="✅" FontSize="11"/></BulletDecorator.Bullet>
+                                    <BulletDecorator.Bullet><Ellipse Width="5" Height="5" Fill="{DynamicResource ThemeSecondaryBrush}" Margin="0,6,0,0" VerticalAlignment="Top"/></BulletDecorator.Bullet>
                                     <TextBlock TextWrapping="Wrap" FontSize="11.5" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.8" Margin="10,0,0,0"><Bold>Spiritual Progress Logs:</Bold> Simply check off Fajr, Dhuhr, Asr, Maghrib, and Isha. The app automatically flags any unchecked prayers as Qadha (missed) as soon as the subsequent prayer's time starts, making manual journaling obsolete.</TextBlock>
                                 </BulletDecorator>
                                 <BulletDecorator Margin="0,2,0,2">
-                                    <BulletDecorator.Bullet><TextBlock Text="📈" FontSize="11"/></BulletDecorator.Bullet>
+                                    <BulletDecorator.Bullet><Ellipse Width="5" Height="5" Fill="{DynamicResource ThemeSecondaryBrush}" Margin="0,6,0,0" VerticalAlignment="Top"/></BulletDecorator.Bullet>
                                     <TextBlock TextWrapping="Wrap" FontSize="11.5" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.8" Margin="10,0,0,0"><Bold>Deeds &amp; Popups:</Bold> Get a prompt after your local Jamaat finishes to log quick spiritual actions (charity, helper, Quran reading, etc.). Get a daily night summary popup highlighting your day's achievements.</TextBlock>
                                 </BulletDecorator>
                                 <BulletDecorator Margin="0,2,0,2">
-                                    <BulletDecorator.Bullet><TextBlock Text="💾" FontSize="11"/></BulletDecorator.Bullet>
+                                    <BulletDecorator.Bullet><Ellipse Width="5" Height="5" Fill="{DynamicResource ThemeSecondaryBrush}" Margin="0,6,0,0" VerticalAlignment="Top"/></BulletDecorator.Bullet>
                                     <TextBlock TextWrapping="Wrap" FontSize="11.5" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.8" Margin="10,0,0,0"><Bold>Advanced Backups:</Bold> Export data as standard ZIP files. Configure automatic scheduled backups (Daily, Weekly, Monthly) to custom folders so your history remains safe.</TextBlock>
                                 </BulletDecorator>
                             </StackPanel>
@@ -1367,20 +1389,20 @@
                         <!-- WINDOWS INTEGRATION AND TRAY -->
                         <Border Style="{StaticResource PremiumCardStyle}">
                             <StackPanel>
-                                <TextBlock Text="🖥️ Premium Windows Taskbar &amp; Tray Customization" FontWeight="Bold" FontSize="15" Foreground="{DynamicResource ThemeSecondaryBrush}" Margin="0,0,0,6"/>
+                                <TextBlock Text="Premium Windows Taskbar &amp; Tray Customization" FontWeight="Bold" FontSize="15" Foreground="{DynamicResource ThemeSecondaryBrush}" Margin="0,0,0,6"/>
                                 <TextBlock TextWrapping="Wrap" FontSize="12" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.8" LineHeight="18" Margin="0,0,0,8">
                                     The software features premium integration hooks designed to blend right into your desktop environment.
                                 </TextBlock>
                                 <BulletDecorator Margin="0,2,0,2">
-                                    <BulletDecorator.Bullet><TextBlock Text="⭐" FontSize="11"/></BulletDecorator.Bullet>
+                                    <BulletDecorator.Bullet><Ellipse Width="5" Height="5" Fill="{DynamicResource ThemeSecondaryBrush}" Margin="0,6,0,0" VerticalAlignment="Top"/></BulletDecorator.Bullet>
                                     <TextBlock TextWrapping="Wrap" FontSize="11.5" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.8" Margin="10,0,0,0"><Bold>Floating Overlay Widget:</Bold> Enable a translucent glassmorphic widget displaying the active prayer and countdown. Double-click to toggle, click and drag to place anywhere on your screen. Coordinates are saved automatically.</TextBlock>
                                 </BulletDecorator>
                                 <BulletDecorator Margin="0,2,0,2">
-                                    <BulletDecorator.Bullet><TextBlock Text="⏰" FontSize="11"/></BulletDecorator.Bullet>
+                                    <BulletDecorator.Bullet><Ellipse Width="5" Height="5" Fill="{DynamicResource ThemeSecondaryBrush}" Margin="0,6,0,0" VerticalAlignment="Top"/></BulletDecorator.Bullet>
                                     <TextBlock TextWrapping="Wrap" FontSize="11.5" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.8" Margin="10,0,0,0"><Bold>3 Taskbar Styles:</Bold> Customize the Windows taskbar integration from Settings. Choose <Bold>Enhanced Taskbar Timer</Bold> (a floating timer widget positioned perfectly to the left/right of your tray), <Bold>Integrated Taskbar</Bold> (Win 11 center alignment), or legacy <Bold>DeskBand</Bold>.</TextBlock>
                                 </BulletDecorator>
                                 <BulletDecorator Margin="0,2,0,2">
-                                    <BulletDecorator.Bullet><TextBlock Text="🛸" FontSize="11"/></BulletDecorator.Bullet>
+                                    <BulletDecorator.Bullet><Ellipse Width="5" Height="5" Fill="{DynamicResource ThemeSecondaryBrush}" Margin="0,6,0,0" VerticalAlignment="Top"/></BulletDecorator.Bullet>
                                     <TextBlock TextWrapping="Wrap" FontSize="11.5" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.8" Margin="10,0,0,0"><Bold>Premium Tray Menu:</Bold> Right-click the green dome icon in your system tray to instantly view a real-time countdown, active prayer names, and direct settings/timer toggles without opening the app.</TextBlock>
                                 </BulletDecorator>
                             </StackPanel>
@@ -1389,13 +1411,13 @@
                         <!-- COMPREHENSIVE SETTINGS CONFIGURATION DIRECTORY -->
                         <Border Style="{StaticResource PremiumCardStyle}">
                             <StackPanel>
-                                <TextBlock Text="⚙️ Comprehensive Settings Configuration Directory" FontWeight="Bold" FontSize="15" Foreground="{DynamicResource ThemePrimaryBrush}" Margin="0,0,0,8"/>
+                                <TextBlock Text="Comprehensive Settings Configuration Directory" FontWeight="Bold" FontSize="15" Foreground="{DynamicResource ThemePrimaryBrush}" Margin="0,0,0,8"/>
                                 <TextBlock TextWrapping="Wrap" FontSize="12" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.8" LineHeight="18" Margin="0,0,0,10">
                                     Every configuration panel in the software is detailed below. Learn what each switch does, why it is essential for your spiritual scheduling, and how the underlying algorithms operate:
                                 </TextBlock>
 
                                 <!-- CATEGORY 1: PRAYER CALCULATIONS -->
-                                <TextBlock Text="🕋 1. Core Prayer Calculations &amp; Timing Settings" FontWeight="Bold" FontSize="13" Foreground="{DynamicResource ThemeSecondaryBrush}" Margin="0,5,0,4"/>
+                                <TextBlock Text="1. Core Prayer Calculations &amp; Timing Settings" FontWeight="Bold" FontSize="13" Foreground="{DynamicResource ThemeSecondaryBrush}" Margin="0,5,0,4"/>
                                 <BulletDecorator Margin="0,2,0,2">
                                     <BulletDecorator.Bullet><TextBlock Text="•" Foreground="{DynamicResource ThemePrimaryBrush}" FontSize="12"/></BulletDecorator.Bullet>
                                     <TextBlock TextWrapping="Wrap" FontSize="11.5" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.8" Margin="10,0,0,0">
@@ -1428,7 +1450,7 @@
                                 </BulletDecorator>
 
                                 <!-- CATEGORY 2: SPIRITUAL TRACKER -->
-                                <TextBlock Text="📊 2. Tracker, Deeds, &amp; Auto-Backups" FontWeight="Bold" FontSize="13" Foreground="{DynamicResource ThemeSecondaryBrush}" Margin="0,8,0,4"/>
+                                <TextBlock Text="2. Tracker, Deeds, &amp; Auto-Backups" FontWeight="Bold" FontSize="13" Foreground="{DynamicResource ThemeSecondaryBrush}" Margin="0,8,0,4"/>
                                 <BulletDecorator Margin="0,2,0,2">
                                     <BulletDecorator.Bullet><TextBlock Text="•" Foreground="{DynamicResource ThemePrimaryBrush}" FontSize="12"/></BulletDecorator.Bullet>
                                     <TextBlock TextWrapping="Wrap" FontSize="11.5" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.8" Margin="10,0,0,0">
@@ -1468,7 +1490,7 @@
                                 <BulletDecorator Margin="0,2,0,2">
                                     <BulletDecorator.Bullet><TextBlock Text="•" Foreground="{DynamicResource ThemePrimaryBrush}" FontSize="12"/></BulletDecorator.Bullet>
                                     <TextBlock TextWrapping="Wrap" FontSize="11.5" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.8" Margin="10,0,0,0">
-                                        <Bold>Global Leaderboard &amp; Hall of Fame:</Bold> After syncing, your monthly prayer statistics automatically appear on the shared Global Leaderboard in the Tracker tab. Rankings are sorted by completion rate and total prayers. The top three users earn medal icons (🥇🥈🥉). The <Bold>Hall of Fame</Bold> sub-tab permanently records the previous months' top three champions. Enable <Bold>Anonymous Mode</Bold> in Tracker settings if you prefer to appear as "Anonymous" on the board.
+                                        <Bold>Global Leaderboard &amp; Hall of Fame:</Bold> After you turn on <Bold>Show me on the global leaderboard</Bold> in Tracker settings, your monthly prayer statistics appear on the shared Global Leaderboard in the Tracker tab. It is off by default for new users. Rankings are sorted by completion rate and total prayers. The top three users earn medal icons (). The <Bold>Hall of Fame</Bold> sub-tab permanently records the previous months' top three champions. Enable <Bold>Anonymous Mode</Bold> in Tracker settings if you prefer to appear as "Anonymous" on the board.
                                     </TextBlock>
                                 </BulletDecorator>
                                 <BulletDecorator Margin="0,2,0,2">
@@ -1479,7 +1501,7 @@
                                 </BulletDecorator>
 
                                 <!-- CATEGORY 3: REMINDERS & AUDIO -->
-                                <TextBlock Text="🔔 3. Audio, Alerts, &amp; Adhan Personalization" FontWeight="Bold" FontSize="13" Foreground="{DynamicResource ThemeSecondaryBrush}" Margin="0,8,0,4"/>
+                                <TextBlock Text="3. Audio, Alerts, &amp; Adhan Personalization" FontWeight="Bold" FontSize="13" Foreground="{DynamicResource ThemeSecondaryBrush}" Margin="0,8,0,4"/>
                                 <BulletDecorator Margin="0,2,0,2">
                                     <BulletDecorator.Bullet><TextBlock Text="•" Foreground="{DynamicResource ThemePrimaryBrush}" FontSize="12"/></BulletDecorator.Bullet>
                                     <TextBlock TextWrapping="Wrap" FontSize="11.5" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.8" Margin="10,0,0,0">
@@ -1506,7 +1528,7 @@
                                 </BulletDecorator>
 
                                 <!-- CATEGORY 4: THEME & WINDOWS -->
-                                <TextBlock Text="🎨 4. Layout, Themes, Interface &amp; Customization" FontWeight="Bold" FontSize="13" Foreground="{DynamicResource ThemeSecondaryBrush}" Margin="0,8,0,4"/>
+                                <TextBlock Text="4. Layout, Themes, Interface &amp; Customization" FontWeight="Bold" FontSize="13" Foreground="{DynamicResource ThemeSecondaryBrush}" Margin="0,8,0,4"/>
                                 <BulletDecorator Margin="0,2,0,2">
                                     <BulletDecorator.Bullet><TextBlock Text="•" Foreground="{DynamicResource ThemePrimaryBrush}" FontSize="12"/></BulletDecorator.Bullet>
                                     <TextBlock TextWrapping="Wrap" FontSize="11.5" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.8" Margin="10,0,0,0">
@@ -1543,21 +1565,21 @@
                         <!-- LATEST NEW UPDATES (CHANGELOG SUMMARY) -->
                         <Border Style="{StaticResource PremiumCardStyle}">
                             <StackPanel>
-                                <TextBlock Text="✨ What's New in Version 2.10.0" FontWeight="Bold" FontSize="15" Foreground="{DynamicResource ThemeWarningBrush}" Margin="0,0,0,6"/>
+                                <TextBlock Text="What's New in Version 2.10.0" FontWeight="Bold" FontSize="15" Foreground="{DynamicResource ThemeWarningBrush}" Margin="0,0,0,6"/>
                                 <BulletDecorator Margin="0,2,0,2">
-                                    <BulletDecorator.Bullet><TextBlock Text="✅" FontSize="11"/></BulletDecorator.Bullet>
+                                    <BulletDecorator.Bullet><Ellipse Width="5" Height="5" Fill="{DynamicResource ThemeSecondaryBrush}" Margin="0,6,0,0" VerticalAlignment="Top"/></BulletDecorator.Bullet>
                                     <TextBlock TextWrapping="Wrap" FontSize="11.5" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.8" Margin="10,0,0,0"><Bold>Overlay Click-Through &amp; Transparency:</Bold> Desktop overlay window now supports full click-through mode and configurable opacity/transparency controls.</TextBlock>
                                 </BulletDecorator>
                                 <BulletDecorator Margin="0,2,0,2">
-                                    <BulletDecorator.Bullet><TextBlock Text="✅" FontSize="11"/></BulletDecorator.Bullet>
+                                    <BulletDecorator.Bullet><Ellipse Width="5" Height="5" Fill="{DynamicResource ThemeSecondaryBrush}" Margin="0,6,0,0" VerticalAlignment="Top"/></BulletDecorator.Bullet>
                                     <TextBlock TextWrapping="Wrap" FontSize="11.5" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.8" Margin="10,0,0,0"><Bold>Dynamic System Light/Dark Themes:</Bold> Complete support for System High-Contrast Light, OLED Dark, and automatic Windows Light/Dark/Accent theme sync in real time.</TextBlock>
                                 </BulletDecorator>
                                 <BulletDecorator Margin="0,2,0,2">
-                                    <BulletDecorator.Bullet><TextBlock Text="✅" FontSize="11"/></BulletDecorator.Bullet>
+                                    <BulletDecorator.Bullet><Ellipse Width="5" Height="5" Fill="{DynamicResource ThemeSecondaryBrush}" Margin="0,6,0,0" VerticalAlignment="Top"/></BulletDecorator.Bullet>
                                     <TextBlock TextWrapping="Wrap" FontSize="11.5" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.8" Margin="10,0,0,0"><Bold>ComboBox Custom Templates:</Bold> Replaced all standard Select Boxes with beautiful custom themes to guarantee high legibility across all custom styles.</TextBlock>
                                 </BulletDecorator>
                                 <BulletDecorator Margin="0,2,0,2">
-                                    <BulletDecorator.Bullet><TextBlock Text="✅" FontSize="11"/></BulletDecorator.Bullet>
+                                    <BulletDecorator.Bullet><Ellipse Width="5" Height="5" Fill="{DynamicResource ThemeSecondaryBrush}" Margin="0,6,0,0" VerticalAlignment="Top"/></BulletDecorator.Bullet>
                                     <TextBlock TextWrapping="Wrap" FontSize="11.5" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.8" Margin="10,0,0,0"><Bold>Diagnostics and Support:</Bold> Added a "Clear Logs" button for quick log purging, and direct official Microsoft Store support resources link.</TextBlock>
                                 </BulletDecorator>
                             </StackPanel>
@@ -1566,7 +1588,7 @@
                         <!-- SYSTEM DIAGNOSTIC LOGS CARD -->
                         <Border Style="{StaticResource PremiumCardStyle}">
                             <StackPanel>
-                                <TextBlock Text="🛠️ System Diagnostic Logs" FontWeight="Bold" FontSize="15" Foreground="#f87171" Margin="0,0,0,6"/>
+                                <TextBlock Text="System Diagnostic Logs" FontWeight="Bold" FontSize="15" Foreground="#f87171" Margin="0,0,0,6"/>
                                 <TextBlock TextWrapping="Wrap" FontSize="11.5" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.8" Margin="0,0,0,8">
                                     If you encounter any issues, you can review the internal application logs below. Select the log type, read or copy the logs to share them directly with the developer:
                                 </TextBlock>
@@ -1579,18 +1601,18 @@
                                         <ColumnDefinition Width="Auto" />
                                     </Grid.ColumnDefinitions>
                                     <ComboBox x:Name="LogTypeCombo" SelectionChanged="LogTypeCombo_SelectionChanged" Background="{DynamicResource ThemeCardBgBrush}" Foreground="{DynamicResource ThemeTextBrush}" BorderBrush="#40FFFFFF" Padding="5">
-                                        <ComboBoxItem Content="Application Events (app_log.txt)" Tag="app_log.txt" IsSelected="True"/>
-                                        <ComboBoxItem Content="Audio Notification Logs (audio_log.txt)" Tag="audio_log.txt"/>
+                                        <ComboBoxItem Content="{DynamicResource S_LogApp}" Tag="app_log.txt" IsSelected="True"/>
+                                        <ComboBoxItem Content="{DynamicResource S_LogAudio}" Tag="audio_log.txt"/>
                                     </ComboBox>
-                                    <Button Grid.Column="1" Content="🔄 Refresh" Click="RefreshLogs_Click" Margin="8,0,0,0" Padding="12,5" Background="{DynamicResource ThemeCardBgBrush}" Foreground="{DynamicResource ThemeTextBrush}" BorderBrush="#40FFFFFF" Cursor="Hand"/>
-                                    <Button Grid.Column="2" Content="📋 Copy Logs" Click="CopyLogs_Click" Margin="8,0,0,0" Padding="12,5" Background="{DynamicResource ThemePrimaryBrush}" Foreground="{DynamicResource ThemeTextBrush}" BorderThickness="0" Cursor="Hand">
+                                    <Button Grid.Column="1" Content="{DynamicResource S_Refresh}" Click="RefreshLogs_Click" Margin="8,0,0,0" Padding="12,5" Background="{DynamicResource ThemeCardBgBrush}" Foreground="{DynamicResource ThemeTextBrush}" BorderBrush="#40FFFFFF" Cursor="Hand"/>
+                                    <Button Grid.Column="2" Content="{DynamicResource S_CopyLogs}" Click="CopyLogs_Click" Margin="8,0,0,0" Padding="12,5" Background="{DynamicResource ThemePrimaryBrush}" Foreground="{DynamicResource ThemeTextBrush}" BorderThickness="0" Cursor="Hand">
                                         <Button.Resources>
                                             <Style TargetType="Border">
                                                 <Setter Property="CornerRadius" Value="4"/>
                                             </Style>
                                         </Button.Resources>
                                     </Button>
-                                    <Button Grid.Column="3" Content="🗑️ Clear Logs" Click="ClearLogs_Click" Margin="8,0,0,0" Padding="12,5" Background="{DynamicResource ThemeProhibitedBgBrush}" Foreground="{DynamicResource ThemeTextBrush}" BorderThickness="1" BorderBrush="{DynamicResource ThemeCardBorderBrush}" Cursor="Hand">
+                                    <Button Grid.Column="3" Content="{DynamicResource S_ClearLogs}" Click="ClearLogs_Click" Margin="8,0,0,0" Padding="12,5" Background="{DynamicResource ThemeProhibitedBgBrush}" Foreground="{DynamicResource ThemeTextBrush}" BorderThickness="1" BorderBrush="{DynamicResource ThemeCardBorderBrush}" Cursor="Hand">
                                         <Button.Resources>
                                             <Style TargetType="Border">
                                                 <Setter Property="CornerRadius" Value="4"/>

@@ -63,9 +63,15 @@ namespace DailyPrayerTime.Native
             UpdateViewForTab();
         }
 
+        private static string LocalizedPrayer(string key)
+        {
+            string v = LocalizationManager.Instance.GetString("Prayer_" + key);
+            return v.StartsWith("Prayer_") ? key : v;
+        }
+
         private void UpdateDateDisplay(DateTime date)
         {
-            CurrentDateLabel.Text = date.ToString("dd MMM").ToUpper();
+            CurrentDateLabel.Text = date.ToString("dd MMM", new System.Globalization.CultureInfo(SettingsManager.Current.Language ?? "en")).ToUpper();
             
             try
             {
@@ -75,8 +81,8 @@ namespace DailyPrayerTime.Native
                 int m = calendar.GetMonth(hijriDate);
                 int y = calendar.GetYear(hijriDate);
                 
-                string[] months = { "", "Muharram", "Safar", "Rabi' al-awwal", "Rabi' al-thani", "Jumada al-ula", "Jumada al-akhira", "Rajab", "Sha'ban", "Ramadan", "Shawwal", "Dhu al-Qi'dah", "Dhu al-Hijjah" };
-                HijriDateLabel.Text = $"{d} {months[m].ToUpper()} {y} AH";
+                var loc = LocalizationManager.Instance;
+                HijriDateLabel.Text = $"{d} {loc.GetString("Month_Hijri_" + m)} {y} {loc.GetString("Label_HijriSuffix")}";
             }
             catch { HijriDateLabel.Text = ""; }
         }
@@ -152,7 +158,8 @@ namespace DailyPrayerTime.Native
 
                     var item = new PrayerTrackItem
                     {
-                        PrayerName = p == "Adhkar" ? "ADHKAR & DUAS" : (p == "Jumuah" ? "JUMU'AH" : p.ToUpper()),
+                        PrayerKey = p,
+                        PrayerName = p == "Adhkar" ? LocalizationManager.Instance.GetString("Trk_AdhkarDuas") : LocalizedPrayer(p),
                         Deeds = deeds,
                         IsEnabled = isEnabled
                     };
@@ -182,7 +189,7 @@ namespace DailyPrayerTime.Native
                 }
 
                 // Qadha logic for current view (if it's a fard prayer)
-                if (item.PrayerName != "ADHKAR & DUAS")
+                if (item.PrayerKey != "Adhkar")
                 {
                     var fardDeed = item.Deeds.FirstOrDefault(d => d.Type == DeedType.Fard);
                     if (fardDeed != null && fardDeed.IsEnabled && !fardDeed.IsChecked)
@@ -197,7 +204,7 @@ namespace DailyPrayerTime.Native
                             // For today, it's Qadha only if the *next* prayer has started
                             // item.IsEnabled being true only means it HAS started.
                             // We need to know if it has ENDED.
-                            if (IsPrayerEnded(item.PrayerName))
+                            if (IsPrayerEnded(item.PrayerKey))
                             {
                                 qadhaCount++;
                             }
@@ -812,12 +819,12 @@ namespace DailyPrayerTime.Native
             var originalContent = ((StackPanel)((Button)sender).Content);
             var textBlock = (TextBlock)originalContent.Children[1];
             string originalText = textBlock.Text;
-            textBlock.Text = "Syncing...";
+            textBlock.Text = LocalizationManager.Instance.GetString("Trk_Syncing");
 
             try
             {
                 await Services.CloudSyncService.Instance.SyncAllAsync();
-                textBlock.Text = "Done!";
+                textBlock.Text = LocalizationManager.Instance.GetString("Trk_SyncDone");
                 System.Windows.MessageBox.Show(
                     "Current month data synced to cloud successfully!",
                     "Cloud Sync",
@@ -826,7 +833,7 @@ namespace DailyPrayerTime.Native
             }
             catch (Exception ex)
             {
-                textBlock.Text = "Failed";
+                textBlock.Text = LocalizationManager.Instance.GetString("Trk_SyncFailed");
                 System.Windows.MessageBox.Show(
                     $"Sync failed: {ex.Message}",
                     "Error",
@@ -898,6 +905,8 @@ namespace DailyPrayerTime.Native
             PropertyChanged?.Invoke(this, new System.ComponentModel.PropertyChangedEventArgs(nameof(CompletionText)));
         }
         public string PrayerName { get; set; } = string.Empty;
+        /// <summary>Untranslated prayer key ("Fajr", "Adhkar", ...) for logic checks.</summary>
+        public string PrayerKey { get; set; } = string.Empty;
         public bool IsEnabled { get; set; } = true;
         public List<DeedEntry> Deeds { get; set; } = new();
         public string CompletionText 
@@ -907,9 +916,9 @@ namespace DailyPrayerTime.Native
                 var fardDeed = Deeds.FirstOrDefault(d => d.Type == DeedType.Fard);
                 if (fardDeed != null)
                 {
-                    return fardDeed.IsChecked ? "1/1 Done" : "0/1 Done";
+                    return string.Format(LocalizationManager.Instance.GetString("Trk_CompletedFmt"), fardDeed.IsChecked ? 1 : 0, 1);
                 }
-                return $"{Deeds.Count(d => d.IsChecked)}/{Deeds.Count} Done";
+                return string.Format(LocalizationManager.Instance.GetString("Trk_CompletedFmt"), Deeds.Count(d => d.IsChecked), Deeds.Count);
             }
         }
     }

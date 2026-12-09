@@ -83,8 +83,8 @@ namespace DailyPrayerTime.Native.Views
             {
                 MyRankCard.Visibility = Visibility.Visible;
                 MyRankText.Text = $"#{myEntry.Rank}";
-                MyNameText.Text = myEntry.IsAnonymous ? "You (Anonymous)" : $"You ({myEntry.DisplayName})";
-                MyStatsText.Text = $"{myEntry.TotalPrayersCompleted} prayers · {myEntry.TotalDaysTracked} days tracked";
+                MyNameText.Text = string.Format(LocalizationManager.Instance.GetString("Lb_MeFmt"), myEntry.IsAnonymous ? LocalizationManager.Instance.GetString("Lb_Anonymous") : myEntry.DisplayName);
+                MyStatsText.Text = string.Format(LocalizationManager.Instance.GetString("Lb_StatsFmt"), myEntry.TotalPrayersCompleted, myEntry.TotalDaysTracked);
                 MyRateText.Text = $"{myEntry.CompletionRate}%";
             }
             else
@@ -112,7 +112,7 @@ namespace DailyPrayerTime.Native.Views
             {
                 ContentPanel.Children.Add(new TextBlock
                 {
-                    Text = "No champions yet. Complete a full month to appear here!",
+                    Text = LocalizationManager.Instance.GetString("Lb_NoChampions"),
                     Foreground = new SolidColorBrush(Colors.White),
                     Opacity = 0.5,
                     FontSize = 12,
@@ -125,9 +125,9 @@ namespace DailyPrayerTime.Native.Views
             foreach (var month in hallOfFame)
             {
                 ContentPanel.Children.Add(CreateMonthHeader(month.Month));
-                if (month.Top1 != null) ContentPanel.Children.Add(CreateChampionRow(month.Top1, "🥇", "#fbbf24"));
-                if (month.Top2 != null) ContentPanel.Children.Add(CreateChampionRow(month.Top2, "🥈", "#C0C0C0"));
-                if (month.Top3 != null) ContentPanel.Children.Add(CreateChampionRow(month.Top3, "🥉", "#CD7F32"));
+                if (month.Top1 != null) ContentPanel.Children.Add(CreateChampionRow(month.Top1, "1", "#fbbf24"));
+                if (month.Top2 != null) ContentPanel.Children.Add(CreateChampionRow(month.Top2, "2", "#C0C0C0"));
+                if (month.Top3 != null) ContentPanel.Children.Add(CreateChampionRow(month.Top3, "3", "#CD7F32"));
                 ContentPanel.Children.Add(new Border { Margin = new Thickness(0, 0, 0, 12) });
             }
         }
@@ -145,7 +145,7 @@ namespace DailyPrayerTime.Native.Views
                 Margin = new Thickness(0, 0, 0, 8),
                 Child = new TextBlock
                 {
-                    Text = $"👑 {displayMonth}",
+                    Text = displayMonth,
                     FontSize = 13,
                     FontWeight = FontWeights.Bold,
                     Foreground = new SolidColorBrush(Color.FromRgb(0xFB, 0xBF, 0x24)),
@@ -156,7 +156,7 @@ namespace DailyPrayerTime.Native.Views
 
         private Border CreateChampionRow(HallOfFameEntry entry, string medal, string medalColor)
         {
-            string displayName = entry.IsAnonymous ? "Anonymous" : entry.DisplayName;
+            string displayName = entry.IsAnonymous ? LocalizationManager.Instance.GetString("Lb_Anonymous") : entry.DisplayName;
 
             var medalText = new TextBlock
             {
@@ -179,7 +179,7 @@ namespace DailyPrayerTime.Native.Views
 
             var statsBlock = new TextBlock
             {
-                Text = $"{entry.TotalPrayersCompleted} prayers · {entry.TotalDaysTracked} days",
+                Text = string.Format(LocalizationManager.Instance.GetString("Lb_StatsFmt"), entry.TotalPrayersCompleted, entry.TotalDaysTracked),
                 FontSize = 9,
                 Foreground = new SolidColorBrush(Color.FromArgb(0x99, 0xFF, 0xFF, 0xFF)),
                 VerticalAlignment = VerticalAlignment.Center
@@ -229,15 +229,14 @@ namespace DailyPrayerTime.Native.Views
 
             string rankEmoji = entry.Rank switch
             {
-                1 => "🥇",
-                2 => "🥈",
-                3 => "🥉",
+                1 => "1",
+                2 => "2",
+                3 => "3",
                 _ => $"#{entry.Rank}"
             };
 
-            string displayName = entry.IsAnonymous ? "Anonymous" : entry.DisplayName;
-            if (isMe && !entry.IsAnonymous) displayName = $"{entry.DisplayName} (You)";
-            else if (isMe && entry.IsAnonymous) displayName = "Anonymous (You)";
+            string displayName = entry.IsAnonymous ? LocalizationManager.Instance.GetString("Lb_Anonymous") : entry.DisplayName;
+            if (isMe) displayName = string.Format(LocalizationManager.Instance.GetString("Lb_NameMeFmt"), displayName);
 
             var rankText = new TextBlock
             {
@@ -262,7 +261,7 @@ namespace DailyPrayerTime.Native.Views
 
             var statsBlock = new TextBlock
             {
-                Text = $"{entry.TotalPrayersCompleted} prayers · {entry.TotalDaysTracked}d",
+                Text = string.Format(LocalizationManager.Instance.GetString("Lb_StatsFmt"), entry.TotalPrayersCompleted, entry.TotalDaysTracked),
                 FontSize = 9,
                 Foreground = new SolidColorBrush(Color.FromArgb(0x99, 0xFF, 0xFF, 0xFF)),
                 VerticalAlignment = VerticalAlignment.Center

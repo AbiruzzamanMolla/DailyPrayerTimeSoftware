@@ -19,7 +19,7 @@
  
             <!-- Header -->
             <StackPanel Grid.Row="0" HorizontalAlignment="Center" Margin="0,5,0,20">
-                <TextBlock Text="🕌" FontSize="36" HorizontalAlignment="Center" Margin="0,0,0,10"/>
+                <Path Data="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" Width="30" Height="30" Stretch="Uniform" StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Stroke="{DynamicResource ThemeWarningBrush}" HorizontalAlignment="Center" Margin="0,0,0,10"/>
                 <TextBlock Text="{DynamicResource CardExport_Title}" FontSize="18" FontWeight="Bold" Foreground="{DynamicResource ThemeWarningBrush}" HorizontalAlignment="Center"/>
                 <TextBlock Text="{DynamicResource CardExport_SubText}" FontSize="12" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.7" HorizontalAlignment="Center" Margin="0,4,0,0" TextWrapping="Wrap" TextAlignment="Center"/>
             </StackPanel>

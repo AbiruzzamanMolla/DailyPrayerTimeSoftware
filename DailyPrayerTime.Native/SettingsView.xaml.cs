@@ -232,30 +232,14 @@ namespace DailyPrayerTime.Native
             PrimaryColorInput.Text = s.PrimaryColor;
             SecondaryColorInput.Text = s.SecondaryColor;
 
-            // Set correct theme preset combo
+            // Set correct theme preset combo. The stored preset name can be stale (colors edited
+            // or set elsewhere), so trust the colors: selecting a preset rewrites the color inputs.
             if (ThemePresetCombo != null)
             {
-                if (!string.IsNullOrEmpty(s.ThemePreset) && s.ThemePreset != "custom")
-                {
-                    SelectComboBoxItemByTag(ThemePresetCombo, s.ThemePreset);
-                }
-                else
-                {
-                    if (s.GradientStart?.ToUpper() == "#064E3B" && s.GradientEnd?.ToUpper() == "#022C22" && s.PrimaryColor?.ToUpper() == "#10B981" && s.SecondaryColor?.ToUpper() == "#34D399")
-                        SelectComboBoxItemByTag(ThemePresetCombo, "green");
-                    else if (s.GradientStart?.ToUpper() == "#0A192F" && s.GradientEnd?.ToUpper() == "#020C1B" && s.PrimaryColor?.ToUpper() == "#172A45" && s.SecondaryColor?.ToUpper() == "#64FFDA")
-                        SelectComboBoxItemByTag(ThemePresetCombo, "blue");
-                    else if (s.GradientStart?.ToUpper() == "#1F1D1A" && s.GradientEnd?.ToUpper() == "#0D0C0B" && s.PrimaryColor?.ToUpper() == "#D4AF37" && s.SecondaryColor?.ToUpper() == "#F3E5AB")
-                        SelectComboBoxItemByTag(ThemePresetCombo, "gold");
-                    else if (s.GradientStart?.ToUpper() == "#2E0814" && s.GradientEnd?.ToUpper() == "#0F0307" && s.PrimaryColor?.ToUpper() == "#F43F5E" && s.SecondaryColor?.ToUpper() == "#FDA4AF")
-                        SelectComboBoxItemByTag(ThemePresetCombo, "rose");
-                    else if (s.GradientStart?.ToUpper() == "#121212" && s.GradientEnd?.ToUpper() == "#000000" && s.PrimaryColor?.ToUpper() == "#FFFFFF" && s.SecondaryColor?.ToUpper() == "#D4D4D4")
-                        SelectComboBoxItemByTag(ThemePresetCombo, "dark");
-                    else if (s.GradientStart?.ToUpper() == "#FFFFFF" && s.GradientEnd?.ToUpper() == "#F1F5F9" && s.PrimaryColor?.ToUpper() == "#000000" && s.SecondaryColor?.ToUpper() == "#334155")
-                        SelectComboBoxItemByTag(ThemePresetCombo, "light");
-                    else
-                        SelectComboBoxItemByTag(ThemePresetCombo, "custom");
-                }
+                string preset = s.ThemePreset == "system" ? "system" : PresetMatchingColors(s);
+                _suppressPresetColorUpdate = true;
+                try { SelectComboBoxItemByTag(ThemePresetCombo, preset); }
+                finally { _suppressPresetColorUpdate = false; }
             }
 
             SuhurAlarmEnabledInput.IsChecked = s.SuhurAlarmEnabled;
@@ -346,7 +330,7 @@ namespace DailyPrayerTime.Native
             SetTimeToInputs(s.DailySummaryPopupTime ?? "22:00", DailySummaryHourInput, DailySummaryMinuteInput, DailySummaryAmPmInput, is24h);
             AutoTrackRamadanInput.IsChecked = s.AutoTrackRamadan;
 
-            AutoBackupLocationText.Text = string.IsNullOrEmpty(s.AutoBackupLocation) ? "Not set" : s.AutoBackupLocation;
+            AutoBackupLocationText.Text = string.IsNullOrEmpty(s.AutoBackupLocation) ? LocalizationManager.Instance.GetString("S_NotSet") : s.AutoBackupLocation;
             foreach (ComboBoxItem item in AutoBackupScheduleInput.Items)
             {
                 if (item.Tag?.ToString() == s.AutoBackupSchedule)
@@ -411,7 +395,10 @@ namespace DailyPrayerTime.Native
             }
 
             // Leaderboard settings
+            LeaderboardParticipateInput.IsChecked = s.LeaderboardParticipate == true;
+            ShowDailyHadithInput.IsChecked = s.ShowDailyHadith;
             LeaderboardAnonymousInput.IsChecked = s.LeaderboardAnonymous;
+            LeaderboardAnonymousInput.IsEnabled = s.LeaderboardParticipate == true;
 
             // Cycle settings
             CycleEnabledInput.IsChecked = s.CycleEnabled;
@@ -678,6 +665,7 @@ namespace DailyPrayerTime.Native
 
             // Leaderboard settings
             s.LeaderboardAnonymous = LeaderboardAnonymousInput.IsChecked ?? false;
+            s.ShowDailyHadith = ShowDailyHadithInput.IsChecked ?? true;
 
             // Cycle settings
             s.CycleEnabled = CycleEnabledInput.IsChecked ?? false;
@@ -705,7 +693,7 @@ namespace DailyPrayerTime.Native
             {
                 s.AutoBackupSchedule = backupSchedule;
             }
-            if (AutoBackupLocationText.Text != "Not set" && !string.IsNullOrEmpty(AutoBackupLocationText.Text))
+            if (AutoBackupLocationText.Text != LocalizationManager.Instance.GetString("S_NotSet") && AutoBackupLocationText.Text != "Not set" && !string.IsNullOrEmpty(AutoBackupLocationText.Text))
             {
                 s.AutoBackupLocation = AutoBackupLocationText.Text;
             }
@@ -1324,8 +1312,8 @@ namespace DailyPrayerTime.Native
                         System.Windows.Clipboard.SetText(text);
                         if (sender is System.Windows.Controls.Button btn)
                         {
-                            string orig = btn.Content.ToString() ?? "📋 Copy Logs";
-                            btn.Content = "✓ Copied!";
+                            string orig = btn.Content.ToString() ?? "Copy Logs";
+                            btn.Content = LocalizationManager.Instance.GetString("Lib_Copied");
                             btn.IsEnabled = false;
                             await Task.Delay(1500);
                             btn.Content = orig;
@@ -1375,6 +1363,15 @@ namespace DailyPrayerTime.Native
             }
         }
 
+        private void LeaderboardParticipate_Changed(object sender, RoutedEventArgs e)
+        {
+            if (!IsLoaded) return;
+            bool participate = LeaderboardParticipateInput.IsChecked ?? false;
+            if (participate == (SettingsManager.Current.LeaderboardParticipate == true)) return;
+            LeaderboardAnonymousInput.IsEnabled = participate;
+            _ = LeaderboardService.Instance.SetParticipationAsync(participate);
+        }
+
         private void LeaderboardAnonymous_Changed(object sender, RoutedEventArgs e)
         {
             if (!IsLoaded) return;
@@ -1410,8 +1407,8 @@ namespace DailyPrayerTime.Native
         {
             bool isSignedIn = AuthService.Instance.IsSignedIn;
             CloudSyncStatusText.Text = isSignedIn
-                ? $"Signed in as {AuthService.Instance.Email}"
-                : "Not signed in";
+                ? string.Format(LocalizationManager.Instance.GetString("S_SignedInAsFmt"), AuthService.Instance.Email)
+                : LocalizationManager.Instance.GetString("S_NotSignedIn");
             CloudSyncSignInBtn.Visibility = isSignedIn ? Visibility.Collapsed : Visibility.Visible;
             CloudSyncSignOutBtn.Visibility = isSignedIn ? Visibility.Visible : Visibility.Collapsed;
 
@@ -1707,7 +1704,7 @@ namespace DailyPrayerTime.Native
         {
             if (ActiveUserCountText != null)
             {
-                ActiveUserCountText.Text = "Updating...";
+                ActiveUserCountText.Text = LocalizationManager.Instance.GetString("S_Updating");
             }
             try
             {
@@ -1720,8 +1717,33 @@ namespace DailyPrayerTime.Native
             }
         }
 
+        private bool _suppressPresetColorUpdate;
+
+        private static readonly (string Tag, string Start, string End, string Primary, string Secondary)[] ThemePresets =
+        {
+            ("green", "#064E3B", "#022C22", "#10B981", "#34D399"),
+            ("blue", "#0A192F", "#020C1B", "#172A45", "#64FFDA"),
+            ("gold", "#1F1D1A", "#0D0C0B", "#D4AF37", "#F3E5AB"),
+            ("rose", "#2E0814", "#0F0307", "#F43F5E", "#FDA4AF"),
+            ("dark", "#121212", "#000000", "#FFFFFF", "#D4D4D4"),
+            ("light", "#FFFFFF", "#F1F5F9", "#000000", "#334155"),
+        };
+
+        /// <summary>Preset whose four colors equal the saved colors, or "custom".</summary>
+        private static string PresetMatchingColors(AppSettings s)
+        {
+            static bool Eq(string? a, string b) => string.Equals(a?.Trim(), b, StringComparison.OrdinalIgnoreCase);
+            foreach (var p in ThemePresets)
+            {
+                if (Eq(s.GradientStart, p.Start) && Eq(s.GradientEnd, p.End) && Eq(s.PrimaryColor, p.Primary) && Eq(s.SecondaryColor, p.Secondary))
+                    return p.Tag;
+            }
+            return "custom";
+        }
+
         private void ThemePresetCombo_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
+            if (_suppressPresetColorUpdate) return;
             if (ThemePresetCombo == null || GradStartInput == null || GradEndInput == null || PrimaryColorInput == null || SecondaryColorInput == null) return;
             var item = ThemePresetCombo.SelectedItem as ComboBoxItem;
             string tag = item?.Tag?.ToString() ?? "custom";

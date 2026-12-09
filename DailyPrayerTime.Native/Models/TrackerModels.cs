@@ -23,6 +23,47 @@ namespace DailyPrayerTime.Native.Models
         
         [System.Text.Json.Serialization.JsonIgnore]
         public bool IsEnabled { get; set; } = true;
+
+        /// <summary>
+        /// Label in the current UI language. <see cref="Label"/> stays English on disk
+        /// because RakatParser and stored tracker files depend on it.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonIgnore]
+        [Newtonsoft.Json.JsonIgnore]
+        public string DisplayLabel
+        {
+            get
+            {
+                var loc = LocalizationManager.Instance;
+                string T(string key, string fallback)
+                {
+                    string v = loc.GetString(key);
+                    return string.IsNullOrEmpty(v) || v == key ? fallback : v;
+                }
+                if (Label == "Adhkar") return T("Lib_Adhkar", Label);
+                if (Label == "Morning Adhkar") return T("Deed_MorningAdhkar", Label);
+                if (Label == "Evening Adhkar") return T("Deed_EveningAdhkar", Label);
+                var m = System.Text.RegularExpressions.Regex.Match(Label, @"^(\d+)\s+(Sunnah|Fard|Nafl|Witr|Wajib)\s*(?:\((.+)\))?$",
+                    System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+                if (!m.Success) return Label;
+                string type = char.ToUpper(m.Groups[2].Value[0]) + m.Groups[2].Value.Substring(1).ToLower();
+                string text = $"{m.Groups[1].Value} {T("Deed_Type" + type, m.Groups[2].Value)}";
+                if (m.Groups[3].Success)
+                {
+                    string sfx = m.Groups[3].Value.Trim();
+                    string sfxKey = sfx.ToLowerInvariant() switch
+                    {
+                        "mu'akkadah" => "Deed_SfxMuakkadah",
+                        "ghair mu'akkadah" => "Deed_SfxGhairMuakkadah",
+                        "wajib" => "Deed_SfxWajib",
+                        "congregation" => "Deed_SfxCongregation",
+                        _ => ""
+                    };
+                    text += $" ({(sfxKey.Length > 0 ? T(sfxKey, sfx) : sfx)})";
+                }
+                return text;
+            }
+        }
     }
 
     public class DailyDeeds

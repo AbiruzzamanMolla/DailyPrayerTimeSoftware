@@ -17,7 +17,7 @@ namespace DailyPrayerTime.Native.Views
         private async void GoogleSignIn_Click(object sender, RoutedEventArgs e)
         {
             GoogleSignInBtn.IsEnabled = false;
-            GoogleSignInBtn.Content = "Signing in...";
+            GoogleSignInBtn.Content = LocalizationManager.Instance.GetString("Auth_SigningIn");
             ErrorText.Visibility = Visibility.Collapsed;
 
             try
@@ -51,7 +51,7 @@ namespace DailyPrayerTime.Native.Views
             finally
             {
                 GoogleSignInBtn.IsEnabled = true;
-                GoogleSignInBtn.Content = "Sign in with Google";
+                GoogleSignInBtn.Content = LocalizationManager.Instance.GetString("S_SignInGoogle");
             }
         }
 

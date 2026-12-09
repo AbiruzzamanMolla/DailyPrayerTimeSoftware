@@ -78,14 +78,15 @@ namespace DailyPrayerTime.Native
     {
         private static readonly HttpClient client = new HttpClient { Timeout = TimeSpan.FromSeconds(10) };
 
-        public static async Task<CombinedPrayerTimes> GetPrayerTimesAsync(double lat, double lon, string methodStr, int school)
+        public static async Task<CombinedPrayerTimes> GetPrayerTimesAsync(double lat, double lon, string methodStr, int school, DateTime? forDate = null)
         {
             var s = SettingsManager.Current;
-            string dateStr = DateTime.Now.ToString("dd-MM-yyyy");
+            DateTime day = (forDate ?? DateTime.Now).Date;
+            string dateStr = day.ToString("dd-MM-yyyy");
 
-            // Cache check
+            // Cache check (today and other days use separate files so they don't evict each other)
             string appData = StorageService.GetAppDataPath();
-            string cachePath = Path.Combine(appData, "prayer_cache.json");
+            string cachePath = Path.Combine(appData, day == DateTime.Today ? "prayer_cache.json" : "prayer_cache_next.json");
 
             if (s.UseExternalApi && methodStr.ToUpper() != "MANUAL")
             {
@@ -120,14 +121,14 @@ namespace DailyPrayerTime.Native
                         
                         var results = new CombinedPrayerTimes
                         {
-                            Fajr = ParseApiTime(timings.Fajr.ToString()),
-                            Sunrise = ParseApiTime(timings.Sunrise.ToString()),
-                            Dhuhr = ParseApiTime(timings.Dhuhr.ToString()),
-                            Asr = ParseApiTime(timings.Asr.ToString()),
-                            Maghrib = ParseApiTime(timings.Maghrib.ToString()),
-                            Isha = ParseApiTime(timings.Isha.ToString()),
-                            Suhur = ParseApiTime(timings.Imsak.ToString()).AddMinutes(s.SuhurOffset),
-                            Iftar = ParseApiTime(timings.Maghrib.ToString()).AddMinutes(s.IftarOffset),
+                            Fajr = ParseApiTime(timings.Fajr.ToString(), day),
+                            Sunrise = ParseApiTime(timings.Sunrise.ToString(), day),
+                            Dhuhr = ParseApiTime(timings.Dhuhr.ToString(), day),
+                            Asr = ParseApiTime(timings.Asr.ToString(), day),
+                            Maghrib = ParseApiTime(timings.Maghrib.ToString(), day),
+                            Isha = ParseApiTime(timings.Isha.ToString(), day),
+                            Suhur = ParseApiTime(timings.Imsak.ToString(), day).AddMinutes(s.SuhurOffset),
+                            Iftar = ParseApiTime(timings.Maghrib.ToString(), day).AddMinutes(s.IftarOffset),
                             HijriDate = "",
                             HijriDay = 0,
                             HijriMonth = 0,
@@ -155,7 +156,7 @@ namespace DailyPrayerTime.Native
 
             // Local Fallback or Manual
             var coordinates = new Coordinates(lat, lon);
-            var date = DateComponents.From(DateTime.Now);
+            var date = DateComponents.From(day);
 
             CalculationParameters parameters;
             if (methodStr.ToUpper() == "MANUAL")
@@ -175,11 +176,11 @@ namespace DailyPrayerTime.Native
             return new CombinedPrayerTimes(local);
         }
 
-        private static DateTime ParseApiTime(string timeStr)
+        private static DateTime ParseApiTime(string timeStr, DateTime day)
         {
             // API returns "HH:mm" or "HH:mm (EDT)" etc.
             var parts = timeStr.Split(':');
-            var now = DateTime.Now;
+            var now = day;
             
             int hour = int.Parse(parts[0]);
             

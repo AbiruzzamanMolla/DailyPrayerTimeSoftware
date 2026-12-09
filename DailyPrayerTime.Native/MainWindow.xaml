@@ -15,7 +15,8 @@
         Background="Transparent"
         KeyDown="Window_KeyDown"
         Icon="pack://application:,,,/icon.ico"
-        xmlns:local="clr-namespace:DailyPrayerTime.Native">
+        xmlns:local="clr-namespace:DailyPrayerTime.Native"
+        xmlns:views="clr-namespace:DailyPrayerTime.Native.Views">
 
     <WindowChrome.WindowChrome>
         <WindowChrome CaptionHeight="40" 
@@ -212,7 +213,7 @@
                         <ColumnDefinition Width="Auto" />
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
-                    <TextBlock Text="✨" FontSize="18" VerticalAlignment="Center" Margin="0,0,12,0" />
+                    <Path Data="M12 4v11 M7 10l5 5l5-5 M5 20h14" Width="18" Height="18" Stretch="Uniform" StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Stroke="{DynamicResource ThemeButtonTextBrush}" VerticalAlignment="Center" Margin="0,0,12,0"/>
                     <StackPanel Grid.Column="1" VerticalAlignment="Center">
                         <TextBlock x:Name="UpdateTitleText" Text="{DynamicResource Update_Available}" Foreground="{DynamicResource ThemeButtonTextBrush}" FontWeight="Bold" FontSize="14" />
                         <TextBlock x:Name="UpdateVersionText" Text="{DynamicResource Update_Ready}" Foreground="{DynamicResource ThemeButtonTextBrush}" FontSize="11" Opacity="0.8" />
@@ -255,7 +256,7 @@
         <Grid Grid.Row="2">
             <ScrollViewer x:Name="PrayerListScroll" VerticalScrollBarVisibility="Hidden">
                 <Grid x:Name="CenteringWrapper" MinHeight="{Binding ActualHeight, ElementName=PrayerListScroll}">
-                    <StackPanel x:Name="MainContentStack" VerticalAlignment="Center" Margin="15,10">
+                    <StackPanel x:Name="MainContentStack" VerticalAlignment="Top" Margin="15,10">
                         <Border x:Name="HeroBorder" Margin="0,0,0,12" CornerRadius="16" Background="{DynamicResource ThemePrimaryTranslucentBrush}" ClipToBounds="True">
             <Grid>
                 <Viewbox x:Name="HeroBackgroundViewbox" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,-20,0" Width="140" Height="140" Stretch="Uniform" Opacity="0.05">
@@ -390,19 +391,19 @@
                                 </Border>
                                 <Border Grid.Row="1" Grid.Column="0" Background="Transparent" BorderThickness="0" Padding="4,2" Margin="2">
                                     <StackPanel>
-                                        <TextBlock x:Name="AsrLabel" Text="Asr" Foreground="{DynamicResource ThemeTextBrush}" FontWeight="Bold" FontSize="10" HorizontalAlignment="Center"/>
+                                        <TextBlock x:Name="AsrLabel" Text="{DynamicResource Prayer_Asr}" Foreground="{DynamicResource ThemeTextBrush}" FontWeight="Bold" FontSize="10" HorizontalAlignment="Center"/>
                                         <TextBlock x:Name="SubAsrTime" Text="--:--" Foreground="{DynamicResource ThemeTextBrush}" FontSize="11" HorizontalAlignment="Center" Margin="0,2,0,0"/>
                                     </StackPanel>
                                 </Border>
                                 <Border Grid.Row="1" Grid.Column="1" Background="Transparent" BorderThickness="0" Padding="4,2" Margin="2">
                                     <StackPanel>
-                                        <TextBlock x:Name="MaghribLabel" Text="Maghrib" Foreground="{DynamicResource ThemeTextBrush}" FontWeight="Bold" FontSize="10" HorizontalAlignment="Center"/>
+                                        <TextBlock x:Name="MaghribLabel" Text="{DynamicResource Prayer_Maghrib}" Foreground="{DynamicResource ThemeTextBrush}" FontWeight="Bold" FontSize="10" HorizontalAlignment="Center"/>
                                         <TextBlock x:Name="SubMaghribTime" Text="--:--" Foreground="{DynamicResource ThemeTextBrush}" FontSize="11" HorizontalAlignment="Center" Margin="0,2,0,0"/>
                                     </StackPanel>
                                 </Border>
                                 <Border Grid.Row="1" Grid.Column="2" Background="Transparent" BorderThickness="0" Padding="4,2" Margin="2">
                                     <StackPanel>
-                                        <TextBlock x:Name="IshaLabel" Text="Isha" Foreground="{DynamicResource ThemeTextBrush}" FontWeight="Bold" FontSize="10" HorizontalAlignment="Center"/>
+                                        <TextBlock x:Name="IshaLabel" Text="{DynamicResource Prayer_Isha}" Foreground="{DynamicResource ThemeTextBrush}" FontWeight="Bold" FontSize="10" HorizontalAlignment="Center"/>
                                         <TextBlock x:Name="SubIshaTime" Text="--:--" Foreground="{DynamicResource ThemeTextBrush}" FontSize="11" HorizontalAlignment="Center" Margin="0,2,0,0"/>
                                     </StackPanel>
                                 </Border>
@@ -431,7 +432,7 @@
                                 </ItemsControl.ItemsPanel>
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
-                                        <CheckBox Content="{Binding Label}" 
+                                        <CheckBox Content="{Binding DisplayLabel}" 
                                                   IsChecked="{Binding IsChecked}" 
                                                   Style="{StaticResource HeroDeedChipStyle}"
                                                   Checked="RakatCheck_Changed" 
@@ -479,7 +480,7 @@
                               Checked="SawmTrack_Changed" 
                               Unchecked="SawmTrack_Changed">
                         <StackPanel>
-                            <TextBlock Text="TODAY" FontSize="9" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.6" Margin="0,0,0,2"/>
+                            <TextBlock Text="{DynamicResource Home_TodayCaps}" FontSize="9" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.6" Margin="0,0,0,2"/>
                             <TextBlock Text="{DynamicResource Label_IAmFasting}" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource ThemeTextBrush}"/>
                             <TextBlock Text="{DynamicResource Label_MarkFasting}" FontSize="9" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.7"/>
                         </StackPanel>
@@ -673,6 +674,21 @@
                         </StackPanel>
                     </Border>
                 </UniformGrid>
+
+                <!-- Hadith of the day (HadeethEnc.com); follows the prohibited-times section visibility -->
+                <Border Visibility="{Binding Visibility, ElementName=ProhibitedGrid}">
+                    <Border x:Name="DailyHadithCard" Background="{DynamicResource ThemeCardBgBrush}" BorderBrush="{DynamicResource ThemeCardBorderBrush}" BorderThickness="1"
+                            CornerRadius="8" Padding="12,10" Margin="0,2,0,8" Cursor="Hand" Visibility="Collapsed" MouseLeftButtonUp="DailyHadithCard_Click">
+                        <StackPanel>
+                            <DockPanel LastChildFill="False">
+                                <TextBlock DockPanel.Dock="Left" Text="{DynamicResource Home_DailyHadith}" FontWeight="Bold" FontSize="12" Foreground="{DynamicResource ThemeSecondaryBrush}"/>
+                                <TextBlock DockPanel.Dock="Right" Text="{DynamicResource Home_ReadMore}" FontSize="10" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.6"/>
+                            </DockPanel>
+                            <TextBlock x:Name="DailyHadithText" FontSize="12" Foreground="{DynamicResource ThemeTextBrush}" TextWrapping="Wrap" Margin="0,4,0,4"/>
+                            <TextBlock x:Name="DailyHadithSource" FontSize="9" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.55" TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </Border>
+                </Border>
             </StackPanel>
         </Grid>
     </ScrollViewer>
@@ -680,11 +696,13 @@
     <local:QiblaView x:Name="QiblaViewControl" Visibility="Collapsed" Margin="15,0,15,15"/>
     <local:TasbihView x:Name="TasbihViewControl" Visibility="Collapsed" Margin="15,0,15,15"/>
     <local:RamadanView x:Name="RamadanViewControl" Visibility="Collapsed" Margin="15,0,15,15"/>
+    <views:CalendarView x:Name="CalendarViewControl" Visibility="Collapsed" Margin="15,0,15,15"/>
+    <views:LibraryView x:Name="LibraryViewControl" Visibility="Collapsed" Margin="0,0,0,0"/>
 </Grid>
 
 
         <Border x:Name="FooterNavigationBar" Grid.Row="3" Background="{DynamicResource ThemeTitleBarBrush}" BorderBrush="{DynamicResource ThemeCardBorderBrush}" BorderThickness="0,1,0,0">
-            <UniformGrid Columns="6">
+            <UniformGrid Columns="8">
                 <RadioButton x:Name="TabHome" Style="{StaticResource BottomTabStyle}" IsChecked="True" Checked="TabHome_Checked" Cursor="Hand" AutomationProperties.Name="{DynamicResource Tab_Home}">
                     <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,6">
                         <Path Style="{StaticResource TabIconStyle}" Data="M3 10.6 12 3l9 7.6M5.6 9.6V21h12.8V9.6M9.5 21v-6h5v6"/>
@@ -719,6 +737,18 @@
                     <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,6">
                         <Path Style="{StaticResource TabIconStyle}" Data="M13.4 3.3a8.9 8.9 0 1 0 0 17.4 7 7 0 1 1 0-17.4Z"/>
                         <TextBlock Text="{DynamicResource Tab_Ramadan}" FontSize="9" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,2,0,0"/>
+                    </StackPanel>
+                </RadioButton>
+                <RadioButton x:Name="TabCalendar" Style="{StaticResource BottomTabStyle}" Checked="TabCalendar_Checked" Cursor="Hand" AutomationProperties.Name="{DynamicResource Tab_Calendar}">
+                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,6">
+                        <Path Style="{StaticResource TabIconStyle}" Data="M4.5 6.5h15v13h-15zM4.5 10.5h15M8.5 4v4M15.5 4v4"/>
+                        <TextBlock Text="{DynamicResource Tab_Calendar}" FontSize="9" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,2,0,0"/>
+                    </StackPanel>
+                </RadioButton>
+                <RadioButton x:Name="TabLibrary" Style="{StaticResource BottomTabStyle}" Checked="TabLibrary_Checked" Cursor="Hand" AutomationProperties.Name="{DynamicResource Tab_Library}">
+                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,6">
+                        <Path Style="{StaticResource TabIconStyle}" Data="M12 6.6C10 5 7 4.6 4 5.1v13.2c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5.1c-3-.5-6-.1-8 1.5ZM12 6.6v13.2"/>
+                        <TextBlock Text="{DynamicResource Tab_Library}" FontSize="9" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,2,0,0"/>
                     </StackPanel>
                 </RadioButton>
             </UniformGrid>

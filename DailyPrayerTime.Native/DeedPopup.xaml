@@ -63,22 +63,29 @@
         <DockPanel LastChildFill="True" Margin="25">
             <!-- Header -->
             <StackPanel DockPanel.Dock="Top" Margin="0,0,0,20">
-                <TextBlock x:Name="TitleText" Text="DID YOU PRAY?" Foreground="{DynamicResource ThemeWarningBrush}" FontSize="22" FontWeight="Bold" HorizontalAlignment="Center"/>
-                <TextBlock Text="Mark your deeds for this prayer" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.6" FontSize="13" HorizontalAlignment="Center" Margin="0,8,0,0"/>
+                <TextBlock x:Name="TitleText" Foreground="{DynamicResource ThemeTextBrush}" FontSize="20" FontWeight="SemiBold" HorizontalAlignment="Center" TextWrapping="Wrap" TextAlignment="Center"/>
+                <TextBlock Text="{DynamicResource Deed_Subtitle}" Foreground="{DynamicResource ThemeTextMutedBrush}" FontSize="12" HorizontalAlignment="Center" Margin="0,6,0,0" TextWrapping="Wrap" TextAlignment="Center"/>
             </StackPanel>
  
             <!-- Footer Action -->
             <Grid DockPanel.Dock="Bottom" Margin="0,20,0,0">
-                <Button Content="SAVE &amp; CLOSE" Click="Save_Click" HorizontalAlignment="Center" Padding="40,12" Background="{DynamicResource ThemeButtonBgBrush}" Foreground="{DynamicResource ThemeButtonTextBrush}" FontSize="14" FontWeight="Bold" BorderThickness="0" Cursor="Hand">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <Button Content="{DynamicResource Deed_Later}" Click="Later_Click" Padding="22,10" Margin="0,0,10,0" Background="Transparent" Foreground="{DynamicResource ThemeTextBrush}" FontSize="13"
+                        BorderBrush="{DynamicResource ThemeCardBorderBrush}" BorderThickness="1" Cursor="Hand" IsCancel="True">
                     <Button.Resources>
                         <Style TargetType="Border">
                              <Setter Property="CornerRadius" Value="20"/>
                         </Style>
                     </Button.Resources>
-                    <Button.Effect>
-                        <DropShadowEffect BlurRadius="10" ShadowDepth="0" Color="{DynamicResource ThemeSecondaryColor}" Opacity="0.3"/>
-                    </Button.Effect>
                 </Button>
+                <Button Content="{DynamicResource Deed_Save}" Click="Save_Click" Padding="34,10" Background="{DynamicResource ThemeButtonBgBrush}" Foreground="{DynamicResource ThemeButtonTextBrush}" FontSize="13" FontWeight="SemiBold" BorderThickness="0" Cursor="Hand" IsDefault="True">
+                    <Button.Resources>
+                        <Style TargetType="Border">
+                             <Setter Property="CornerRadius" Value="20"/>
+                        </Style>
+                    </Button.Resources>
+                </Button>
+                </StackPanel>
             </Grid>
 
             <!-- Body Content -->
@@ -91,7 +98,7 @@
                     </ItemsControl.ItemsPanel>
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
-                            <CheckBox Content="{Binding Label}" IsChecked="{Binding IsChecked}" Style="{StaticResource ModernDeedChipStyle}"/>
+                            <CheckBox Content="{Binding DisplayLabel}" IsChecked="{Binding IsChecked}" Style="{StaticResource ModernDeedChipStyle}"/>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>

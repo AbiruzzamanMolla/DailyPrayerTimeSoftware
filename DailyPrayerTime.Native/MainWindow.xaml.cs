@@ -90,6 +90,7 @@ namespace DailyPrayerTime.Native
         private bool _isFastingNoteExpanded = false;
         private bool _isTrackerMode = false;
         private DailyDeeds _currentDeeds;
+        private DateTime _currentDeedsDay;
         internal DateTime? _autoDndEndTime = null;
         internal bool _isAutoDndActive = false;
 
@@ -110,6 +111,7 @@ namespace DailyPrayerTime.Native
             else if (TabTracker.IsChecked == true) TabTracker_Checked(null, null);
 
             _currentDeeds = TrackerService.Instance.LoadDay(DateTime.Today);
+            _currentDeedsDay = DateTime.Today;
             this.Height = SystemParameters.WorkArea.Height * 0.85;
             ApplySettingsTheme();
             FontSizeHelper.InitializeFromSettings();
@@ -139,6 +141,11 @@ namespace DailyPrayerTime.Native
 
             InitBasmalaHeader();
             SyncToolbarIcons();
+#if DEBUG
+            // Developer aid: DailyPrayerTime.Native.exe --preview=all|adhan|jamaat|jamaatfull|suhur|iftarfull|deed|summary|toast
+            string? previewArg = Environment.GetCommandLineArgs().FirstOrDefault(a => a.StartsWith("--preview="));
+            if (previewArg != null) Loaded += (_, _) => RunPopupPreview(previewArg.Substring("--preview=".Length));
+#endif
 
             SettingsViewControl.OnCloseRequested += async (isSaved) =>
             {
@@ -160,6 +167,8 @@ namespace DailyPrayerTime.Native
                 else if (TabQibla.IsChecked == true) TabQibla_Checked(null, null);
                 else if (TabTasbih.IsChecked == true) TabTasbih_Checked(null, null);
                 else if (TabRamadan.IsChecked == true) TabRamadan_Checked(null, null);
+                else if (TabCalendar.IsChecked == true) TabCalendar_Checked(null, null);
+                else if (TabLibrary.IsChecked == true) TabLibrary_Checked(null, null);
                 
                 SyncToolbarIcons();
             };
@@ -652,6 +661,8 @@ namespace DailyPrayerTime.Native
             if (QiblaViewControl != null) QiblaViewControl.Visibility = Visibility.Collapsed;
             if (TasbihViewControl != null) TasbihViewControl.Visibility = Visibility.Collapsed;
             if (RamadanViewControl != null) RamadanViewControl.Visibility = Visibility.Collapsed;
+            if (CalendarViewControl != null) CalendarViewControl.Visibility = Visibility.Collapsed;
+            if (LibraryViewControl != null) LibraryViewControl.Visibility = Visibility.Collapsed;
 
             // Hide Footer and Show SettingsView
             FooterNavigationBar.Visibility = Visibility.Collapsed;
@@ -884,17 +895,25 @@ namespace DailyPrayerTime.Native
             _timer.Start();
         }
 
+        private bool _recalcRunning;
+
+        /// <summary>Timer-driven refresh; skips while one is already running (API calls can take seconds).</summary>
+        private async void RequestRecalculation()
+        {
+            if (_recalcRunning) return;
+            _recalcRunning = true;
+            try { await CalculatePrayerTimes(); }
+            catch (Exception ex) { AppLogger.Log($"Prayer time refresh failed: {ex.Message}"); }
+            finally { _recalcRunning = false; }
+        }
+
         private async Task CalculatePrayerTimes()
         {
             var s = SettingsManager.Current;
             _todayPrayerTimes = await PrayerService.GetPrayerTimesAsync(s.Latitude, s.Longitude, s.Method, s.School);
             
-            // Get tomorrow's times (offline calculation is fine for this)
-            var coordinates = new Coordinates(s.Latitude, s.Longitude);
-            var tomorrowDate = DateTime.Now.AddDays(1);
-            var nextDay = new Batoulapps.Adhan.Internal.DateComponents(tomorrowDate.Year, tomorrowDate.Month, tomorrowDate.Day);
-            var parameters = CalculationMethodExtensions.GetParameters(CalculationMethod.MUSLIM_WORLD_LEAGUE); // Standard
-            _tomorrowPrayerTimes = new CombinedPrayerTimes(new PrayerTimes(coordinates, nextDay, parameters));
+            // Tomorrow's times with the same method/school/source as today (next Fajr, Tahajjud, Isha end).
+            _tomorrowPrayerTimes = await PrayerService.GetPrayerTimesAsync(s.Latitude, s.Longitude, s.Method, s.School, DateTime.Today.AddDays(1));
             
             Dispatcher.Invoke(() =>
             {
@@ -1097,7 +1116,7 @@ namespace DailyPrayerTime.Native
                 SuhurCard.Visibility = _isRamadanMode ? Visibility.Collapsed : Visibility.Visible;
                 IftarCard.Visibility = _isRamadanMode ? Visibility.Collapsed : Visibility.Visible;
 
-                string todayDateShort = DateTime.Now.ToString("ddd, MMM d");
+                string todayDateShort = DateTime.Now.ToString("ddd, MMM d", new System.Globalization.CultureInfo(SettingsManager.Current.Language ?? "en"));
                 SuhurDateText.Text = todayDateShort;
                 IftarDateText.Text = todayDateShort;
                 
@@ -1201,6 +1220,23 @@ namespace DailyPrayerTime.Native
             if (_todayPrayerTimes == null) return;
             
             DateTime now = DateTime.Now;
+
+            // New day (app left running overnight): refresh times so Suhur, Tahajjud and
+            // Fajr checks use today's values instead of yesterday's.
+            if (_currentDeedsDay != now.Date)
+            {
+                // Deed popups and the hero tracker must write to the new day's file.
+                _currentDeedsDay = now.Date;
+                _currentDeeds = TrackerService.Instance.LoadDay(now.Date);
+                ReloadHeroTrackerFromDisk();
+            }
+
+            if (_todayPrayerTimes.Dhuhr.Date != now.Date)
+            {
+                RequestRecalculation();
+                return;
+            }
+
             var currentPrayer = _todayPrayerTimes.CurrentPrayer(now);
 
             if (_isFirstBoot)
@@ -1428,13 +1464,14 @@ namespace DailyPrayerTime.Native
             }
 
             // 5. Prayer End Warning (Generic, 10 mins before)
-            if (nextResult.nextTime != DateTime.MinValue && _lastEndNotificationID != currentPrayer && currentPrayer != Prayer.NONE)
+            if (nextResult.nextTime != DateTime.MinValue && _lastEndNotificationID != currentPrayer
+                && currentPrayer != Prayer.NONE && currentPrayer != Prayer.SUNRISE)
             {
                 TimeSpan timeToNext = nextResult.nextTime - now;
                 if (timeToNext.TotalMinutes > 0 && timeToNext.TotalMinutes <= 10)
                 {
                     // For Fajr, we already handled Shuruq warning above
-                    if (currentPrayer != Prayer.FAJR)
+                    if (currentPrayer != Prayer.FAJR && IsReminderEnabled(currentPrayer, s))
                     {
                         ShowNotification(
                             string.Format(LocalizationManager.Instance.GetString("Notify_EndingSoon"), FormatPrayerName(currentPrayer)),
@@ -1457,94 +1494,83 @@ namespace DailyPrayerTime.Native
                 builder.AddAudio(new Uri("ms-winsoundevent:Notification.Default"));
             }
 
-            builder.Show();
+            try
+            {
+                builder.Show();
+            }
+            catch (Exception ex)
+            {
+                // Toasts can fail when notifications are blocked by Windows; don't break the timer.
+                AppLogger.Log($"Toast failed: {ex.Message}");
+            }
         }
 
+        private readonly HashSet<string> _adhanFired = new();
+
+        // Adhan alarm: fires AdhanAlarmOffset minutes before each prayer's jamaat time.
+        // Every prayer is checked on its own, so an alarm that falls before the prayer's
+        // start time (e.g. Fajr jamaat soon after Fajr begins) still fires.
         private void CheckAndPlayAdhanAlarm(Prayer currentPrayer)
         {
             var s = SettingsManager.Current;
-            if (string.IsNullOrEmpty(s.AdhanSoundPath))
-            {
-                AudioLogger.Log("CheckAndPlayAdhanAlarm skipped: no adhan sound path configured");
-                return;
-            }
-            if (!IsAdhanEnabled(currentPrayer, s))
-            {
-                AudioLogger.Log($"CheckAndPlayAdhanAlarm skipped: adhan disabled for {currentPrayer}");
-                return;
-            }
+            if (string.IsNullOrEmpty(s.AdhanSoundPath)) return;
 
-            // Only trigger if we haven't played it for this prayer today
-            string today = DateTime.Now.ToShortDateString();
-            if (_lastAdhanPrayer == currentPrayer && _lastAdhanDate == today) return;
-
-            DateTime? jamaatTime = GetJamaatTime(currentPrayer != Prayer.NONE ? currentPrayer : Prayer.FAJR, s, DateTime.Now);
-            if (!jamaatTime.HasValue)
-            {
-                AudioLogger.Log($"CheckAndPlayAdhanAlarm skipped: no jamaat time for {currentPrayer}");
-                return;
-            }
-
-            DateTime adhanTriggerTime = jamaatTime.Value.AddMinutes(-s.AdhanAlarmOffset);
             DateTime now = DateTime.Now;
+            string today = now.ToString("yyyy-MM-dd");
 
-            // Pick the sound path: Fajr path if prayer is Fajr and path exists, otherwise standard
-            string soundPath = s.AdhanSoundPath;
-            if (currentPrayer == Prayer.FAJR && !string.IsNullOrEmpty(s.FajrAdhanSoundPath))
+            foreach (var prayer in new[] { Prayer.FAJR, Prayer.DHUHR, Prayer.ASR, Prayer.MAGHRIB, Prayer.ISHA })
             {
-                soundPath = s.FajrAdhanSoundPath;
-            }
+                if (!IsAdhanEnabled(prayer, s)) continue;
+                DateTime? jamaatTime = GetJamaatTime(prayer, s, now);
+                if (!jamaatTime.HasValue) continue;
 
-            if (string.IsNullOrEmpty(soundPath))
-            {
-                AudioLogger.Log("CheckAndPlayAdhanAlarm skipped: sound path empty after resolution");
-                return;
-            }
+                DateTime trigger = jamaatTime.Value.AddMinutes(-s.AdhanAlarmOffset);
+                if (now < trigger || now >= trigger.AddSeconds(30)) continue;
 
-            // Trigger if within a 30-second window of the offset
-            if (now >= adhanTriggerTime && now < adhanTriggerTime.AddSeconds(30))
-            {
-                string prayerName = FormatPrayerName(currentPrayer);
+                string key = $"{prayer}|{today}";
+                if (!_adhanFired.Add(key)) continue;
+                if (_adhanFired.Count > 20) _adhanFired.RemoveWhere(k => !k.EndsWith(today));
+                _lastAdhanPrayer = prayer;
+                _lastAdhanDate = now.ToShortDateString();
+
+                string soundPath = prayer == Prayer.FAJR && !string.IsNullOrEmpty(s.FajrAdhanSoundPath)
+                    ? s.FajrAdhanSoundPath : s.AdhanSoundPath;
+                string prayerName = FormatPrayerName(prayer);
                 string timeFmt = GetTimeFmt();
-                string range = GetPrayerTimeRange(currentPrayer, _todayPrayerTimes, _tomorrowPrayerTimes, timeFmt);
-                string jt = jamaatTime.Value.ToString(timeFmt);
 
                 if (s.AdhanPopupEnabled)
                 {
-                    System.Windows.Application.Current.Dispatcher.Invoke(() =>
-                    {
-                        var popup = new AdhanNotificationWindow(prayerName, range, jt, soundPath);
-                        popup.Volume = s.AdhanVolume / 100.0;
-                        popup.Show();
-                    });
-                    _lastAdhanPrayer = currentPrayer;
-                    _lastAdhanDate = today;
-                    AudioLogger.Log($"CheckAndPlayAdhanAlarm popup shown: prayer={prayerName}, path={soundPath}");
+                    string range = GetPrayerTimeRange(prayer, _todayPrayerTimes, _tomorrowPrayerTimes, timeFmt);
+                    string jt = jamaatTime.Value.ToString(timeFmt);
+                    var popup = new AdhanNotificationWindow(prayerName, range, jt, soundPath);
+                    popup.Volume = s.AdhanVolume / 100.0;
+                    popup.Show();
+                    AudioLogger.Log($"Adhan popup shown: prayer={prayer}, path={soundPath}");
                 }
                 else
                 {
-                    try
-                    {
-                        if (System.IO.File.Exists(soundPath))
-                        {
-                            _adhanPlayer.Open(new Uri(soundPath));
-                            _adhanPlayer.Volume = s.AdhanVolume / 100.0;
-                            _adhanPlayer.Play();
-                            _lastAdhanPrayer = currentPrayer;
-                            _lastAdhanDate = today;
-                            AudioLogger.Log($"CheckAndPlayAdhanAlarm direct play: prayer={prayerName}, path={soundPath}");
-                        }
-                        else
-                        {
-                            AudioLogger.Log($"CheckAndPlayAdhanAlarm sound file missing: {soundPath}");
-                        }
-                    }
-                    catch (Exception ex)
-                    {
-                        AudioLogger.Log($"CheckAndPlayAdhanAlarm play error: {soundPath} - {ex.Message}");
-                        Debug.WriteLine("Adhan play failed: " + ex.Message);
-                    }
+                    PlayAdhanDirect(soundPath, s.AdhanVolume, prayer.ToString());
                 }
+            }
+        }
+
+        private void PlayAdhanDirect(string soundPath, int volume, string label)
+        {
+            try
+            {
+                if (!System.IO.File.Exists(soundPath))
+                {
+                    AudioLogger.Log($"Adhan ({label}) sound file missing: {soundPath}");
+                    return;
+                }
+                _adhanPlayer.Open(new Uri(soundPath));
+                _adhanPlayer.Volume = volume / 100.0;
+                _adhanPlayer.Play();
+                AudioLogger.Log($"Adhan ({label}) direct play: {soundPath}");
+            }
+            catch (Exception ex)
+            {
+                AudioLogger.Log($"Adhan ({label}) play error: {soundPath} - {ex.Message}");
             }
         }
 
@@ -1566,18 +1592,9 @@ namespace DailyPrayerTime.Native
         private void CheckTahajjudAdhanAlarm(DateTime now)
         {
             var s = SettingsManager.Current;
-            if (!s.TahajjudAdhanEnabled)
-            {
-                AudioLogger.Log("CheckTahajjudAdhanAlarm skipped: Tahajjud adhan disabled");
-                return;
-            }
-            if (_todayPrayerTimes == null || _tomorrowPrayerTimes == null)
-            {
-                AudioLogger.Log("CheckTahajjudAdhanAlarm skipped: prayer times not available");
-                return;
-            }
+            if (!s.TahajjudAdhanEnabled || _todayPrayerTimes == null || _tomorrowPrayerTimes == null) return;
 
-            // Only trigger if we haven't played it tonight
+            // Only trigger once per night
             string today = now.ToShortDateString();
             if (_lastTahajjudAdhanDate == today) return;
 
@@ -1587,48 +1604,29 @@ namespace DailyPrayerTime.Native
             TimeSpan oneThird = new TimeSpan(nightDuration.Ticks / 3);
             DateTime lastThirdStart = nightEnd - oneThird;
 
-            // Check if we are in the window (within 30 seconds of Last Third Start)
-            if (now >= lastThirdStart && now < lastThirdStart.AddSeconds(30))
-            {
-                string soundPath = !string.IsNullOrEmpty(s.TahajjudAdhanSoundPath) ? s.TahajjudAdhanSoundPath : s.AdhanSoundPath;
-                if (string.IsNullOrEmpty(soundPath))
-                {
-                    AudioLogger.Log("CheckTahajjudAdhanAlarm skipped: sound path empty");
-                    return;
-                }
-                if (!System.IO.File.Exists(soundPath))
-                {
-                    AudioLogger.Log($"CheckTahajjudAdhanAlarm skipped: file not found: {soundPath}");
-                    return;
-                }
+            // Within 30 seconds of the last third of the night
+            if (now < lastThirdStart || now >= lastThirdStart.AddSeconds(30)) return;
 
-                if (s.AdhanPopupEnabled)
-                {
-                    string timeFmt = GetTimeFmt();
-                    string range = $"{lastThirdStart.ToString(timeFmt)} - {nightEnd.ToString(timeFmt)}";
-                    System.Windows.Application.Current.Dispatcher.Invoke(() =>
-                    {
-                        var popup = new AdhanNotificationWindow(LocalizationManager.Instance.GetString("Prayer_Tahajjud"), range, "N/A", soundPath);
-                        popup.Show();
-                    });
-                    _lastTahajjudAdhanDate = today;
-                    AudioLogger.Log($"CheckTahajjudAdhanAlarm popup shown: path={soundPath}");
-                }
-                else
-                {
-                    try
-                    {
-                        _adhanPlayer.Open(new Uri(soundPath));
-                        _adhanPlayer.Play();
-                        _lastTahajjudAdhanDate = today;
-                        AudioLogger.Log($"CheckTahajjudAdhanAlarm direct play: path={soundPath}");
-                    }
-                    catch (Exception ex)
-                    {
-                        AudioLogger.Log($"CheckTahajjudAdhanAlarm play error: {soundPath} - {ex.Message}");
-                        Debug.WriteLine("Tahajjud Adhan play failed: " + ex.Message);
-                    }
-                }
+            string soundPath = !string.IsNullOrEmpty(s.TahajjudAdhanSoundPath) ? s.TahajjudAdhanSoundPath : s.AdhanSoundPath;
+            _lastTahajjudAdhanDate = today;
+            if (string.IsNullOrEmpty(soundPath) || !System.IO.File.Exists(soundPath))
+            {
+                AudioLogger.Log($"Tahajjud adhan skipped: sound file not found: {soundPath}");
+                return;
+            }
+
+            if (s.AdhanPopupEnabled)
+            {
+                string timeFmt = GetTimeFmt();
+                string range = $"{lastThirdStart.ToString(timeFmt)} - {nightEnd.ToString(timeFmt)}";
+                var popup = new AdhanNotificationWindow(LocalizationManager.Instance.GetString("Prayer_Tahajjud"), range, "N/A", soundPath);
+                popup.Volume = s.AdhanVolume / 100.0;
+                popup.Show();
+                AudioLogger.Log($"Tahajjud adhan popup shown: path={soundPath}");
+            }
+            else
+            {
+                PlayAdhanDirect(soundPath, s.AdhanVolume, "Tahajjud");
             }
         }
 
@@ -1942,7 +1940,7 @@ namespace DailyPrayerTime.Native
             TimeSpan remaining = nextTime - now;
             if (remaining.TotalSeconds < 0)
             {
-                 _ = CalculatePrayerTimes();
+                 RequestRecalculation();
                  return;
             }
 
@@ -2410,6 +2408,48 @@ namespace DailyPrayerTime.Native
             };
         }
 
+#if DEBUG
+        /// <summary>Shows each popup/notification with sample data (no sound) so they can be checked visually.</summary>
+        private async void RunPopupPreview(string which)
+        {
+            await Task.Delay(2500);
+            DateTime now = DateTime.Now;
+            string fmt = GetTimeFmt();
+            string L(string k) => LocalizationManager.Instance.GetString(k);
+            Window FullScreen(Window w)
+            {
+                var b = Forms.Screen.PrimaryScreen!.Bounds;
+                w.WindowStartupLocation = WindowStartupLocation.Manual;
+                w.Left = b.Left; w.Top = b.Top; w.Width = b.Width; w.Height = b.Height;
+                return w;
+            }
+            var steps = new List<(string name, Func<Window?> show)>
+            {
+                ("adhan", () => new AdhanNotificationWindow(FormatPrayerName(Prayer.ASR),
+                    GetPrayerTimeRange(Prayer.ASR, _todayPrayerTimes, _tomorrowPrayerTimes, fmt), now.AddMinutes(10).ToString(fmt), "")),
+                ("jamaat", () => new CongregationTimerPopup(FormatPrayerName(Prayer.ASR), now.AddMinutes(4), now.AddMinutes(9))),
+                ("jamaatfull", () => FullScreen(new CongregationTimerFullScreenWindow(FormatPrayerName(Prayer.MAGHRIB), now.AddMinutes(4), now.AddMinutes(9), true,
+                    GetPrayerTimeRange(Prayer.MAGHRIB, _todayPrayerTimes, _tomorrowPrayerTimes, fmt)))),
+                ("suhur", () => new CongregationTimerPopup(L("Label_SuhurEnds"), now.AddMinutes(10))),
+                ("iftarfull", () => FullScreen(new CongregationTimerFullScreenWindow(L("Label_IftarBegins"), now.AddMinutes(10), true, ""))),
+                ("deed", () => _currentDeeds.Prayers.TryGetValue("Asr", out var e) ? new DeedPopup("Asr", e, _currentDeeds) : null),
+                ("summary", () => new DailySummaryPopup(_currentDeeds)),
+                ("toast", () => { ShowNotification(string.Format(L("Notify_StartingSoon"), FormatPrayerName(Prayer.ASR)),
+                    string.Format(L("Notify_StartingSoonMsg"), FormatPrayerName(Prayer.ASR), 10)); return null; }),
+            };
+            foreach (var (name, show) in steps)
+            {
+                if (which != "all" && which != name) continue;
+                AppLogger.Log($"PREVIEW {name}");
+                Window? w = show();
+                w?.Show();
+                if (which != "all") return;
+                await Task.Delay(7000);
+                w?.Close();
+            }
+        }
+#endif
+
         private void ShowJamaatPopup(string prayerName, DateTime jamaatTime, DateTime endTime, string rangeStr)
         {
             CloseAllActiveJamaatPopups();
@@ -2511,8 +2551,44 @@ namespace DailyPrayerTime.Native
             }
         }
 
+        private string? _dailyHadithId;
+        private string? _dailyHadithStamp;
+
+        /// <summary>Shows the bundled HadeethEnc.com "hadith of the day" on the Home tab.</summary>
+        private async void UpdateDailyHadith()
+        {
+            if (DailyHadithCard == null) return;
+            string stamp = $"{DateTime.Today:yyyyMMdd}|{LocalizationManager.Instance.CurrentLanguage}|{SettingsManager.Current.ShowDailyHadith}";
+            if (stamp == _dailyHadithStamp) return;
+            _dailyHadithStamp = stamp;
+            string lang = LocalizationManager.Instance.CurrentLanguage;
+            // The hadith file is several MB; parse it off the UI thread.
+            var hadith = SettingsManager.Current.ShowDailyHadith
+                ? await Task.Run(() => ContentService.GetDailyHadith(lang, DateTime.Today))
+                : null;
+            if (stamp != _dailyHadithStamp) return; // superseded by a newer call
+            if (hadith == null)
+            {
+                DailyHadithCard.Visibility = Visibility.Collapsed;
+                return;
+            }
+            _dailyHadithId = hadith.Id;
+            DailyHadithText.Text = hadith.Hadeeth;
+            string grade = string.IsNullOrWhiteSpace(hadith.Grade) ? "" : hadith.Grade + " · ";
+            DailyHadithSource.Text = $"{grade}{hadith.Attribution} — HadeethEnc.com";
+            DailyHadithCard.Visibility = Visibility.Visible;
+        }
+
+        private void DailyHadithCard_Click(object sender, System.Windows.Input.MouseButtonEventArgs e)
+        {
+            if (_dailyHadithId == null) return;
+            TabLibrary.IsChecked = true;
+            LibraryViewControl.OpenHadith(_dailyHadithId);
+        }
+
         private void UpdateFastingHighlights()
         {
+            UpdateDailyHadith();
             if (_todayPrayerTimes == null) return;
 
             int hijriDay = _todayPrayerTimes.HijriDay;
@@ -2578,7 +2654,7 @@ namespace DailyPrayerTime.Native
 
             if (aggregatedTitles.Count > 0)
             {
-                FastingNoteText.Text = "✨ " + string.Join(" | ", aggregatedTitles);
+                FastingNoteText.Text = string.Join(" | ", aggregatedTitles);
                 FastingNoteDetailsText.Text = string.Join("\n", details);
                 
                 // Show toggle only if we have details
@@ -2750,8 +2826,10 @@ namespace DailyPrayerTime.Native
             QiblaViewControl.Visibility = Visibility.Collapsed;
             TasbihViewControl.Visibility = Visibility.Collapsed;
             RamadanViewControl.Visibility = Visibility.Collapsed;
+            CalendarViewControl.Visibility = Visibility.Collapsed;
+            LibraryViewControl.Visibility = Visibility.Collapsed;
             
-            MainContentStack.VerticalAlignment = VerticalAlignment.Center;
+            MainContentStack.VerticalAlignment = _isZenMode ? VerticalAlignment.Center : VerticalAlignment.Top;
             HeroBorder.Visibility = Visibility.Visible;
             PrayerListScroll.Visibility = Visibility.Visible;
             
@@ -2779,6 +2857,8 @@ namespace DailyPrayerTime.Native
             QiblaViewControl.Visibility = Visibility.Collapsed;
             TasbihViewControl.Visibility = Visibility.Collapsed;
             RamadanViewControl.Visibility = Visibility.Collapsed;
+            CalendarViewControl.Visibility = Visibility.Collapsed;
+            LibraryViewControl.Visibility = Visibility.Collapsed;
 
             // Zen Mode is Home-tab only — exit it and disable the button
             ExitZenMode();
@@ -2809,6 +2889,8 @@ namespace DailyPrayerTime.Native
             QiblaViewControl.Visibility = Visibility.Collapsed;
             TasbihViewControl.Visibility = Visibility.Collapsed;
             RamadanViewControl.Visibility = Visibility.Collapsed;
+            CalendarViewControl.Visibility = Visibility.Collapsed;
+            LibraryViewControl.Visibility = Visibility.Collapsed;
             HeroBorder.Visibility = Visibility.Collapsed;
             PrayerListScroll.Visibility = Visibility.Collapsed;
             UpdateBanner.Visibility = Visibility.Collapsed;
@@ -2829,6 +2911,8 @@ namespace DailyPrayerTime.Native
             TrackerViewControl.Visibility = Visibility.Collapsed;
             TasbihViewControl.Visibility = Visibility.Collapsed;
             RamadanViewControl.Visibility = Visibility.Collapsed;
+            CalendarViewControl.Visibility = Visibility.Collapsed;
+            LibraryViewControl.Visibility = Visibility.Collapsed;
             PrayerListScroll.Visibility = Visibility.Collapsed;
             QiblaViewControl.Visibility = Visibility.Visible;
             ExitZenMode();
@@ -2844,6 +2928,8 @@ namespace DailyPrayerTime.Native
             TrackerViewControl.Visibility = Visibility.Collapsed;
             QiblaViewControl.Visibility = Visibility.Collapsed;
             RamadanViewControl.Visibility = Visibility.Collapsed;
+            CalendarViewControl.Visibility = Visibility.Collapsed;
+            LibraryViewControl.Visibility = Visibility.Collapsed;
             PrayerListScroll.Visibility = Visibility.Collapsed;
             TasbihViewControl.Visibility = Visibility.Visible;
             ExitZenMode();
@@ -2860,11 +2946,47 @@ namespace DailyPrayerTime.Native
             QiblaViewControl.Visibility = Visibility.Collapsed;
             TasbihViewControl.Visibility = Visibility.Collapsed;
             PrayerListScroll.Visibility = Visibility.Collapsed;
+            CalendarViewControl.Visibility = Visibility.Collapsed;
+            LibraryViewControl.Visibility = Visibility.Collapsed;
             RamadanViewControl.Visibility = Visibility.Visible;
             ExitZenMode();
             ZenModeBtn.IsEnabled = false;
             ZenModeBtn.Opacity = 0.35;
             RamadanViewControl.LoadData();
+        }
+
+        private void TabCalendar_Checked(object? sender, RoutedEventArgs? e)
+        {
+            if (!IsInitialized || CalendarViewControl == null) return;
+            _isTrackerMode = false;
+            TrackerViewControl.Visibility = Visibility.Collapsed;
+            QiblaViewControl.Visibility = Visibility.Collapsed;
+            TasbihViewControl.Visibility = Visibility.Collapsed;
+            RamadanViewControl.Visibility = Visibility.Collapsed;
+            PrayerListScroll.Visibility = Visibility.Collapsed;
+            LibraryViewControl.Visibility = Visibility.Collapsed;
+            CalendarViewControl.Visibility = Visibility.Visible;
+            ExitZenMode();
+            ZenModeBtn.IsEnabled = false;
+            ZenModeBtn.Opacity = 0.35;
+            CalendarViewControl.LoadData();
+        }
+
+        private void TabLibrary_Checked(object? sender, RoutedEventArgs? e)
+        {
+            if (!IsInitialized || LibraryViewControl == null) return;
+            _isTrackerMode = false;
+            TrackerViewControl.Visibility = Visibility.Collapsed;
+            QiblaViewControl.Visibility = Visibility.Collapsed;
+            TasbihViewControl.Visibility = Visibility.Collapsed;
+            RamadanViewControl.Visibility = Visibility.Collapsed;
+            CalendarViewControl.Visibility = Visibility.Collapsed;
+            PrayerListScroll.Visibility = Visibility.Collapsed;
+            LibraryViewControl.Visibility = Visibility.Visible;
+            ExitZenMode();
+            ZenModeBtn.IsEnabled = false;
+            ZenModeBtn.Opacity = 0.35;
+            LibraryViewControl.LoadData();
         }
 
         public CombinedPrayerTimes? GetTodayPrayerTimes() => _todayPrayerTimes;
@@ -3037,7 +3159,9 @@ namespace DailyPrayerTime.Native
             else if (_currentDeeds.Prayers.TryGetValue(pKey, out var deeds) && SettingsManager.Current.TrackerEnabled)
             {
                 HeroTrackerBox.Visibility = Visibility.Visible;
-                HeroTrackerTitle.Text = $"{pKey.ToUpper()} TRACKER";
+                string pName = LocalizationManager.Instance.GetString("Prayer_" + pKey);
+                if (pName.StartsWith("Prayer_")) pName = pKey;
+                HeroTrackerTitle.Text = string.Format(LocalizationManager.Instance.GetString("Trk_HeroTitleFmt"), pName);
                 HeroRakatList.ItemsSource = deeds;
                 UpdateOverallTrackerProgress();
             }
@@ -3083,7 +3207,7 @@ namespace DailyPrayerTime.Native
             if (HeroRakatList.ItemsSource is List<DeedEntry> deeds && deeds.Count > 0)
             {
                 int done = deeds.Count(d => d.IsChecked);
-                HeroTrackerProgress.Text = $"{done}/{deeds.Count} Completed";
+                HeroTrackerProgress.Text = string.Format(LocalizationManager.Instance.GetString("Trk_CompletedFmt"), done, deeds.Count);
             }
         }
 

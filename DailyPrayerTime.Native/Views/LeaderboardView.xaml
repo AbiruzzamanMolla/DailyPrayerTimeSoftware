@@ -69,10 +69,10 @@
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
-            <Button x:Name="TabMonthly" Grid.Column="0" Content="📅 Monthly" Click="TabMonthly_Click"
+            <Button x:Name="TabMonthly" Grid.Column="0" Content="{DynamicResource Tracker_TabMonthly}" Click="TabMonthly_Click"
                      Background="{DynamicResource ThemePrimaryBrush}" BorderBrush="{DynamicResource ThemeSecondaryBrush}" Tag="8,0,0,8" Style="{StaticResource LeaderboardTabButton}">
             </Button>
-            <Button x:Name="TabHallOfFame" Grid.Column="1" Content="🏆 Hall of Fame" Click="TabHallOfFame_Click"
+            <Button x:Name="TabHallOfFame" Grid.Column="1" Content="{DynamicResource Lb_HallOfFame}" Click="TabHallOfFame_Click"
                     Background="{DynamicResource ThemeCardBgBrush}" BorderBrush="{DynamicResource ThemeCardBorderBrush}" Tag="0,8,8,0" Style="{StaticResource LeaderboardTabButton}">
             </Button>
         </Grid>

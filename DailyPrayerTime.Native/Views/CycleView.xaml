@@ -23,7 +23,7 @@
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
-            <TextBlock Grid.Column="0" Text="🌙" FontSize="18" VerticalAlignment="Center" Margin="0,0,8,0"/>
+            <Path Data="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" Width="17" Height="17" Stretch="Uniform" StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Stroke="{DynamicResource ThemeSecondaryBrush}" Grid.Column="0" HorizontalAlignment="Left" VerticalAlignment="Center"/>
             <TextBlock Grid.Column="0" Text="{DynamicResource Cycle_Title}" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource ThemeTextBrush}" VerticalAlignment="Center" Margin="28,0,0,0"/>
             <Button Grid.Column="2" Content="⟳" Background="Transparent" BorderBrush="Transparent" Foreground="{DynamicResource ThemeTextBrush}" FontSize="16" Cursor="Hand" Click="Refresh_Click" VerticalAlignment="Center" Padding="4"/>
         </Grid>
@@ -36,7 +36,7 @@
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
                 <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,15,0">
-                    <TextBlock x:Name="StatusEmoji" Text="🌙" FontSize="28" HorizontalAlignment="Center"/>
+                    <TextBlock x:Name="StatusEmoji" Text="●" FontSize="26" HorizontalAlignment="Center" Foreground="{DynamicResource ThemeTextMutedBrush}"/>
                 </StackPanel>
                 <StackPanel Grid.Column="1" VerticalAlignment="Center">
                     <TextBlock x:Name="StatusText" Text="{DynamicResource Cycle_Unknown}" FontSize="14" FontWeight="Bold" Foreground="{DynamicResource ThemeTextBrush}"/>
@@ -81,19 +81,19 @@
             <Border Grid.Column="0" Background="{DynamicResource ThemeCardBgBrush}" CornerRadius="8" Padding="8,6">
                 <StackPanel HorizontalAlignment="Center">
                     <TextBlock x:Name="AvgCycleText" Text="--" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource ThemeSecondaryBrush}" HorizontalAlignment="Center"/>
-                    <TextBlock Text="Cycle" FontSize="8" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.5" HorizontalAlignment="Center"/>
+                    <TextBlock Text="{DynamicResource Cyc_Cycle}" FontSize="8" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.5" HorizontalAlignment="Center"/>
                 </StackPanel>
             </Border>
             <Border Grid.Column="2" Background="{DynamicResource ThemeCardBgBrush}" CornerRadius="8" Padding="8,6">
                 <StackPanel HorizontalAlignment="Center">
                     <TextBlock x:Name="AvgPeriodText" Text="--" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource ThemeWarningBrush}" HorizontalAlignment="Center"/>
-                    <TextBlock Text="Period" FontSize="8" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.5" HorizontalAlignment="Center"/>
+                    <TextBlock Text="{DynamicResource Cyc_Period}" FontSize="8" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.5" HorizontalAlignment="Center"/>
                 </StackPanel>
             </Border>
             <Border Grid.Column="4" Background="{DynamicResource ThemeCardBgBrush}" CornerRadius="8" Padding="8,6">
                 <StackPanel HorizontalAlignment="Center">
                     <TextBlock x:Name="NextPeriodText" Text="--" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource ThemeWarningBrush}" HorizontalAlignment="Center"/>
-                    <TextBlock Text="Until Next" FontSize="8" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.5" HorizontalAlignment="Center"/>
+                    <TextBlock Text="{DynamicResource Cyc_UntilNext}" FontSize="8" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.5" HorizontalAlignment="Center"/>
                 </StackPanel>
             </Border>
         </Grid>
@@ -101,7 +101,7 @@
         <!-- Recent Entries -->
         <ScrollViewer Grid.Row="4" VerticalScrollBarVisibility="Auto">
             <StackPanel x:Name="EntriesList">
-                <TextBlock x:Name="EmptyText" Text="No entries yet. Tap 'Start Period' to begin tracking." Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.5" FontSize="12" HorizontalAlignment="Center" Margin="0,20,0,0"/>
+                <TextBlock x:Name="EmptyText" Text="{DynamicResource Cyc_Empty}" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.5" FontSize="12" HorizontalAlignment="Center" Margin="0,20,0,0"/>
             </StackPanel>
         </ScrollViewer>
     </Grid>

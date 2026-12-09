@@ -12,14 +12,27 @@ namespace DailyPrayerTime.Native
         {
             InitializeComponent();
             FontSizeHelper.AutoScaleOnLoaded(this);
-            var summary = deeds.Prayers.Select(p => new SummaryItem 
-            { 
-                Label = p.Key.ToUpper(), 
-                StatusText = $"{p.Value.Count(d => d.IsChecked)}/{p.Value.Count} Done" 
-            }).ToList();
-            
-            // Add Sawm status
-            summary.Add(new SummaryItem { Label = "SAWM (FASTING)", StatusText = deeds.Sawm ? "COMPLETED" : "NOT TRACKED" });
+            var loc = LocalizationManager.Instance;
+            string Name(string key)
+            {
+                string v = loc.GetString("Prayer_" + key);
+                return v.StartsWith("Prayer_") || v.StartsWith("i18n_") ? key : v;
+            }
+            string doneFmt = loc.GetString("Summary_DoneCount");
+            var summary = deeds.Prayers
+                // Jumu'ah replaces Dhuhr only on Fridays
+                .Where(p => p.Value.Count > 0 && (p.Key != "Jumuah" || DateTime.Today.DayOfWeek == DayOfWeek.Friday))
+                .Select(p => new SummaryItem
+                {
+                    Label = Name(p.Key),
+                    StatusText = string.Format(doneFmt, p.Value.Count(d => d.IsChecked), p.Value.Count)
+                }).ToList();
+
+            summary.Add(new SummaryItem
+            {
+                Label = loc.GetString("Summary_Fasting"),
+                StatusText = deeds.Sawm ? loc.GetString("Summary_Fasted") : loc.GetString("Summary_NotTracked")
+            });
 
             SummaryList.ItemsSource = summary;
         }

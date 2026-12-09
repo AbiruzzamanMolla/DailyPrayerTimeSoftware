@@ -17,9 +17,14 @@ namespace DailyPrayerTime.Native
             FontSizeHelper.AutoScaleOnLoaded(this);
             _prayerName = prayerName;
             _deeds = deeds;
-            TitleText.Text = $"DID YOU PRAY {prayerName.ToUpper()}?";
+            string localName = LocalizationManager.Instance.GetString("Prayer_" + prayerName);
+            if (localName.StartsWith("Prayer_") || localName.StartsWith("i18n_")) localName = prayerName;
+            TitleText.Text = string.Format(LocalizationManager.Instance.GetString("Deed_Title"), localName);
             DeedCheckList.ItemsSource = entries;
         }
+
+        // "Later" / Esc: close without writing anything.
+        private void Later_Click(object sender, RoutedEventArgs e) => Close();
 
         private void Save_Click(object sender, RoutedEventArgs e)
         {

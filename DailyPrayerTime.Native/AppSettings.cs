@@ -169,8 +169,24 @@ namespace DailyPrayerTime.Native
         public string SelectedCycleMadhab { get; set; } = "Sistani";
 
         // Leaderboard
+        // null = settings file predates this option (existing users keep participating).
+        // New installs start as false: stats are only published after the user opts in.
+        public bool? LeaderboardParticipate { get; set; }
         public bool LeaderboardAnonymous { get; set; } = false;
         public string LastHallOfFameMonth { get; set; } = "";
+
+        // Calendar
+        public bool CalendarShowBangla { get; set; } = true;
+
+        // Library (Quran / Hadith / Adhkar)
+        public string LibraryLastSection { get; set; } = "quran";
+        public int QuranLastSura { get; set; } = 1;
+        public int QuranLastAyah { get; set; } = 1;
+        // Library reading size: 0 = default, -2..5 steps
+        public int LibraryTextStep { get; set; } = 0;
+        // null = follow UI language; "" = Arabic only
+        public string? QuranTranslationKey { get; set; }
+        public bool ShowDailyHadith { get; set; } = true;
 
         // Auto Updates
         public bool AutoInstallUpdates { get; set; } = false;
@@ -204,6 +220,8 @@ namespace DailyPrayerTime.Native
                     if (settings != null)
                     {
                         Current = settings;
+                        // Existing users were on the leaderboard before it became opt-in; keep them there.
+                        Current.LeaderboardParticipate ??= true;
                         // Initialize local defaults if empty
                         InitializeLocalAdhanDefaults();
                     }
@@ -213,6 +231,7 @@ namespace DailyPrayerTime.Native
             else
             {
                 // No settings file, set initial defaults
+                Current.LeaderboardParticipate = false;
                 InitializeLocalAdhanDefaults();
             }
         }

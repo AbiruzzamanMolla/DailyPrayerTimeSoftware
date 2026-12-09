@@ -184,9 +184,9 @@ namespace DailyPrayerTime.Native.Views
 
                 string fastingLabel = fastingDays > 0
                     ? isWeekly 
-                        ? $"🌙 Fasting: {fastingDays} / 7 Days"
-                        : $"🌙 Fasting: {fastingDays} Days"
-                    : "🌙 Fasting: Not Tracked";
+                        ? $"Fasting: {fastingDays} / 7 Days"
+                        : $"Fasting: {fastingDays} Days"
+                    : "Fasting: Not Tracked";
 
                 string fileDateStr = isWeekly
                     ? start.ToString("yyyy-MM-dd")
