@@ -93,7 +93,7 @@
   "Notify_ProhibitedEnded": "{0} (നിരോധിക്കപ്പെട്ടത്) അവസാനിച്ചു",
   "Notify_ProhibitedEndedMsg": "നിരോധിത പ്രാർത്ഥന സമയം കഴിഞ്ഞു. നിങ്ങൾക്ക് ഇപ്പോൾ പ്രാർത്ഥനകൾ നടത്താം.",
   "Notify_JamaatNow": "{0} ജമാഅത്ത് ഇപ്പോൾ",
-  "Notify_JamaatNowMsg": "{0} എന്നതിനായുള്ള കോൺഗ്രിഗേഷൻ {1}-ന് ആരംഭിക്കുന്നു.",
+  "Notify_JamaatNowMsg": "{0} ജമാഅത്ത് {1}-ന് ആരംഭിക്കുന്നു.",
   "Notify_EndingSoon": "{0} ഉടൻ അവസാനിക്കും",
   "Notify_EndingSoonMsg": "{0} സമയം {1} മിനിറ്റിനുള്ളിൽ അവസാനിക്കും.",
   "Adhan_Title": "സമയം {0}",

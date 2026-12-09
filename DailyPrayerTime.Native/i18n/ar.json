@@ -93,7 +93,7 @@
   "Notify_ProhibitedEnded": "{0} (محظور) انتهى",
   "Notify_ProhibitedEndedMsg": "انتهى وقت الصلاة المحظورة. يمكنك الآن أداء الصلاة.",
   "Notify_JamaatNow": "{0} الجماعة الآن",
-  "Notify_JamaatNowMsg": "التجمع لـ {0} يبدأ في {1}.",
+  "Notify_JamaatNowMsg": "جماعة {0} تبدأ في {1}.",
   "Notify_EndingSoon": "{0} سينتهي قريبًا",
   "Notify_EndingSoonMsg": "سينتهي الوقت {0} خلال {1} دقيقة.",
   "Adhan_Title": "الوقت لـ {0}",

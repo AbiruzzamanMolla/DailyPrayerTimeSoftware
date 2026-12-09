@@ -93,7 +93,7 @@
   "Notify_ProhibitedEnded": "{0} (Dilarang) Berakhir",
   "Notify_ProhibitedEndedMsg": "Waktu salat yang dilarang sudah habis. Anda sekarang dapat melakukan shalat.",
   "Notify_JamaatNow": "{0} Jamaah Sekarang",
-  "Notify_JamaatNowMsg": "Sidang untuk {0} dimulai pukul {1}.",
+  "Notify_JamaatNowMsg": "Salat jamaah {0} dimulai pukul {1}.",
   "Notify_EndingSoon": "{0} akan segera berakhir",
   "Notify_EndingSoonMsg": "{0} waktu akan berakhir dalam {1} menit.",
   "Adhan_Title": "Waktunya {0}",

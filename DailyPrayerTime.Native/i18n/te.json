@@ -93,7 +93,7 @@
   "Notify_ProhibitedEnded": "{0} (నిషిద్ధం) ముగిసింది",
   "Notify_ProhibitedEndedMsg": "నిషేధించబడిన ప్రార్థన సమయం ముగిసింది. మీరు ఇప్పుడు ప్రార్థనలు చేయవచ్చు.",
   "Notify_JamaatNow": "{0} జమాత్ నౌ",
-  "Notify_JamaatNowMsg": "{0} కోసం సంఘం {1}కి ప్రారంభమవుతుంది.",
+  "Notify_JamaatNowMsg": "{0} జమాఅత్ {1}కి ప్రారంభమవుతుంది.",
   "Notify_EndingSoon": "{0} త్వరలో ముగుస్తుంది",
   "Notify_EndingSoonMsg": "{0} సమయం {1} నిమిషాల్లో ముగుస్తుంది.",
   "Adhan_Title": "{0}కి సమయం",
