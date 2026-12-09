@@ -816,5 +816,9 @@
   "Lib_DownloadingFmt": "Downloading {0} of {1}",
   "Lib_Downloaded": "Saved for offline listening.",
   "Lib_DownloadCancelled": "Download cancelled.",
-  "Lib_DownloadFailed": "Download failed. Check your internet connection."
+  "Lib_DownloadFailed": "Download failed. Check your internet connection.",
+  "i18n_Check_DesktopWidget": "Show desktop widget (today's times, stays behind other windows)",
+  "Tray_ShowWidget": "Desktop widget",
+  "Widget_OpenApp": "Open app",
+  "Widget_Hide": "Hide widget"
 }

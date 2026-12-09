@@ -816,5 +816,9 @@
   "Lib_DownloadingFmt": "جارٍ التنزيل {0} من {1}",
   "Lib_Downloaded": "حُفظت للاستماع دون اتصال.",
   "Lib_DownloadCancelled": "أُلغي التنزيل.",
-  "Lib_DownloadFailed": "فشل التنزيل. تحقّق من اتصالك بالإنترنت."
+  "Lib_DownloadFailed": "فشل التنزيل. تحقّق من اتصالك بالإنترنت.",
+  "i18n_Check_DesktopWidget": "إظهار أداة سطح المكتب (مواقيت اليوم، تبقى خلف النوافذ الأخرى)",
+  "Tray_ShowWidget": "أداة سطح المكتب",
+  "Widget_OpenApp": "فتح التطبيق",
+  "Widget_Hide": "إخفاء الأداة"
 }

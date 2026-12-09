@@ -28,6 +28,8 @@ namespace DailyPrayerTime.Native
         private CombinedPrayerTimes? _todayPrayerTimes;
         private CombinedPrayerTimes? _tomorrowPrayerTimes;
         private OverlayWindow? _overlay;
+        private DesktopWidgetWindow? _widget;
+        private Forms.ToolStripMenuItem? _trayWidgetItem;
         private TaskbarWindow? _taskbarWindow;
         private EnhancedTaskbarWindow? _enhancedTaskbarWindow;
         private Prayer _lastJamaatPopupPrayer = Prayer.NONE;
@@ -342,6 +344,16 @@ namespace DailyPrayerTime.Native
             };
             cms.Items.Add(overlayItem);
 
+            _trayWidgetItem = new Forms.ToolStripMenuItem(LocalizationManager.Instance.GetString("Tray_ShowWidget"));
+            _trayWidgetItem.CheckOnClick = true;
+            _trayWidgetItem.Checked = SettingsManager.Current.ShowDesktopWidget;
+            _trayWidgetItem.Click += (s, e) => {
+                SettingsManager.Current.ShowDesktopWidget = _trayWidgetItem.Checked;
+                SettingsManager.Save();
+                ManageDesktopWidget();
+            };
+            cms.Items.Add(_trayWidgetItem);
+
             var clickThroughItem = new Forms.ToolStripMenuItem(LocalizationManager.Instance.GetString("Tray_OverlayClickThrough"));
             clickThroughItem.CheckOnClick = true;
             clickThroughItem.Checked = SettingsManager.Current.OverlayClickThrough;
@@ -421,6 +433,7 @@ namespace DailyPrayerTime.Native
             // Ensure checkmarks and labels stay in sync when menu opens
             cms.Opening += (s, e) => {
                 overlayItem.Checked = SettingsManager.Current.ShowOverlay;
+                if (_trayWidgetItem != null) _trayWidgetItem.Checked = SettingsManager.Current.ShowDesktopWidget;
                 dndItem.Checked = SettingsManager.Current.DndModeEnabled;
                 taskbarTimerItem.Checked = SettingsManager.Current.ShowTaskbarTimer;
                 clickThroughItem.Checked = SettingsManager.Current.OverlayClickThrough;
@@ -745,8 +758,29 @@ namespace DailyPrayerTime.Native
             _ = CheckApiNoticeAsync();
         }
 
+        private void ManageDesktopWidget()
+        {
+            bool show = SettingsManager.Current.ShowDesktopWidget;
+            if (show && _widget == null)
+            {
+                _widget = new DesktopWidgetWindow();
+                _widget.OpenAppRequested += (_, _) => ShowWindow();
+                _widget.Closed += (_, _) =>
+                {
+                    _widget = null;
+                    if (_trayWidgetItem != null) _trayWidgetItem.Checked = SettingsManager.Current.ShowDesktopWidget;
+                };
+                _widget.Show();
+            }
+            else if (!show && _widget != null)
+            {
+                _widget.Close();
+            }
+        }
+
         private void ManageOverlay()
         {
+            ManageDesktopWidget();
             bool shouldShowOverlay = SettingsManager.Current.ShowOverlay;
 
             if (shouldShowOverlay && _overlay == null)
@@ -2236,7 +2270,7 @@ namespace DailyPrayerTime.Native
         {
             DateTime? currentStart = _todayPrayerTimes?.TimeForPrayer(_todayPrayerTimes.CurrentPrayer(DateTime.Now));
             if (!currentStart.HasValue) currentStart = _todayPrayerTimes?.Isha;
-            string rangeStr = currentStart.HasValue ? $"{currentStart.Value:hh:mm tt} - {nextTime:hh:mm tt}" : "N/A";
+            string rangeStr = currentStart.HasValue ? $"{currentStart.Value.ToUiTime(GetTimeFmt())} - {nextTime.ToUiTime(GetTimeFmt())}" : "N/A";
 
             // 1. Sync Data for DeskBand (Background)
             try
@@ -2297,7 +2331,27 @@ namespace DailyPrayerTime.Native
                 Debug.WriteLine("Enhanced Taskbar update failed: " + ex.Message);
             }
 
-            // 4. Update Overlay Window (UI)
+            // 4. Desktop widget
+            if (_widget != null && _todayPrayerTimes != null)
+            {
+                try
+                {
+                    var now = DateTime.Now;
+                    var (nextP, _) = GetNextPrayerInfo(now);
+                    var t = _todayPrayerTimes;
+                    string status = currentPrayer != Prayer.NONE
+                        ? string.Format(LocalizationManager.Instance.GetString("Label_EndsIn"), curName)
+                        : string.Format(LocalizationManager.Instance.GetString("Label_StartsIn"), nextName);
+                    _widget.Update(t, t.CurrentPrayer(now), nextP, status, countStr,
+                        GetHijriDate(t.HijriDay, t.HijriMonth, t.HijriYear, t.HijriWeekday), GetTimeFmt());
+                }
+                catch (Exception ex)
+                {
+                    Debug.WriteLine("Desktop widget update failed: " + ex.Message);
+                }
+            }
+
+            // 5. Update Overlay Window (UI)
             if (_overlay == null) return;
 
             _overlay.OverlayNameText.Text = currentPrayer != Prayer.NONE 

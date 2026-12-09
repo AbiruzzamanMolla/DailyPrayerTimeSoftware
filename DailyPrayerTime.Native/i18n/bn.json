@@ -816,5 +816,9 @@
   "Lib_DownloadingFmt": "ডাউনলোড হচ্ছে {0}/{1}",
   "Lib_Downloaded": "অফলাইনে শোনার জন্য সংরক্ষিত হয়েছে।",
   "Lib_DownloadCancelled": "ডাউনলোড বাতিল হয়েছে।",
-  "Lib_DownloadFailed": "ডাউনলোড ব্যর্থ হয়েছে। ইন্টারনেট সংযোগ দেখুন।"
+  "Lib_DownloadFailed": "ডাউনলোড ব্যর্থ হয়েছে। ইন্টারনেট সংযোগ দেখুন।",
+  "i18n_Check_DesktopWidget": "ডেস্কটপ উইজেট দেখান (আজকের সময়সূচি, অন্য উইন্ডোর পেছনে থাকে)",
+  "Tray_ShowWidget": "ডেস্কটপ উইজেট",
+  "Widget_OpenApp": "অ্যাপ খুলুন",
+  "Widget_Hide": "উইজেট লুকান"
 }

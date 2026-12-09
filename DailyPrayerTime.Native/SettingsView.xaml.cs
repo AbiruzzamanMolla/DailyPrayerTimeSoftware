@@ -196,6 +196,7 @@ namespace DailyPrayerTime.Native
 
             MadhabInput.SelectedIndex = s.School == 1 ? 1 : 0;
             
+            DesktopWidgetInput.IsChecked = s.ShowDesktopWidget;
             OverlayInput.IsChecked = s.ShowOverlay;
             OverlayClickThroughInput.IsChecked = s.OverlayClickThrough;
             OverlayClickThroughOpacityInput.Value = s.OverlayClickThroughOpacity;
@@ -548,6 +549,7 @@ namespace DailyPrayerTime.Native
 
             s.School = MadhabInput.SelectedIndex; // 0=Shafi, 1=Hanafi
             
+            s.ShowDesktopWidget = DesktopWidgetInput.IsChecked ?? false;
             s.ShowOverlay = OverlayInput.IsChecked ?? true;
             s.OverlayClickThrough = OverlayClickThroughInput.IsChecked ?? false;
             s.OverlayClickThroughOpacity = (int)OverlayClickThroughOpacityInput.Value;

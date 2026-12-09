@@ -816,5 +816,9 @@
   "Lib_DownloadingFmt": "डाउनलोड हो रहा है {0}/{1}",
   "Lib_Downloaded": "ऑफ़लाइन सुनने के लिए सहेजा गया।",
   "Lib_DownloadCancelled": "डाउनलोड रद्द हुआ।",
-  "Lib_DownloadFailed": "डाउनलोड विफल। इंटरनेट कनेक्शन जाँचें।"
+  "Lib_DownloadFailed": "डाउनलोड विफल। इंटरनेट कनेक्शन जाँचें।",
+  "i18n_Check_DesktopWidget": "डेस्कटॉप विजेट दिखाएँ (आज के समय, दूसरी विंडो के पीछे रहता है)",
+  "Tray_ShowWidget": "डेस्कटॉप विजेट",
+  "Widget_OpenApp": "ऐप खोलें",
+  "Widget_Hide": "विजेट छिपाएँ"
 }

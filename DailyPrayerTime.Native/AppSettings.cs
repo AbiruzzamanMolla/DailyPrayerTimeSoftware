@@ -53,6 +53,10 @@ namespace DailyPrayerTime.Native
         public double OverlayY { get; set; } = -1;
         public bool OverlayClickThrough { get; set; } = false;
         public int OverlayClickThroughOpacity { get; set; } = 70;
+        // Desktop widget (off by default)
+        public bool ShowDesktopWidget { get; set; } = false;
+        public double WidgetX { get; set; } = -1;
+        public double WidgetY { get; set; } = -1;
 
         public bool NotificationsEnabled { get; set; } = true;
         public bool DndModeEnabled { get; set; } = false;

@@ -816,5 +816,9 @@
   "Lib_DownloadingFmt": "Mengunduh {0} dari {1}",
   "Lib_Downloaded": "Tersimpan untuk didengar tanpa internet.",
   "Lib_DownloadCancelled": "Unduhan dibatalkan.",
-  "Lib_DownloadFailed": "Unduhan gagal. Periksa koneksi internet Anda."
+  "Lib_DownloadFailed": "Unduhan gagal. Periksa koneksi internet Anda.",
+  "i18n_Check_DesktopWidget": "Tampilkan widget desktop (jadwal hari ini, tetap di belakang jendela lain)",
+  "Tray_ShowWidget": "Widget desktop",
+  "Widget_OpenApp": "Buka aplikasi",
+  "Widget_Hide": "Sembunyikan widget"
 }
