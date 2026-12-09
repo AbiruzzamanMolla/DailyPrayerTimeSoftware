@@ -64,13 +64,16 @@ namespace DailyPrayerTime.Native
                 await System.Threading.Tasks.Task.Delay(3000);
 
                 var mainWindow = new MainWindow();
+                // The loader was created first, so it became Application.MainWindow; point it at the
+                // real main window (views look it up through Application.Current.MainWindow).
+                MainWindow = mainWindow;
                 mainWindow.Show();
                 loader.Close();
             }
             else
             {
                 // Background start doesn't show loader
-                _ = new MainWindow();
+                MainWindow = new MainWindow();
             }
         }
 
