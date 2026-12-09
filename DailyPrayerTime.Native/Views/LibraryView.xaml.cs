@@ -78,6 +78,8 @@ namespace DailyPrayerTime.Native.Views
     {
         // HadeethEnc category ids (identical in every language)
         private static readonly string[] AdhkarQuickTopics = { "301", "465", "313", "302", "307", "308" };
+        // Hadith section: "Hajj and Umrah" (with sub-topics such as how to perform Hajj, pillars, rulings)
+        private static readonly string[] HadithFeaturedTopics = { "138" };
 
         private bool _loading;
         private string _lang = "en";
@@ -656,6 +658,15 @@ namespace DailyPrayerTime.Native.Views
             }
 
             AddChip(L("Lib_All", "All"), "", true);
+            if (!adhkar)
+            {
+                // Featured topics that sit deep in the tree (e.g. Hajj & Umrah under Fiqh).
+                foreach (var id in HadithFeaturedTopics)
+                {
+                    var c = cats.FirstOrDefault(x => x.Id == id);
+                    if (c != null) AddChip(c.Title, c.Id, false);
+                }
+            }
             foreach (var c in chips) AddChip(c.Title, c.Id, false);
             ChipScroller.ScrollToHorizontalOffset(0);
         }

@@ -23,6 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Arabic Hadith Library**: The full HadeethEnc library in Arabic, so Arabic users get the Hadith tab and Hadith of the Day in Arabic instead of English.
 - **Quran Recitation**: The Quran reader plays verse-by-verse recitation streamed from [EveryAyah.com](https://everyayah.com) with eight reciters (Alafasy, Abdul Basit, Al-Husary, Al-Minshawi, As-Sudais, Ash-Shuraim, Al-Muaiqly, Ad-Dossari). Playback continues verse to verse (with the basmala before verse 1), highlights and follows the current verse, and can start from any verse. Nothing is downloaded unless the user presses download for a surah; downloaded surahs play offline and can be removed again.
 - **Desktop Widget**: Optional card on the desktop (Settings › Windows integration or the tray menu) with the Hijri date, the current prayer's countdown and today's times, the current prayer highlighted and the next one in bold. It stays behind other windows, is kept out of Alt+Tab, can be dragged anywhere (position remembered) and has a right-click menu to open the app or hide it. Off by default.
+- **Hajj & Umrah Topic**: The Hadith section has a "Hajj and Umrah" chip next to "All" with HadeethEnc's 64 hadith on Hajj and Umrah and their sub-topics (virtue, how to perform Hajj, pillars, obligations, rulings), each with explanation.
 
 ### Changed
 
