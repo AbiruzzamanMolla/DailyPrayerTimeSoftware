@@ -58,6 +58,7 @@ namespace DailyPrayerTime.Native
                 if (data != null)
                 {
                     _currentLanguage = langCode;
+                    ApplyFlowDirectionToOpenWindows();
                     
                     // Store each key in BOTH forms:
                     // 1. With i18n_ prefix → used by C# GetString() calls
@@ -75,6 +76,44 @@ namespace DailyPrayerTime.Native
             catch (Exception ex)
             {
                 Console.WriteLine($"Error loading language {langCode}: {ex.Message}");
+            }
+        }
+
+        /// <summary>Arabic is written right-to-left; every other UI language is left-to-right.</summary>
+        public bool IsRightToLeft => _currentLanguage == "ar";
+
+        public System.Windows.FlowDirection FlowDirection =>
+            IsRightToLeft ? System.Windows.FlowDirection.RightToLeft : System.Windows.FlowDirection.LeftToRight;
+
+        private void ApplyFlowDirectionToOpenWindows()
+        {
+            if (WpfApp.Current == null) return;
+            foreach (System.Windows.Window w in WpfApp.Current.Windows)
+                ApplyToWindow(w);
+        }
+
+        private static readonly System.Globalization.CultureInfo BanglaCulture =
+            System.Globalization.CultureInfo.GetCultureInfo("bn-BD");
+
+        /// <summary>
+        /// Applies the UI language's text direction and digit shapes to a window.
+        /// Bangla digits are drawn by WPF number substitution, so the underlying strings
+        /// (and anything parsed or saved) keep ASCII digits.
+        /// </summary>
+        public void ApplyToWindow(System.Windows.Window w)
+        {
+            w.FlowDirection = FlowDirection;
+            if (_currentLanguage == "bn")
+            {
+                System.Windows.Media.NumberSubstitution.SetCultureSource(w, System.Windows.Media.NumberCultureSource.Override);
+                System.Windows.Media.NumberSubstitution.SetCultureOverride(w, BanglaCulture);
+                System.Windows.Media.NumberSubstitution.SetSubstitution(w, System.Windows.Media.NumberSubstitutionMethod.NativeNational);
+            }
+            else
+            {
+                w.ClearValue(System.Windows.Media.NumberSubstitution.CultureSourceProperty);
+                w.ClearValue(System.Windows.Media.NumberSubstitution.CultureOverrideProperty);
+                w.ClearValue(System.Windows.Media.NumberSubstitution.SubstitutionProperty);
             }
         }
 

@@ -41,15 +41,15 @@ namespace DailyPrayerTime.Native
             string timeFmt = SettingsManager.Current.TimeFormat == "24h" ? "HH:mm" : "hh:mm tt";
             if (isSuhur)
             {
-                TargetTimeText.Text = string.Format(LocalizationManager.Instance.GetString("Label_EndsAt") ?? "Ends at {0}", targetTime.ToString(timeFmt));
+                TargetTimeText.Text = string.Format(LocalizationManager.Instance.GetString("Label_EndsAt") ?? "Ends at {0}", targetTime.ToUiTime(timeFmt));
             }
             else if (isIftar)
             {
-                TargetTimeText.Text = string.Format(LocalizationManager.Instance.GetString("Label_BeginsAt") ?? "Begins at {0}", targetTime.ToString(timeFmt));
+                TargetTimeText.Text = string.Format(LocalizationManager.Instance.GetString("Label_BeginsAt") ?? "Begins at {0}", targetTime.ToUiTime(timeFmt));
             }
             else
             {
-                TargetTimeText.Text = string.Format(LocalizationManager.Instance.GetString("Jamaat_StartsAt"), targetTime.ToString(timeFmt));
+                TargetTimeText.Text = string.Format(LocalizationManager.Instance.GetString("Jamaat_StartsAt"), targetTime.ToUiTime(timeFmt));
             }
             
             // Format time range display

@@ -1017,12 +1017,12 @@ namespace DailyPrayerTime.Native
             Dispatcher.Invoke(() =>
             {
                 string timeFmt = GetTimeFmt();
-                FajrTimeText.Text = $"{_todayPrayerTimes.Fajr.ToString(timeFmt)} - {_todayPrayerTimes.Sunrise.ToString(timeFmt)}";
-                SunriseTimeText.Text = _todayPrayerTimes.Sunrise.ToString(timeFmt);
-                DhuhrTimeText.Text = $"{_todayPrayerTimes.Dhuhr.ToString(timeFmt)} - {_todayPrayerTimes.Asr.ToString(timeFmt)}";
-                AsrTimeText.Text = $"{_todayPrayerTimes.Asr.ToString(timeFmt)} - {_todayPrayerTimes.Maghrib.ToString(timeFmt)}";
-                MaghribTimeText.Text = $"{_todayPrayerTimes.Maghrib.ToString(timeFmt)} - {_todayPrayerTimes.Isha.ToString(timeFmt)}";
-                IshaTimeText.Text = $"{_todayPrayerTimes.Isha.ToString(timeFmt)} - {_tomorrowPrayerTimes.Fajr.ToString(timeFmt)}";
+                FajrTimeText.Text = $"{_todayPrayerTimes.Fajr.ToUiTime(timeFmt)} - {_todayPrayerTimes.Sunrise.ToUiTime(timeFmt)}";
+                SunriseTimeText.Text = _todayPrayerTimes.Sunrise.ToUiTime(timeFmt);
+                DhuhrTimeText.Text = $"{_todayPrayerTimes.Dhuhr.ToUiTime(timeFmt)} - {_todayPrayerTimes.Asr.ToUiTime(timeFmt)}";
+                AsrTimeText.Text = $"{_todayPrayerTimes.Asr.ToUiTime(timeFmt)} - {_todayPrayerTimes.Maghrib.ToUiTime(timeFmt)}";
+                MaghribTimeText.Text = $"{_todayPrayerTimes.Maghrib.ToUiTime(timeFmt)} - {_todayPrayerTimes.Isha.ToUiTime(timeFmt)}";
+                IshaTimeText.Text = $"{_todayPrayerTimes.Isha.ToUiTime(timeFmt)} - {_tomorrowPrayerTimes.Fajr.ToUiTime(timeFmt)}";
 
                 // Populate Rakat Notes
                 FajrRakatNote.Text = LocalizationManager.Instance.GetString("Note_Fajr");
@@ -1070,13 +1070,13 @@ namespace DailyPrayerTime.Native
                 if (now > _todayPrayerTimes.Sunrise && now < _todayPrayerTimes.Dhuhr)
                 {
                     DhuhrLabel.Text = LocalizationManager.Instance.GetString("Prayer_Duha");
-                    SubDhuhrTime.Text = $"{duhaStart.ToString(timeFmt)} - {duhaEnd.ToString(timeFmt)}";
+                    SubDhuhrTime.Text = $"{duhaStart.ToUiTime(timeFmt)} - {duhaEnd.ToUiTime(timeFmt)}";
                     DhuhrLabel.Foreground = ThemeBrush("ThemeWarningBrush", System.Windows.Media.Brushes.White);
                 }
                 else
                 {
                     DhuhrLabel.Text = showJumuah ? LocalizationManager.Instance.GetString("Prayer_Jumuah") : LocalizationManager.Instance.GetString("Prayer_Dhuhr");
-                    SubDhuhrTime.Text = $"{_todayPrayerTimes.Dhuhr.ToString(timeFmt)} - {_todayPrayerTimes.Asr.ToString(timeFmt)}";
+                    SubDhuhrTime.Text = $"{_todayPrayerTimes.Dhuhr.ToUiTime(timeFmt)} - {_todayPrayerTimes.Asr.ToUiTime(timeFmt)}";
                     DhuhrLabel.Foreground = ThemeBrush("ThemeTextBrush", System.Windows.Media.Brushes.White);
                 }
 
@@ -1090,27 +1090,27 @@ namespace DailyPrayerTime.Native
                 {
                     IshaLabel.Text = LocalizationManager.Instance.GetString("Prayer_Tahajjud");
                     IshaLabel.Foreground = ThemeBrush("ThemeAccentBrush", System.Windows.Media.Brushes.White);
-                    SubIshaTime.Text = $"{midnight.ToString(timeFmt)} - {_tomorrowPrayerTimes.Fajr.ToString(timeFmt)}";
+                    SubIshaTime.Text = $"{midnight.ToUiTime(timeFmt)} - {_tomorrowPrayerTimes.Fajr.ToUiTime(timeFmt)}";
                 }
                 else
                 {
                     IshaLabel.Text = LocalizationManager.Instance.GetString("Prayer_Isha");
                     IshaLabel.Foreground = ThemeBrush("ThemeTextBrush", System.Windows.Media.Brushes.White);
-                    SubIshaTime.Text = $"{_todayPrayerTimes.Isha.ToString(timeFmt)} - {_tomorrowPrayerTimes.Fajr.ToString(timeFmt)}";
+                    SubIshaTime.Text = $"{_todayPrayerTimes.Isha.ToUiTime(timeFmt)} - {_tomorrowPrayerTimes.Fajr.ToUiTime(timeFmt)}";
                 }
 
-                SubFajrTime.Text = $"{_todayPrayerTimes.Fajr.ToString(timeFmt)} - {_todayPrayerTimes.Sunrise.ToString(timeFmt)}";
+                SubFajrTime.Text = $"{_todayPrayerTimes.Fajr.ToUiTime(timeFmt)} - {_todayPrayerTimes.Sunrise.ToUiTime(timeFmt)}";
                 // SubDhuhr is handled above
-                SubAsrTime.Text = $"{_todayPrayerTimes.Asr.ToString(timeFmt)} - {_todayPrayerTimes.Maghrib.ToString(timeFmt)}";
-                SubMaghribTime.Text = $"{_todayPrayerTimes.Maghrib.ToString(timeFmt)} - {_todayPrayerTimes.Isha.ToString(timeFmt)}";
-                SubIshaTime.Text = $"{_todayPrayerTimes.Isha.ToString(timeFmt)} - {_tomorrowPrayerTimes.Fajr.ToString(timeFmt)}";
+                SubAsrTime.Text = $"{_todayPrayerTimes.Asr.ToUiTime(timeFmt)} - {_todayPrayerTimes.Maghrib.ToUiTime(timeFmt)}";
+                SubMaghribTime.Text = $"{_todayPrayerTimes.Maghrib.ToUiTime(timeFmt)} - {_todayPrayerTimes.Isha.ToUiTime(timeFmt)}";
+                SubIshaTime.Text = $"{_todayPrayerTimes.Isha.ToUiTime(timeFmt)} - {_tomorrowPrayerTimes.Fajr.ToUiTime(timeFmt)}";
 
                 // Ramadan Mode Hero Data
-                HeroSuhurTime.Text = _todayPrayerTimes.Suhur.ToString(timeFmt);
-                HeroIftarTime.Text = _todayPrayerTimes.Iftar.ToString(timeFmt);
+                HeroSuhurTime.Text = _todayPrayerTimes.Suhur.ToUiTime(timeFmt);
+                HeroIftarTime.Text = _todayPrayerTimes.Iftar.ToUiTime(timeFmt);
                 
-                SuhurTimeText.Text = $"{_todayPrayerTimes.Suhur.ToString(timeFmt)}";
-                IftarTimeText.Text = $"{_todayPrayerTimes.Iftar.ToString(timeFmt)}";
+                SuhurTimeText.Text = $"{_todayPrayerTimes.Suhur.ToUiTime(timeFmt)}";
+                IftarTimeText.Text = $"{_todayPrayerTimes.Iftar.ToUiTime(timeFmt)}";
 
                 // Hide cards if redundant in Ramadan mode
                 SuhurCard.Visibility = _isRamadanMode ? Visibility.Collapsed : Visibility.Visible;
@@ -1134,7 +1134,7 @@ namespace DailyPrayerTime.Native
                 var parts = timeStr.Split(':');
                 if (parts.Length < 2) return timeStr;
                 var dt = new DateTime(DateTime.Now.Year, DateTime.Now.Month, DateTime.Now.Day, int.Parse(parts[0]), int.Parse(parts[1]), 0);
-                return dt.ToString(timeFmt);
+                return dt.ToUiTime(timeFmt);
             }
             catch { return timeStr; }
         }
@@ -1190,26 +1190,26 @@ namespace DailyPrayerTime.Native
             // Starts ~15-20 mins after sunrise, ends ~15 mins before Dhuhr
             DateTime duhaStart = _todayPrayerTimes.Sunrise.AddMinutes(15);
             DateTime duhaEnd = _todayPrayerTimes.Dhuhr.AddMinutes(-15);
-            DuhaTimeText.Text = $"{duhaStart.ToString(timeFmt)} - {duhaEnd.ToString(timeFmt)}";
+            DuhaTimeText.Text = $"{duhaStart.ToUiTime(timeFmt)} - {duhaEnd.ToUiTime(timeFmt)}";
             DuhaRakatNote.Text = LocalizationManager.Instance.GetString("Note_Duha");
 
             // 2. Awwabin
             // Between Maghrib and Isha
-            AwwabinTimeText.Text = $"{_todayPrayerTimes.Maghrib.ToString(timeFmt)} - {_todayPrayerTimes.Isha.ToString(timeFmt)}";
+            AwwabinTimeText.Text = $"{_todayPrayerTimes.Maghrib.ToUiTime(timeFmt)} - {_todayPrayerTimes.Isha.ToUiTime(timeFmt)}";
             AwwabinRakatNote.Text = LocalizationManager.Instance.GetString("Note_Awwabin");
 
             // 3. Tahajjud
             // After Isha until Fajr. Optimized after 1/2 or 1/3 of the night.
             var (nightStart, nightEnd) = GetNightBoundaries(DateTime.Now);
             DateTime ishaTime = nightStart.AddTicks((_todayPrayerTimes.Isha - _todayPrayerTimes.Maghrib).Ticks);
-            TahajjudTimeText.Text = $"{ishaTime.ToString(timeFmt)} - {nightEnd.ToString(timeFmt)}";
+            TahajjudTimeText.Text = $"{ishaTime.ToUiTime(timeFmt)} - {nightEnd.ToUiTime(timeFmt)}";
             TahajjudRakatNote.Text = LocalizationManager.Instance.GetString("Note_Tahajjud");
 
             // Last 1/3 calculation
             TimeSpan nightDuration = nightEnd - nightStart;
             TimeSpan oneThird = new TimeSpan(nightDuration.Ticks / 3);
             DateTime lastThirdStart = nightEnd - oneThird;
-            LastThirdTimeText.Text = string.Format(LocalizationManager.Instance.GetString("Label_LastThird"), lastThirdStart.ToString(timeFmt));
+            LastThirdTimeText.Text = string.Format(LocalizationManager.Instance.GetString("Label_LastThird"), lastThirdStart.ToUiTime(timeFmt));
             NightThirdNote.Text = LocalizationManager.Instance.GetString("Note_NightThird");
         }
 
@@ -1381,7 +1381,7 @@ namespace DailyPrayerTime.Native
                 {
                     ShowNotification(
                         string.Format(LocalizationManager.Instance.GetString("Notify_PrayerStarted"), FormatPrayerName(currentPrayer)),
-                        string.Format(LocalizationManager.Instance.GetString("Notify_PrayerStartedMsg"), FormatPrayerName(currentPrayer), now.ToString(GetTimeFmt()))
+                        string.Format(LocalizationManager.Instance.GetString("Notify_PrayerStartedMsg"), FormatPrayerName(currentPrayer), now.ToUiTime(GetTimeFmt()))
                     );
                 }
                 
@@ -1430,7 +1430,7 @@ namespace DailyPrayerTime.Native
                 {
                     ShowNotification(
                         LocalizationManager.Instance.GetString("Notify_FajrEnding"),
-                        string.Format(LocalizationManager.Instance.GetString("Notify_FajrEndingMsg"), _todayPrayerTimes.Sunrise.ToString(GetTimeFmt()), Math.Ceiling(timeToSunrise.TotalMinutes))
+                        string.Format(LocalizationManager.Instance.GetString("Notify_FajrEndingMsg"), _todayPrayerTimes.Sunrise.ToUiTime(GetTimeFmt()), Math.Ceiling(timeToSunrise.TotalMinutes))
                     );
                     _lastShuruqWarningDate = today;
                 }
@@ -1440,7 +1440,7 @@ namespace DailyPrayerTime.Native
                 {
                     ShowNotification(
                         LocalizationManager.Instance.GetString("Notify_SunriseStarted"),
-                        string.Format(LocalizationManager.Instance.GetString("Notify_SunriseStartedMsg"), now.ToString(GetTimeFmt()))
+                        string.Format(LocalizationManager.Instance.GetString("Notify_SunriseStartedMsg"), now.ToUiTime(GetTimeFmt()))
                     );
                     _lastSunriseNotificationDate = today;
                 }
@@ -1456,7 +1456,7 @@ namespace DailyPrayerTime.Native
                     {
                         ShowNotification(
                             string.Format(LocalizationManager.Instance.GetString("Notify_JamaatNow"), FormatPrayerName(currentPrayer)),
-                            string.Format(LocalizationManager.Instance.GetString("Notify_JamaatNowMsg"), FormatPrayerName(currentPrayer), jamaatTime.Value.ToString(GetTimeFmt()))
+                            string.Format(LocalizationManager.Instance.GetString("Notify_JamaatNowMsg"), FormatPrayerName(currentPrayer), jamaatTime.Value.ToUiTime(GetTimeFmt()))
                         );
                     }
                     _lastJamaatNotificationID = currentPrayer;
@@ -1541,7 +1541,7 @@ namespace DailyPrayerTime.Native
                 if (s.AdhanPopupEnabled)
                 {
                     string range = GetPrayerTimeRange(prayer, _todayPrayerTimes, _tomorrowPrayerTimes, timeFmt);
-                    string jt = jamaatTime.Value.ToString(timeFmt);
+                    string jt = jamaatTime.Value.ToUiTime(timeFmt);
                     var popup = new AdhanNotificationWindow(prayerName, range, jt, soundPath);
                     popup.Volume = s.AdhanVolume / 100.0;
                     popup.Show();
@@ -1579,11 +1579,11 @@ namespace DailyPrayerTime.Native
             if (t == null) return "";
             return p switch
             {
-                Prayer.FAJR => $"{t.Fajr.ToString(fmt)} - {t.Sunrise.ToString(fmt)}",
-                Prayer.DHUHR => $"{t.Dhuhr.ToString(fmt)} - {t.Asr.ToString(fmt)}",
-                Prayer.ASR => $"{t.Asr.ToString(fmt)} - {t.Maghrib.ToString(fmt)}",
-                Prayer.MAGHRIB => $"{t.Maghrib.ToString(fmt)} - {t.Isha.ToString(fmt)}",
-                Prayer.ISHA => $"{t.Isha.ToString(fmt)} - {(nextDay != null ? nextDay.Fajr.ToString(fmt) : LocalizationManager.Instance.GetString("Prayer_Fajr"))}",
+                Prayer.FAJR => $"{t.Fajr.ToUiTime(fmt)} - {t.Sunrise.ToUiTime(fmt)}",
+                Prayer.DHUHR => $"{t.Dhuhr.ToUiTime(fmt)} - {t.Asr.ToUiTime(fmt)}",
+                Prayer.ASR => $"{t.Asr.ToUiTime(fmt)} - {t.Maghrib.ToUiTime(fmt)}",
+                Prayer.MAGHRIB => $"{t.Maghrib.ToUiTime(fmt)} - {t.Isha.ToUiTime(fmt)}",
+                Prayer.ISHA => $"{t.Isha.ToUiTime(fmt)} - {(nextDay != null ? nextDay.Fajr.ToUiTime(fmt) : LocalizationManager.Instance.GetString("Prayer_Fajr"))}",
                 _ => ""
             };
         }
@@ -1618,7 +1618,7 @@ namespace DailyPrayerTime.Native
             if (s.AdhanPopupEnabled)
             {
                 string timeFmt = GetTimeFmt();
-                string range = $"{lastThirdStart.ToString(timeFmt)} - {nightEnd.ToString(timeFmt)}";
+                string range = $"{lastThirdStart.ToUiTime(timeFmt)} - {nightEnd.ToUiTime(timeFmt)}";
                 var popup = new AdhanNotificationWindow(LocalizationManager.Instance.GetString("Prayer_Tahajjud"), range, "N/A", soundPath);
                 popup.Volume = s.AdhanVolume / 100.0;
                 popup.Show();
@@ -1904,7 +1904,7 @@ namespace DailyPrayerTime.Native
                 {
                     TimeSpan rem = start - now;
                     string t = rem.TotalHours < 24
-                        ? $"{rem.Hours}{LocalizationManager.Instance.GetString("Unit_Hour_Short")} {rem.Minutes}{LocalizationManager.Instance.GetString("Unit_Min_Short")} {rem.Seconds}{LocalizationManager.Instance.GetString("Unit_Sec_Short")}"
+                        ? UiFormat.Countdown(rem.Hours, rem.Minutes, rem.Seconds)
                         : LocalizationManager.Instance.GetString("Label_Upcoming");
                     timerText.Text = t;
                     if (stickyStatus != null)
@@ -1968,13 +1968,13 @@ namespace DailyPrayerTime.Native
                 DateTime startTime = _todayPrayerTimes.TimeForPrayer(curPrayer);
                 if (curPrayer == Prayer.ISHA && now < _todayPrayerTimes.Fajr && _tomorrowPrayerTimes != null)
                 {
-                    if (_trayStartTimeItem != null) _trayStartTimeItem.Text = string.Format(LocalizationManager.Instance.GetString("Tray_StartTime"), startTime.ToString(GetTimeFmt()));
-                    if (_trayEndTimeItem != null) _trayEndTimeItem.Text = string.Format(LocalizationManager.Instance.GetString("Tray_EndTime"), _todayPrayerTimes.Fajr.ToString(GetTimeFmt()));
+                    if (_trayStartTimeItem != null) _trayStartTimeItem.Text = string.Format(LocalizationManager.Instance.GetString("Tray_StartTime"), startTime.ToUiTime(GetTimeFmt()));
+                    if (_trayEndTimeItem != null) _trayEndTimeItem.Text = string.Format(LocalizationManager.Instance.GetString("Tray_EndTime"), _todayPrayerTimes.Fajr.ToUiTime(GetTimeFmt()));
                 }
                 else
                 {
-                    if (_trayStartTimeItem != null) _trayStartTimeItem.Text = string.Format(LocalizationManager.Instance.GetString("Tray_StartTime"), startTime.ToString(GetTimeFmt()));
-                    if (_trayEndTimeItem != null) _trayEndTimeItem.Text = string.Format(LocalizationManager.Instance.GetString("Tray_EndTime"), nextTime.ToString(GetTimeFmt()));
+                    if (_trayStartTimeItem != null) _trayStartTimeItem.Text = string.Format(LocalizationManager.Instance.GetString("Tray_StartTime"), startTime.ToUiTime(GetTimeFmt()));
+                    if (_trayEndTimeItem != null) _trayEndTimeItem.Text = string.Format(LocalizationManager.Instance.GetString("Tray_EndTime"), nextTime.ToUiTime(GetTimeFmt()));
                 }
             } 
             catch { }
@@ -2050,7 +2050,7 @@ namespace DailyPrayerTime.Native
             else
             {
                 TimeSpan rem = target - now;
-                textBlock.Text = $"{rem.Hours}{LocalizationManager.Instance.GetString("Unit_Hour_Short")} {rem.Minutes}{LocalizationManager.Instance.GetString("Unit_Min_Short")} {rem.Seconds}{LocalizationManager.Instance.GetString("Unit_Sec_Short")}";
+                textBlock.Text = UiFormat.Countdown(rem.Hours, rem.Minutes, rem.Seconds);
                 textBlock.Foreground = ThemeBrush("ThemeTextBrush", new SolidColorBrush(WColor.FromRgb(255, 255, 255)));
             }
         }
@@ -2110,12 +2110,12 @@ namespace DailyPrayerTime.Native
             if (prevP == Prayer.ISHA && now < _todayPrayerTimes.Fajr) prevT = _todayPrayerTimes.Isha.AddDays(-1);
 
             HeroPrevPrayerName.Text = FormatPrayerName(prevP);
-            HeroPrevPrayerTime.Text = prevT.ToString(timeFmt);
+            HeroPrevPrayerTime.Text = prevT.ToUiTime(timeFmt);
             
             HeroNextPrayerName.Text = FormatPrayerName(currentPrayer != Prayer.NONE ? GetNextPrayerAfter(currentPrayer) : _todayPrayerTimes.CurrentPrayer(nextTime));
             // Actually, we already have nextName and nextTime from caller
             HeroNextPrayerName.Text = nextName;
-            HeroNextPrayerTime.Text = nextTime.ToString(timeFmt);
+            HeroNextPrayerTime.Text = nextTime.ToUiTime(timeFmt);
 
             // Progress Bar (Percent)
             TimeSpan total = nextTime - prevT;
@@ -2139,8 +2139,8 @@ namespace DailyPrayerTime.Native
             
             if (_todayPrayerTimes != null && _tomorrowPrayerTimes != null)
             {
-                HeroSunriseTime.Text = _todayPrayerTimes.Sunrise.ToString(timeFmt);
-                HeroSunsetTime.Text = _todayPrayerTimes.Maghrib.ToString(timeFmt);
+                HeroSunriseTime.Text = _todayPrayerTimes.Sunrise.ToUiTime(timeFmt);
+                HeroSunsetTime.Text = _todayPrayerTimes.Maghrib.ToUiTime(timeFmt);
 
                 // Visibility of Hero grids based on settings
                 bool showGrid = SettingsManager.Current.ShowHeroPrayerGrid;
@@ -2156,14 +2156,14 @@ namespace DailyPrayerTime.Native
                     if (now < suhur)
                     {
                         TimeSpan rem = suhur - now;
-                        HeroSuhurStatus.Text = $"-{rem.Hours}{LocalizationManager.Instance.GetString("Unit_Hour_Short")} {rem.Minutes}{LocalizationManager.Instance.GetString("Unit_Min_Short")} {rem.Seconds}{LocalizationManager.Instance.GetString("Unit_Sec_Short")}";
+                        HeroSuhurStatus.Text = "-" + UiFormat.Countdown(rem.Hours, rem.Minutes, rem.Seconds);
                         HeroIftarStatus.Text = LocalizationManager.Instance.GetString("Status_Upcoming");
                     }
                     else if (now < iftar)
                     {
                         HeroSuhurStatus.Text = LocalizationManager.Instance.GetString("Status_Completed");
                         TimeSpan rem = iftar - now;
-                        HeroIftarStatus.Text = $"-{rem.Hours}{LocalizationManager.Instance.GetString("Unit_Hour_Short")} {rem.Minutes}{LocalizationManager.Instance.GetString("Unit_Min_Short")} {rem.Seconds}{LocalizationManager.Instance.GetString("Unit_Sec_Short")}";
+                        HeroIftarStatus.Text = "-" + UiFormat.Countdown(rem.Hours, rem.Minutes, rem.Seconds);
 
                         // NEW: Swap Asr countdown to Iftar if active
                         if (currentPrayer == Prayer.ASR || nextName == "Maghrib")
@@ -2196,7 +2196,7 @@ namespace DailyPrayerTime.Native
                     DateTime tahajjudWindowEnd = nightEnd.AddMinutes(-10);
                     if (now < islamicMidnight && now >= nightStart)
                     {
-                        HeroContextNoteText.Text = string.Format(LocalizationManager.Instance.GetString("Label_MakruhStarts"), islamicMidnight.ToString(GetTimeFmt()));
+                        HeroContextNoteText.Text = string.Format(LocalizationManager.Instance.GetString("Label_MakruhStarts"), islamicMidnight.ToUiTime(GetTimeFmt()));
                         HeroContextNoteText.Visibility = Visibility.Visible;
                     }
                     else if (now >= lastThirdStart && now < tahajjudWindowEnd)
@@ -2216,7 +2216,7 @@ namespace DailyPrayerTime.Native
                 // Salat al-Duha (Notice Card)
                 else if (now > _todayPrayerTimes.Sunrise.AddMinutes(15) && now < _todayPrayerTimes.Dhuhr.AddMinutes(-5))
                 {
-                    NafalNoticeText.Text = string.Format(LocalizationManager.Instance.GetString("Label_DuhaActive"), _todayPrayerTimes.Dhuhr.AddMinutes(-15).ToString(GetTimeFmt()));
+                    NafalNoticeText.Text = string.Format(LocalizationManager.Instance.GetString("Label_DuhaActive"), _todayPrayerTimes.Dhuhr.AddMinutes(-15).ToUiTime(GetTimeFmt()));
                     NafalNoticeHero.Visibility = Visibility.Visible;
                 }
                 // Salat al-Awwabin (Notice Card)
@@ -2251,7 +2251,7 @@ namespace DailyPrayerTime.Native
                         Countdown = countStr,
                         CurrentPrayer = curName,
                         NextPrayer = nextName,
-                        NextTime = nextTime.ToString(GetTimeFmt()),
+                        NextTime = nextTime.ToUiTime(GetTimeFmt()),
                         PrimaryColor = SettingsManager.Current.PrimaryColor,
                         IsNight = _currentBgName == "Moon",
                         IsActive = true
@@ -2285,9 +2285,9 @@ namespace DailyPrayerTime.Native
                 {
                     string compact;
                     if (currentPrayer != Prayer.NONE)
-                        compact = $"\u25cf {curName} {countStr}  \u25b8 {nextName} {nextTime.ToString(GetTimeFmt())}";
+                        compact = $"\u25cf {curName} {countStr}  \u25b8 {nextName} {nextTime.ToUiTime(GetTimeFmt())}";
                     else
-                        compact = $"\u25b8 {nextName} {nextTime.ToString(GetTimeFmt())}";
+                        compact = $"\u25b8 {nextName} {nextTime.ToUiTime(GetTimeFmt())}";
                     string colorHex = GetStatusColorHex(currentPrayer, nextTime);
                     _enhancedTaskbarWindow.UpdateData(compact, colorHex);
                 }
@@ -2306,7 +2306,7 @@ namespace DailyPrayerTime.Native
             _overlay.OverlayCountdownText.Text = countStr;
             
             _overlay.ToolTipCurrentText.Text = string.Format(LocalizationManager.Instance.GetString("Label_CurrentWithRange"), curName, rangeStr);
-            _overlay.ToolTipNextText.Text = string.Format(LocalizationManager.Instance.GetString("Label_NextStartsAt"), nextName, nextTime.ToString(GetTimeFmt()));
+            _overlay.ToolTipNextText.Text = string.Format(LocalizationManager.Instance.GetString("Label_NextStartsAt"), nextName, nextTime.ToUiTime(GetTimeFmt()));
             _overlay.ForceTopmost();
         }
 
@@ -2426,7 +2426,7 @@ namespace DailyPrayerTime.Native
             var steps = new List<(string name, Func<Window?> show)>
             {
                 ("adhan", () => new AdhanNotificationWindow(FormatPrayerName(Prayer.ASR),
-                    GetPrayerTimeRange(Prayer.ASR, _todayPrayerTimes, _tomorrowPrayerTimes, fmt), now.AddMinutes(10).ToString(fmt), "")),
+                    GetPrayerTimeRange(Prayer.ASR, _todayPrayerTimes, _tomorrowPrayerTimes, fmt), now.AddMinutes(10).ToUiTime(fmt), "")),
                 ("jamaat", () => new CongregationTimerPopup(FormatPrayerName(Prayer.ASR), now.AddMinutes(4), now.AddMinutes(9))),
                 ("jamaatfull", () => FullScreen(new CongregationTimerFullScreenWindow(FormatPrayerName(Prayer.MAGHRIB), now.AddMinutes(4), now.AddMinutes(9), true,
                     GetPrayerTimeRange(Prayer.MAGHRIB, _todayPrayerTimes, _tomorrowPrayerTimes, fmt)))),
@@ -2509,9 +2509,9 @@ namespace DailyPrayerTime.Native
             
             // Populate Range Labels
             var timeFmt = GetTimeFmt();
-            SunriseProhibRange.Text = $"{sunrStart.ToString(timeFmt)} - {sunrEnd.ToString(timeFmt)}";
-            ZawalProhibRange.Text = $"{zawlStart.ToString(timeFmt)} - {zawlEnd.ToString(timeFmt)}";
-            SunsetProhibRange.Text = $"{sunsStart.ToString(timeFmt)} - {sunsEnd.ToString(timeFmt)}";
+            SunriseProhibRange.Text = $"{sunrStart.ToUiTime(timeFmt)} - {sunrEnd.ToUiTime(timeFmt)}";
+            ZawalProhibRange.Text = $"{zawlStart.ToUiTime(timeFmt)} - {zawlEnd.ToUiTime(timeFmt)}";
+            SunsetProhibRange.Text = $"{sunsStart.ToUiTime(timeFmt)} - {sunsEnd.ToUiTime(timeFmt)}";
 
             // Handle Notifications
             if (s.NotificationsEnabled)
@@ -2536,7 +2536,7 @@ namespace DailyPrayerTime.Native
                 {
                     ShowNotification(
                         string.Format(LocalizationManager.Instance.GetString("Notify_ProhibitedStarted"), LocalizationManager.Instance.GetString(nameKey)),
-                        string.Format(LocalizationManager.Instance.GetString("Notify_ProhibitedStartedMsg"), end.ToString(GetTimeFmt()))
+                        string.Format(LocalizationManager.Instance.GetString("Notify_ProhibitedStartedMsg"), end.ToUiTime(GetTimeFmt()))
                     );
                     isActive = true;
                 }
@@ -2802,7 +2802,7 @@ namespace DailyPrayerTime.Native
         private static string FormatCountdown(int hours, int minutes, int seconds)
         {
             var lm = LocalizationManager.Instance;
-            return $"{hours}{lm.GetString("Unit_Hour_Short")} {minutes}{lm.GetString("Unit_Min_Short")} {seconds}{lm.GetString("Unit_Sec_Short")}";
+            return UiFormat.Countdown(hours, minutes, seconds);
         }
 
         private static string GetLocalizedDate(DateTime dt)

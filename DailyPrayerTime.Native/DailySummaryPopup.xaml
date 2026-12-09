@@ -9,6 +9,40 @@
             <GradientStop Color="#064E3B" Offset="0"/>
             <GradientStop Color="#022C22" Offset="1"/>
         </LinearGradientBrush>
+
+        <!-- Slim scrollbar -->
+        <Style TargetType="ScrollBar">
+            <Setter Property="Width" Value="4"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ScrollBar">
+                        <Track x:Name="PART_Track" IsDirectionReversed="true">
+                            <Track.DecreaseRepeatButton>
+                                <RepeatButton Command="ScrollBar.PageUpCommand" Opacity="0" Focusable="false"/>
+                            </Track.DecreaseRepeatButton>
+                            <Track.IncreaseRepeatButton>
+                                <RepeatButton Command="ScrollBar.PageDownCommand" Opacity="0" Focusable="false"/>
+                            </Track.IncreaseRepeatButton>
+                            <Track.Thumb>
+                                <Thumb x:Name="Thumb" Background="{DynamicResource ThemeCardBorderBrush}">
+                                    <Thumb.Template>
+                                        <ControlTemplate TargetType="Thumb">
+                                            <Border Background="{TemplateBinding Background}" CornerRadius="2"/>
+                                        </ControlTemplate>
+                                    </Thumb.Template>
+                                </Thumb>
+                            </Track.Thumb>
+                        </Track>
+                        <ControlTemplate.Triggers>
+                            <Trigger SourceName="Thumb" Property="IsMouseOver" Value="true">
+                                <Setter TargetName="Thumb" Property="Background" Value="{DynamicResource ThemeSecondaryTranslucentHighBrush}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
     </Window.Resources>
     
     <Border CornerRadius="20" Margin="10" Background="{DynamicResource ThemePopupBgBrush}" BorderBrush="{DynamicResource ThemeCardBorderBrush}" BorderThickness="1">
@@ -19,7 +53,7 @@
             <TextBlock Text="{DynamicResource Summary_Title}" Foreground="{DynamicResource ThemeTextBrush}" FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Center"/>
             <TextBlock Text="{DynamicResource Summary_Subtitle}" Foreground="{DynamicResource ThemeTextMutedBrush}" FontSize="11" HorizontalAlignment="Center" Margin="0,5,0,15" TextWrapping="Wrap" TextAlignment="Center"/>
  
-            <ScrollViewer Height="280">
+            <ScrollViewer Height="280" VerticalScrollBarVisibility="Auto">
                 <ItemsControl x:Name="SummaryList">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>

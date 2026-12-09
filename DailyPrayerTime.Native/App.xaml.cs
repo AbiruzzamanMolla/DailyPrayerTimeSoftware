@@ -9,6 +9,9 @@ namespace DailyPrayerTime.Native
             SettingsManager.Load();
             DailyPrayerTime.Native.Helpers.ThemeHelper.ApplyTheme();
             LocalizationManager.Instance.SetLanguage(SettingsManager.Current.Language);
+            // Text direction (Arabic) and native digits (Bangla) for every window: main window, popups, overlay.
+            EventManager.RegisterClassHandler(typeof(Window), FrameworkElement.LoadedEvent,
+                new RoutedEventHandler((s, _) => { if (s is Window w) LocalizationManager.Instance.ApplyToWindow(w); }));
             AudioLogger.Log("Application started");
             
             this.ShutdownMode = ShutdownMode.OnExplicitShutdown;

@@ -142,11 +142,11 @@ namespace DailyPrayerTime.Native.Views
             if (_todayTimes == null || _tomorrowTimes == null) return;
             string timeFmt = GetTimeFmt();
 
-            Time_Fajr.Text = $"{_todayTimes.Fajr.ToString(timeFmt)} - {_todayTimes.Sunrise.ToString(timeFmt)}";
-            Time_Dhuhr.Text = $"{_todayTimes.Dhuhr.ToString(timeFmt)} - {_todayTimes.Asr.ToString(timeFmt)}";
-            Time_Asr.Text = $"{_todayTimes.Asr.ToString(timeFmt)} - {_todayTimes.Maghrib.ToString(timeFmt)}";
-            Time_Maghrib.Text = $"{_todayTimes.Maghrib.ToString(timeFmt)} - {_todayTimes.Isha.ToString(timeFmt)}";
-            Time_Isha.Text = $"{_todayTimes.Isha.ToString(timeFmt)} - {_tomorrowTimes.Fajr.ToString(timeFmt)}";
+            Time_Fajr.Text = $"{_todayTimes.Fajr.ToUiTime(timeFmt)} - {_todayTimes.Sunrise.ToUiTime(timeFmt)}";
+            Time_Dhuhr.Text = $"{_todayTimes.Dhuhr.ToUiTime(timeFmt)} - {_todayTimes.Asr.ToUiTime(timeFmt)}";
+            Time_Asr.Text = $"{_todayTimes.Asr.ToUiTime(timeFmt)} - {_todayTimes.Maghrib.ToUiTime(timeFmt)}";
+            Time_Maghrib.Text = $"{_todayTimes.Maghrib.ToUiTime(timeFmt)} - {_todayTimes.Isha.ToUiTime(timeFmt)}";
+            Time_Isha.Text = $"{_todayTimes.Isha.ToUiTime(timeFmt)} - {_tomorrowTimes.Fajr.ToUiTime(timeFmt)}";
 
             UpdateCountdown();
         }
@@ -168,13 +168,13 @@ namespace DailyPrayerTime.Native.Views
             if (currentPrayer != Prayer.NONE && currentPrayer != Prayer.SUNRISE)
             {
                 activePrayerName = FormatPrayerName(currentPrayer);
-                activePrayerTimeStr = _todayTimes.TimeForPrayer(currentPrayer).ToString(GetTimeFmt());
+                activePrayerTimeStr = _todayTimes.TimeForPrayer(currentPrayer).ToUiTime(GetTimeFmt());
                 
                 DateTime currentEndTime = nextResult.nextTime;
                 if (currentEndTime != DateTime.MinValue)
                 {
                     TimeSpan remaining = currentEndTime - now;
-                    string timeStr = $"{remaining.Hours}{lm.GetString("Unit_Hour_Short")} {remaining.Minutes}{lm.GetString("Unit_Min_Short")} {remaining.Seconds}{lm.GetString("Unit_Sec_Short")}";
+                    string timeStr = UiFormat.Countdown(remaining.Hours, remaining.Minutes, remaining.Seconds);
                     string endsInFormat = lm.GetString("Label_EndsIn") ?? "{0} ends in:";
                     string endsInPrefix = string.Format(endsInFormat, "").Replace(":", "").Trim();
                     countdownText = $"{endsInPrefix} {timeStr}";
@@ -183,12 +183,12 @@ namespace DailyPrayerTime.Native.Views
             else
             {
                 activePrayerName = FormatPrayerName(nextResult.nextPrayer);
-                activePrayerTimeStr = nextResult.nextTime.ToString(GetTimeFmt());
+                activePrayerTimeStr = nextResult.nextTime.ToUiTime(GetTimeFmt());
                 
                 if (nextResult.nextTime != DateTime.MinValue)
                 {
                     TimeSpan remaining = nextResult.nextTime - now;
-                    string timeStr = $"{remaining.Hours}{lm.GetString("Unit_Hour_Short")} {remaining.Minutes}{lm.GetString("Unit_Min_Short")} {remaining.Seconds}{lm.GetString("Unit_Sec_Short")}";
+                    string timeStr = UiFormat.Countdown(remaining.Hours, remaining.Minutes, remaining.Seconds);
                     string startsInFormat = lm.GetString("Label_StartsIn") ?? "{0} starts in:";
                     string startsInPrefix = string.Format(startsInFormat, "").Replace(":", "").Trim();
                     countdownText = $"{startsInPrefix} {timeStr}";
@@ -250,7 +250,7 @@ namespace DailyPrayerTime.Native.Views
                 {
                     TimeSpan remaining = nextResult.nextTime - DateTime.Now;
                     var lm = LocalizationManager.Instance;
-                    targetChipText.Text = $"{remaining.Hours}{lm.GetString("Unit_Hour_Short")} {remaining.Minutes}{lm.GetString("Unit_Min_Short")}";
+                    targetChipText.Text = UiFormat.Countdown(remaining.Hours, remaining.Minutes);
                     targetChip.Visibility = Visibility.Visible;
                 }
             }
