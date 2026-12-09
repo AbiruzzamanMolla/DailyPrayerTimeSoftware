@@ -63,10 +63,10 @@ namespace DailyPrayerTime.Native
             }
             else
             {
-                var eidDate = RamadanData.GetEidDate(DateTime.Today);
-                if (eidDate.HasValue)
+                var startDate = RamadanData.GetRamadanStartDate(DateTime.Today);
+                if (startDate.HasValue)
                 {
-                    var daysUntil = (eidDate.Value - DateTime.Today.Date).Days;
+                    var daysUntil = (startDate.Value - DateTime.Today.Date).Days;
                     StatusTitleText.Text = string.Format(LocalizationManager.Instance.GetString("Ramadan_DaysUntil"), daysUntil);
                     StatusSubText.Text = LocalizationManager.Instance.GetString("Ramadan_NotRamadan");
                 }

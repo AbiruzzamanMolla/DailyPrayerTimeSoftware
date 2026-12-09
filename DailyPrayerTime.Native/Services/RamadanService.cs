@@ -51,21 +51,24 @@ namespace DailyPrayerTime.Native.Services
 
         public static DuaItem GetDuaForDay(int day)
         {
-            int index = (day - 1) % DailyDuas.Count;
-            return DailyDuas[index];
+            int index = ((Math.Max(day, 1) - 1) % DailyDuas.Count);
+            var dua = DailyDuas[index];
+            string key = $"RDua_{index + 1}";
+            string loc = LocalizationManager.Instance.GetString(key);
+            if (!string.IsNullOrEmpty(loc) && loc != key) dua.Translation = loc;
+            return dua;
         }
+
+        // All Hijri lookups honour the user's Hijri adjustment, like the calendar tab does.
+        private static int Adj => SettingsManager.Current.HijriAdjustment;
 
         public static int GetCurrentRamadanDay(DateTime gregorianDate)
         {
             try
             {
                 var umAlQura = new UmAlQuraCalendar();
-                int hijriYear = umAlQura.GetYear(gregorianDate);
-                int hijriMonth = umAlQura.GetMonth(gregorianDate);
-                int hijriDay = umAlQura.GetDayOfMonth(gregorianDate);
-
-                if (hijriMonth == 9) return hijriDay;
-                return -1;
+                var d = gregorianDate.Date.AddDays(Adj);
+                return umAlQura.GetMonth(d) == 9 ? umAlQura.GetDayOfMonth(d) : -1;
             }
             catch
             {
@@ -78,9 +81,8 @@ namespace DailyPrayerTime.Native.Services
             try
             {
                 var umAlQura = new UmAlQuraCalendar();
-                int hijriMonth = umAlQura.GetMonth(gregorianDate);
-                int hijriDay = umAlQura.GetDayOfMonth(gregorianDate);
-                return (hijriMonth == 10 && hijriDay == 1);
+                var d = gregorianDate.Date.AddDays(Adj);
+                return umAlQura.GetMonth(d) == 10 && umAlQura.GetDayOfMonth(d) == 1;
             }
             catch
             {
@@ -88,18 +90,22 @@ namespace DailyPrayerTime.Native.Services
             }
         }
 
-        public static DateTime? GetEidDate(DateTime gregorianDate)
+        /// <summary>Next (or today's) 1 Shawwal.</summary>
+        public static DateTime? GetEidDate(DateTime gregorianDate) => NextHijriDate(gregorianDate, 10, 1);
+
+        /// <summary>Next (or today's) 1 Ramadan.</summary>
+        public static DateTime? GetRamadanStartDate(DateTime gregorianDate) => NextHijriDate(gregorianDate, 9, 1);
+
+        private static DateTime? NextHijriDate(DateTime gregorianDate, int month, int day)
         {
             try
             {
                 var umAlQura = new UmAlQuraCalendar();
-                int hijriYear = umAlQura.GetYear(gregorianDate);
-                int hijriMonth = umAlQura.GetMonth(gregorianDate);
-
-                if (hijriMonth < 9)
-                    return umAlQura.ToDateTime(hijriYear, 10, 1, 0, 0, 0, 0);
-                else
-                    return umAlQura.ToDateTime(hijriYear + 1, 10, 1, 0, 0, 0, 0);
+                var today = gregorianDate.Date;
+                int year = umAlQura.GetYear(today.AddDays(Adj));
+                var result = umAlQura.ToDateTime(year, month, day, 0, 0, 0, 0).AddDays(-Adj);
+                if (result < today) result = umAlQura.ToDateTime(year + 1, month, day, 0, 0, 0, 0).AddDays(-Adj);
+                return result;
             }
             catch
             {
