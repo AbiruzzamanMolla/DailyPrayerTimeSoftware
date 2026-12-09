@@ -98,10 +98,14 @@ namespace DailyPrayerTime.Native
                     scaleY = source.CompositionTarget.TransformToDevice.M22;
                 }
 
-                int physicalWidth = (int)(this.ActualWidth * scaleX);
+                // Size to the text: longer labels (e.g. Bangla units) were clipped by the old fixed width.
+                ContentPanel.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+                double wantDip = Math.Max(60, ContentPanel.DesiredSize.Width + 12);
+                int physicalWidth = (int)(wantDip * scaleX);
+                // Only grow while the text keeps the same shape, so the digits don't make it jitter.
+                if (_lastW > 0 && physicalWidth < _lastW && physicalWidth > _lastW * 0.8) physicalWidth = _lastW;
+                if (Math.Abs(this.Width - physicalWidth / scaleX) > 0.5) this.Width = physicalWidth / scaleX;
                 int physicalHeight = (int)(this.ActualHeight * scaleY);
-
-                if (physicalWidth <= 0) physicalWidth = (int)(this.Width * scaleX);
                 if (physicalHeight <= 0) physicalHeight = (int)(this.Height * scaleY);
 
                 // Screen coordinates: just to the left of the notification area (TrayNotifyWnd)

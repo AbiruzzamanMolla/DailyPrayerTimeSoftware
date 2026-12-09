@@ -72,7 +72,10 @@ namespace DailyPrayerTime.Native
                     sy = src.CompositionTarget.TransformToDevice.M22;
                 }
 
-                int scw = Math.Max((int)(DisplayText.ActualWidth * sx) + (int)(16 * sx), (int)(60 * sx));
+                DisplayText.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+                int scw = Math.Max((int)((DisplayText.DesiredSize.Width + 16) * sx), (int)(60 * sx));
+                if (_lastW > 0 && scw < _lastW && scw > _lastW * 0.8) scw = _lastW;
+                if (Math.Abs(Width - scw / sx) > 0.5) Width = scw / sx;
                 int sch = (int)(ActualHeight * sy);
                 if (sch <= 0) sch = (int)(Height * sy);
 

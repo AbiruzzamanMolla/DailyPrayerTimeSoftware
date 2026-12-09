@@ -31,9 +31,22 @@ namespace DailyPrayerTime.Native
         {
             InitializeComponent();
             FontSizeHelper.AutoScaleOnLoaded(this);
-            this.Loaded += (s, e) => LoadPosition();
+            this.Loaded += (s, e) => { LoadPosition(); EnsureVisible(); };
+            // Width follows the text (Bangla/Tamil countdowns are wider). Never shrink by a few pixels,
+            // otherwise proportional digits make the window jitter every second.
+            this.SizeChanged += (s, e) =>
+            {
+                if (e.WidthChanged && ActualWidth > MinWidth) MinWidth = ActualWidth;
+                if (e.WidthChanged) EnsureVisible();
+            };
             // Watch for taskbar changes to ensure it's still visible
-            SystemParameters.StaticPropertyChanged += (s, e) => { if (e.PropertyName == "WorkArea") EnsureVisible(); };
+            SystemParameters.StaticPropertyChanged += OnSystemParametersChanged;
+            this.Closed += (s, e) => SystemParameters.StaticPropertyChanged -= OnSystemParametersChanged;
+        }
+
+        private void OnSystemParametersChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
+        {
+            if (e.PropertyName == "WorkArea") EnsureVisible();
         }
 
         protected override void OnSourceInitialized(EventArgs e)
@@ -92,16 +105,21 @@ namespace DailyPrayerTime.Native
         private void RepositionDefault()
         {
             var workArea = SystemParameters.WorkArea;
-            this.Left = workArea.Right - this.Width - 10; 
+            this.Left = workArea.Right - (ActualWidth > 0 ? ActualWidth : MinWidth) - 10; 
             this.Top = workArea.Bottom - this.Height; // Use full height (90) to stay docked at bottom
             SavePosition();
         }
 
         private void EnsureVisible()
         {
+            // Saved position may be on a monitor that is no longer attached.
+            double vl = SystemParameters.VirtualScreenLeft, vt = SystemParameters.VirtualScreenTop;
+            double vr = vl + SystemParameters.VirtualScreenWidth, vb = vt + SystemParameters.VirtualScreenHeight;
+            double w = ActualWidth > 0 ? ActualWidth : MinWidth;
+            if (Left < vl || Top < vt || Left > vr - 40 || Top > vb - 20) { RepositionDefault(); return; }
             var workArea = SystemParameters.WorkArea;
-            if (this.Left + this.Width > workArea.Right) this.Left = workArea.Right - this.Width - 10;
-            if (this.Top + this.Height > workArea.Bottom) this.Top = workArea.Bottom - this.Height;
+            if (Left >= workArea.Left && Left < workArea.Right && Left + w > workArea.Right) Left = workArea.Right - w - 10;
+            if (Top >= workArea.Top && Top < workArea.Bottom && Top + Height > workArea.Bottom) Top = workArea.Bottom - Height;
         }
 
         private void SavePosition()
