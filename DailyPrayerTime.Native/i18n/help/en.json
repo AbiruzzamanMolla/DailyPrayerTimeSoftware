@@ -37,7 +37,8 @@
       "items": [
         { "term": "Quran", "text": "Search surahs by name or number and read with a translation in your language. Continue reading opens the last verse you read. You can change the text size, copy a verse with its reference and show footnotes. Press play to hear the recitation verse by verse from EveryAyah.com, choose a reciter, or download a surah to listen offline." },
         { "term": "Hadith and adhkar", "text": "Browse by topic or search. Each card shows the hadith, its grade and source, and can be expanded for the full text and explanation." },
-        { "term": "Sources", "text": "Translations come from QuranEnc.com and HadeethEnc.com and work offline." }
+        { "term": "Sources", "text": "Translations come from QuranEnc.com and HadeethEnc.com and work offline." },
+        { "term": "Search by meaning (optional AI)", "text": "Off by default. Turn it on in Settings › Support & Contact to find hadith and verses by meaning as well as by exact words. It downloads a small model once and runs only on this computer. Results can be imprecise; always read the text itself." }
       ]
     },
     {

@@ -191,6 +191,8 @@ namespace DailyPrayerTime.Native
         // null = follow UI language; "" = Arabic only
         public string? QuranTranslationKey { get; set; }
         public bool ShowDailyHadith { get; set; } = true;
+        // Optional on-device AI search by meaning (model downloaded only when turned on)
+        public bool AiSemanticSearch { get; set; } = false;
         // EveryAyah.com reciter folder used by the Quran reader's audio
         public string QuranReciter { get; set; } = "Alafasy_128kbps";
 

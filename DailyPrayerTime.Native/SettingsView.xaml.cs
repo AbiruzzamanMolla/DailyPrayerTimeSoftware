@@ -197,6 +197,7 @@ namespace DailyPrayerTime.Native
             MadhabInput.SelectedIndex = s.School == 1 ? 1 : 0;
             
             DesktopWidgetInput.IsChecked = s.ShowDesktopWidget;
+            UpdateAiCard();
             OverlayInput.IsChecked = s.ShowOverlay;
             OverlayClickThroughInput.IsChecked = s.OverlayClickThrough;
             OverlayClickThroughOpacityInput.Value = s.OverlayClickThroughOpacity;
@@ -1880,6 +1881,102 @@ namespace DailyPrayerTime.Native
                     }
                     break;
             }
+        }
+    
+        // ---------- Optional on-device AI search ----------
+
+        private System.Threading.CancellationTokenSource? _aiCts;
+
+        private void UpdateAiCard()
+        {
+            var lm = LocalizationManager.Instance;
+            bool installed = Services.Ai.SemanticSearchService.IsModelInstalled;
+            bool on = SettingsManager.Current.AiSemanticSearch && installed;
+            string mb = UiFormat.LocalDigits((int)Math.Round(Services.Ai.SemanticSearchService.DownloadSize / 1_048_576.0));
+
+            if (_aiCts != null)
+            {
+                AiToggleBtn.Content = lm.GetString("Ai_Cancel");
+                AiRemoveBtn.Visibility = Visibility.Collapsed;
+                return;
+            }
+            AiProgress.Visibility = Visibility.Collapsed;
+            AiStatusText.Text = on ? lm.GetString("Ai_StatusOn")
+                : installed ? lm.GetString("Ai_StatusOffInstalled")
+                : string.Format(lm.GetString("Ai_StatusOff"), mb);
+            AiToggleBtn.Content = on ? lm.GetString("Ai_TurnOff")
+                : installed ? lm.GetString("Ai_TurnOn")
+                : string.Format(lm.GetString("Ai_DownloadTurnOn"), mb);
+            AiRemoveBtn.Visibility = installed ? Visibility.Visible : Visibility.Collapsed;
+        }
+
+        private async void AiToggle_Click(object sender, RoutedEventArgs e)
+        {
+            var lm = LocalizationManager.Instance;
+            if (_aiCts != null) { _aiCts.Cancel(); return; }
+
+            if (SettingsManager.Current.AiSemanticSearch && Services.Ai.SemanticSearchService.IsModelInstalled)
+            {
+                SettingsManager.Current.AiSemanticSearch = false;
+                SettingsManager.Save();
+                UpdateAiCard();
+                return;
+            }
+
+            if (!Services.Ai.SemanticSearchService.IsModelInstalled)
+            {
+                _aiCts = new System.Threading.CancellationTokenSource();
+                long total = Services.Ai.SemanticSearchService.DownloadSize;
+                AiProgress.Value = 0;
+                AiProgress.Visibility = Visibility.Visible;
+                AiStatusText.Text = lm.GetString("Ai_Downloading");
+                UpdateAiCard();
+                var progress = new Progress<long>(done =>
+                {
+                    AiProgress.Value = Math.Min(1.0, done / (double)total);
+                    AiStatusText.Text = string.Format(lm.GetString("Ai_DownloadingFmt"),
+                        UiFormat.LocalDigits((int)(done / 1_048_576)), UiFormat.LocalDigits((int)(total / 1_048_576)));
+                });
+                try
+                {
+                    await Services.Ai.SemanticSearchService.DownloadModelAsync(progress, _aiCts.Token);
+                }
+                catch (OperationCanceledException)
+                {
+                    _aiCts.Dispose(); _aiCts = null;
+                    UpdateAiCard();
+                    AiStatusText.Text = lm.GetString("Ai_Cancelled");
+                    return;
+                }
+                catch (Exception ex)
+                {
+                    AppLogger.Log($"AI model download failed: {ex.Message}");
+                    _aiCts.Dispose(); _aiCts = null;
+                    UpdateAiCard();
+                    AiStatusText.Text = lm.GetString("Ai_DownloadFailed");
+                    return;
+                }
+                _aiCts.Dispose(); _aiCts = null;
+            }
+
+            SettingsManager.Current.AiSemanticSearch = true;
+            SettingsManager.Save();
+            UpdateAiCard();
+        }
+
+        private void AiRemove_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                Services.Ai.SemanticSearchService.RemoveModel();
+            }
+            catch (Exception ex)
+            {
+                AppLogger.Log($"AI model remove failed: {ex.Message}");
+            }
+            SettingsManager.Current.AiSemanticSearch = false;
+            SettingsManager.Save();
+            UpdateAiCard();
         }
     }
 }

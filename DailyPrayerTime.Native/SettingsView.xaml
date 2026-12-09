@@ -1286,6 +1286,26 @@
                             </StackPanel>
                         </Border>
 
+                        <!-- Optional on-device AI (off by default; model downloaded only on request) -->
+                        <Border Style="{StaticResource PremiumCardStyle}">
+                            <StackPanel>
+                                <TextBlock Text="{DynamicResource Ai_Title}" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource ThemeSecondaryBrush}" Margin="0,0,0,6"/>
+                                <TextBlock Text="{DynamicResource Ai_Desc}" FontSize="11" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.7" TextWrapping="Wrap" Margin="0,0,0,10"/>
+                                <TextBlock x:Name="AiStatusText" FontSize="11" Foreground="{DynamicResource ThemeTextBrush}" TextWrapping="Wrap" Margin="0,0,0,8"/>
+                                <ProgressBar x:Name="AiProgress" Height="4" Maximum="1" Margin="0,0,0,10" Visibility="Collapsed"
+                                             Background="{DynamicResource ThemeCardBgBrush}" Foreground="{DynamicResource ThemeSecondaryBrush}" BorderThickness="0"/>
+                                <WrapPanel>
+                                    <Button x:Name="AiToggleBtn" Click="AiToggle_Click" Padding="10,5" Margin="0,0,8,6" Background="{DynamicResource ThemeCardBgBrush}" Foreground="{DynamicResource ThemeTextBrush}" BorderBrush="#40FFFFFF" Cursor="Hand"/>
+                                    <Button x:Name="AiRemoveBtn" Content="{DynamicResource Ai_Remove}" Click="AiRemove_Click" Padding="10,5" Margin="0,0,8,6" Background="{DynamicResource ThemeCardBgBrush}" Foreground="{DynamicResource ThemeTextBrush}" BorderBrush="#40FFFFFF" Cursor="Hand"/>
+                                </WrapPanel>
+                                <TextBlock FontSize="10" Foreground="{DynamicResource ThemeTextMutedBrush}" TextWrapping="Wrap" Margin="0,4,0,0">
+                                    <Run Text="{DynamicResource Ai_ModelCredit}"/>
+                                    <Hyperlink NavigateUri="https://huggingface.co/intfloat/multilingual-e5-small" RequestNavigate="Hyperlink_RequestNavigate">multilingual-e5-small</Hyperlink>
+                                    <Run Text="(MIT)"/>
+                                </TextBlock>
+                            </StackPanel>
+                        </Border>
+
                         <!-- Support Me -->
                         <Border Style="{StaticResource PremiumCardStyle}">
                             <StackPanel>

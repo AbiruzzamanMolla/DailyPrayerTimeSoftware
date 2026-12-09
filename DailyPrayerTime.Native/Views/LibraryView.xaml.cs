@@ -8,6 +8,7 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Threading;
 using DailyPrayerTime.Native.Services;
+using DailyPrayerTime.Native.Services.Ai;
 
 namespace DailyPrayerTime.Native.Views
 {
@@ -30,6 +31,8 @@ namespace DailyPrayerTime.Native.Views
         public string Arabic { get; init; } = "";
         public string Meta { get; init; } = "";
         public string SearchKey { get; init; } = "";
+        /// <summary>Set for a verse found by meaning; opens the reader at that verse.</summary>
+        public int Ayah { get; init; }
     }
 
     public class AyahItem : NotifyBase
@@ -100,6 +103,10 @@ namespace DailyPrayerTime.Native.Views
         private bool _paused;
         private System.Threading.CancellationTokenSource? _downloadCts;
 
+        // Optional on-device search by meaning
+        private int _aiVersion;
+        private readonly DispatcherTimer _quranAiDebounce;
+
         public LibraryView()
         {
             InitializeComponent();
@@ -107,6 +114,8 @@ namespace DailyPrayerTime.Native.Views
             _searchDebounce.Tick += (_, _) => { _searchDebounce.Stop(); ApplyHadithFilter(); };
             _positionSave = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1.5) };
             _positionSave.Tick += (_, _) => { _positionSave.Stop(); SettingsManager.Save(); };
+            _quranAiDebounce = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(450) };
+            _quranAiDebounce.Tick += (_, _) => { _quranAiDebounce.Stop(); RunQuranSemantic(); };
             ApplyTextSizes();
             _player.MediaEnded += (_, _) => OnRecitationEnded();
             _player.MediaFailed += (_, _) =>
@@ -125,6 +134,8 @@ namespace DailyPrayerTime.Native.Views
                 BuildSuraList();
                 PopulateTranslationCombo();
                 PopulateReciterCombo();
+                SuraSearchPlaceholder.SetResourceReference(TextBlock.TextProperty,
+                    SemanticSearchService.IsEnabled ? "Lib_SearchSurahOrMeaning" : "Lib_SearchSurah");
 
                 string section = SettingsManager.Current.LibraryLastSection;
                 if (section == "hadith") SectionHadith.IsChecked = true;
@@ -210,6 +221,111 @@ namespace DailyPrayerTime.Native.Views
             SuraList.ItemsSource = q.Length == 0
                 ? _suras
                 : _suras.Where(s => s.SearchKey.Contains(q, StringComparison.OrdinalIgnoreCase) || s.NumberText == q).ToList();
+
+            _aiVersion++;
+            _quranAiDebounce.Stop();
+            SuraAiStatus.Visibility = Visibility.Collapsed;
+            if (WantsSemantic(q)) _quranAiDebounce.Start();
+        }
+
+        /// <summary>
+        /// Small lexical boost on top of the embedding score: results that share more of the
+        /// query's words move up (the small model alone favours surface-similar sentences).
+        /// </summary>
+        private static List<(int Index, float Score)> Rerank(List<(int Index, float Score)> hits, string query, Func<int, string> text)
+        {
+            var words = query.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries)
+                .Select(w => w.Trim('.', ',', '?', '!', '"', '\'', '(', ')'))
+                .Where(w => w.Length >= 3)
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .ToList();
+            if (words.Count == 0) return hits;
+            return hits
+                .Select(h =>
+                {
+                    string t = text(h.Index);
+                    int shared = words.Count(w => t.Contains(w, StringComparison.OrdinalIgnoreCase));
+                    return (h.Index, Score: h.Score + 0.04f * shared / words.Count);
+                })
+                .OrderByDescending(h => h.Score)
+                .ToList();
+        }
+
+        private static bool WantsSemantic(string query) =>
+            SemanticSearchService.IsEnabled && query.Length >= 3 && !query.All(char.IsDigit);
+
+        /// <summary>Adds verses that match the search by meaning below the surah matches.</summary>
+        private async void RunQuranSemantic()
+        {
+            string query = SuraSearchBox.Text.Trim();
+            if (!WantsSemantic(query)) return;
+            int version = _aiVersion;
+
+            var arabic = ContentService.GetQuranArabic();
+            if (arabic == null) return;
+            string trKey = TranslationCombo.SelectedItem is ComboBoxItem ti ? (string)ti.Tag : "";
+            var translation = string.IsNullOrEmpty(trKey) ? null : ContentService.GetQuranTranslation(trKey);
+            string key = translation != null ? $"quran-{trKey}-{translation.Version}" : "quran-ar";
+
+            var refs = new List<(int Sura, int Ayah)>();
+            for (int s = 0; s < arabic.Suras.Count; s++)
+                for (int a = 0; a < arabic.Suras[s].Count; a++) refs.Add((s + 1, a + 1));
+            string Text(int i)
+            {
+                var (s, a) = refs[i];
+                string? t = translation?.Suras.ElementAtOrDefault(s - 1)?.ElementAtOrDefault(a - 1)?.ElementAtOrDefault(0);
+                return string.IsNullOrWhiteSpace(t) ? arabic.Suras[s - 1][a - 1] : t;
+            }
+
+            var progress = new Progress<double>(p =>
+            {
+                if (version != _aiVersion) return;
+                SuraAiStatus.Text = string.Format(L("Lib_AiPreparingFmt", "Preparing search by meaning… {0}%"), Digits((int)(p * 100)));
+                SuraAiStatus.Visibility = Visibility.Visible;
+            });
+            try
+            {
+                var index = await SemanticSearchService.GetIndexAsync(key, () => refs.Select((_, i) => Text(i)).ToList(), progress);
+                if (version != _aiVersion) return;
+                var hits = await System.Threading.Tasks.Task.Run(() =>
+                {
+                    // Verses containing the whole phrase first, then meaning matches re-ranked by shared words.
+                    var exact = Enumerable.Range(0, refs.Count)
+                        .Where(i => Text(i).Contains(query, StringComparison.OrdinalIgnoreCase))
+                        .Take(20).Select(i => (Index: i, Score: 2f)).ToList();
+                    var seen = new HashSet<int>(exact.Select(e => e.Index));
+                    var semantic = Rerank(SemanticSearchService.Search(index, query, 60), query, i => Text(i))
+                        .Where(h => seen.Add(h.Index));
+                    return exact.Concat(semantic).Take(20).ToList();
+                });
+                if (version != _aiVersion) return;
+
+                var verses = hits.Select(h =>
+                {
+                    var (s, a) = refs[h.Index];
+                    string text = Text(h.Index);
+                    return new SuraListItem
+                    {
+                        Number = s,
+                        Ayah = a,
+                        NumberText = $"{Digits(s)}:{Digits(a)}",
+                        Name = text.Length > 160 ? text[..160].TrimEnd() + "…" : text,
+                        Meta = ContentService.SuraName(s, _lang),
+                    };
+                }).ToList();
+
+                var current = (SuraList.ItemsSource as IEnumerable<SuraListItem>)?.Where(i => i.Ayah == 0).ToList() ?? new();
+                SuraList.ItemsSource = current.Concat(verses).ToList();
+                SuraAiStatus.Text = verses.Count > 0
+                    ? string.Format(L("Lib_AiVersesFmt", "{0} verses related by meaning (on-device AI, may be imprecise)"), Digits(verses.Count))
+                    : L("Lib_AiNoResults", "No verses found by meaning.");
+                SuraAiStatus.Visibility = Visibility.Visible;
+            }
+            catch (Exception ex)
+            {
+                AppLogger.Log($"Quran semantic search failed: {ex.Message}");
+                if (version == _aiVersion) SuraAiStatus.Visibility = Visibility.Collapsed;
+            }
         }
 
         private void SuraSearch_TextChanged(object sender, TextChangedEventArgs e)
@@ -231,7 +347,7 @@ namespace DailyPrayerTime.Native.Views
         private void SuraItem_Click(object sender, RoutedEventArgs e)
         {
             if (sender is FrameworkElement fe && fe.Tag is SuraListItem item)
-                OpenSura(item.Number, 1);
+                OpenSura(item.Number, item.Ayah > 0 ? item.Ayah : 1);
         }
 
         private void ContinueReading_Click(object sender, MouseButtonEventArgs e)
@@ -783,6 +899,51 @@ namespace DailyPrayerTime.Native.Views
             ScrollListToTop(HadithList);
             ResultCountText.Text = string.Format(L("Lib_ResultCount", "{0} hadith"), Digits(_hadithFiltered.Count));
             EmptyText.Visibility = _hadithFiltered.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+
+            _aiVersion++;
+            if (WantsSemantic(query) && query != _hadithFiltered.FirstOrDefault()?.Id)
+                RunHadithSemantic(_aiVersion, query, scope, _hadithFiltered);
+        }
+
+        /// <summary>Appends hadith that match the search by meaning after the keyword matches.</summary>
+        private async void RunHadithSemantic(int version, string query, HashSet<string>? scope, List<HadithItem> keywordHits)
+        {
+            var src = _hadithSource;
+            if (src == null) return;
+            var all = src.Hadeeths;
+            string key = $"hadith-{src.Language}-{src.Scope}-{src.Fetched}-{all.Count}";
+            string keywordCount = string.Format(L("Lib_ResultCount", "{0} hadith"), Digits(keywordHits.Count));
+
+            var progress = new Progress<double>(p =>
+            {
+                if (version != _aiVersion) return;
+                ResultCountText.Text = keywordCount + " · " +
+                    string.Format(L("Lib_AiPreparingFmt", "Preparing search by meaning… {0}%"), Digits((int)(p * 100)));
+            });
+            try
+            {
+                var index = await SemanticSearchService.GetIndexAsync(key, () => all.Select(h => $"{h.Title} {h.Hadeeth}").ToList(), progress);
+                if (version != _aiVersion) return;
+                var hits = await System.Threading.Tasks.Task.Run(() =>
+                    Rerank(SemanticSearchService.Search(index, query, 60, i => scope == null || all[i].Categories.Any(scope.Contains)),
+                        query, i => $"{all[i].Title} {all[i].Hadeeth}").Take(40).ToList());
+                if (version != _aiVersion) return;
+
+                var seen = new HashSet<string>(keywordHits.Select(h => h.Id));
+                var extra = hits.Select(h => all[h.Index]).Where(h => seen.Add(h.Id)).ToList();
+                ResultCountText.Text = keywordCount + " · " +
+                    string.Format(L("Lib_AiRelatedFmt", "{0} related by meaning (on-device AI, may be imprecise)"), Digits(extra.Count));
+                if (extra.Count == 0) return;
+
+                _hadithFiltered = keywordHits.Concat(extra).ToList();
+                HadithList.ItemsSource = _hadithFiltered.Select(h => new HadithCardItem { Source = h }).ToList();
+                EmptyText.Visibility = Visibility.Collapsed;
+            }
+            catch (Exception ex)
+            {
+                AppLogger.Log($"Hadith semantic search failed: {ex.Message}");
+                if (version == _aiVersion) ResultCountText.Text = keywordCount;
+            }
         }
 
         private static HashSet<string> Subtree(List<HadithCategory> cats, string rootId)
