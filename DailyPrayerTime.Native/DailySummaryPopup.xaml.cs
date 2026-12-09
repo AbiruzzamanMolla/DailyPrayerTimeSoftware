@@ -15,6 +15,11 @@ namespace DailyPrayerTime.Native
             var loc = LocalizationManager.Instance;
             string Name(string key)
             {
+                if (key == "Adhkar")
+                {
+                    string a = loc.GetString("Lib_Adhkar");
+                    return a == "Lib_Adhkar" ? key : a;
+                }
                 string v = loc.GetString("Prayer_" + key);
                 return v.StartsWith("Prayer_") || v.StartsWith("i18n_") ? key : v;
             }

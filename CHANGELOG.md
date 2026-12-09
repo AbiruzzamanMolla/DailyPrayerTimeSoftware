@@ -32,6 +32,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Shorter Countdown Units**: Bangla, Hindi, Malayalam, Tamil, Telugu and Indonesian use short unit forms (e.g. `0ঘ 45মি 26সে`), so the hero countdown no longer gets clipped; previous values were transliterated English letters or full words.
 - **Help Tab Rewritten and Translated**: Settings › Help is now a short, current guide (prayer times, adhan and reminders, tracker, library, tasbih/Qibla/Ramadan/calendar, taskbar, language, privacy) in all eight languages, loaded from `i18n/help/{lang}.json`. The outdated "What's new 2.10.0" card was removed; the diagnostic log viewer stays, with translated title and theme colours.
 - **Daily Summary Scrollbar**: The summary popup uses the slim themed scrollbar, shown only when the list overflows.
+- **Settings Polish**: Section titles share one accent colour (Leaderboard, Reminders, Tahajjud, Do Not Disturb and Support were yellow, purple or red). Number fields accept Bangla, Arabic and Devanagari digits.
+- **Ramadan Checklist**: Uses the themed square checkbox instead of the white system checkbox. In Arabic the daily dua hides the Latin transliteration and the repeated Arabic line.
+- **Daily Summary**: The adhkar row is translated.
 
 ### Fixed
 

@@ -87,6 +87,11 @@ namespace DailyPrayerTime.Native
             DuaArabicText.Text = dua.Arabic;
             DuaTransliterationText.Text = dua.Transliteration;
             DuaTranslationText.Text = dua.Translation;
+            // Arabic readers already have the Arabic text: hide the Latin
+            // transliteration and the (Arabic) "translation" that repeats it.
+            bool arabicUi = LocalizationManager.Instance.CurrentLanguage == "ar";
+            DuaTransliterationText.Visibility = arabicUi ? System.Windows.Visibility.Collapsed : System.Windows.Visibility.Visible;
+            DuaTranslationText.Visibility = arabicUi ? System.Windows.Visibility.Collapsed : System.Windows.Visibility.Visible;
 
             if (_isRamadan)
                 DuaDayLabel.Text = string.Format(LocalizationManager.Instance.GetString("Ramadan_DayLabel"), day);

@@ -550,7 +550,7 @@
                         <!-- Leaderboard Settings -->
                         <Border Style="{StaticResource PremiumCardStyle}">
                             <StackPanel>
-                                <TextBlock Text="{DynamicResource Leaderboard_Title}" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource ThemeWarningBrush}" Margin="0,0,0,8"/>
+                                <TextBlock Text="{DynamicResource Leaderboard_Title}" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource ThemeSecondaryBrush}" Margin="0,0,0,8"/>
                                 <TextBlock Text="{DynamicResource S_Leaderboard_Desc}" FontSize="11" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.6" Margin="0,0,0,10" TextWrapping="Wrap"/>
                                 <CheckBox x:Name="LeaderboardParticipateInput" Content="{DynamicResource Leaderboard_Participate}" Margin="0,4" Foreground="{DynamicResource ThemeTextBrush}" Checked="LeaderboardParticipate_Changed" Unchecked="LeaderboardParticipate_Changed"/>
                                 <TextBlock Text="{DynamicResource Leaderboard_ParticipateHint}" FontSize="10" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.5" Margin="20,2,0,6" TextWrapping="Wrap"/>
@@ -676,7 +676,7 @@
                         <!-- Pre-Adhan Reminders -->
                         <Border Style="{StaticResource PremiumCardStyle}">
                             <StackPanel>
-                                <TextBlock Text="{DynamicResource i18n_Reminders_Title}" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource ThemeWarningBrush}" Margin="0,0,0,4"/>
+                                <TextBlock Text="{DynamicResource i18n_Reminders_Title}" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource ThemeSecondaryBrush}" Margin="0,0,0,4"/>
                                 <TextBlock Text="{DynamicResource i18n_Reminders_PreAdhan}" FontSize="11" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.6" Margin="0,0,0,8"/>
                                 
                                 <UniformGrid Columns="3" Margin="0,0,0,8">
@@ -806,7 +806,7 @@
                         <!-- Night Prayer / Tahajjud -->
                         <Border Style="{StaticResource PremiumCardStyle}">
                             <StackPanel>
-                                <TextBlock Text="{DynamicResource i18n_Tahajjud_Title}" FontWeight="Bold" FontSize="14" Foreground="#a78bfa" Margin="0,0,0,8"/>
+                                <TextBlock Text="{DynamicResource i18n_Tahajjud_Title}" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource ThemeSecondaryBrush}" Margin="0,0,0,8"/>
                                 <CheckBox x:Name="TahajjudAdhanEnabledInput" Content="{DynamicResource i18n_Tahajjud_Enable}" Foreground="{DynamicResource ThemeTextBrush}" Margin="0,0,0,8"/>
                                 
                                 <Grid Margin="0,0,0,8">
@@ -826,7 +826,7 @@
                         <!-- System Do Not Disturb / Auto-Mute -->
                         <Border Style="{StaticResource PremiumCardStyle}">
                             <StackPanel>
-                                <TextBlock Text="{DynamicResource Dnd_Title}" FontWeight="Bold" FontSize="14" Foreground="#f43f5e" Margin="0,0,0,8"/>
+                                <TextBlock Text="{DynamicResource Dnd_Title}" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource ThemeSecondaryBrush}" Margin="0,0,0,8"/>
                                 <CheckBox x:Name="AutoDndOnPrayerInput" Content="{DynamicResource Dnd_Enable}" Foreground="{DynamicResource ThemeTextBrush}" Margin="0,0,0,8"/>
                                 <StackPanel Orientation="Horizontal" Margin="20,0,0,0">
                                     <TextBlock Text="{DynamicResource Dnd_Duration}" VerticalAlignment="Center" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.7" FontSize="11" Margin="0,0,10,0"/>
@@ -1285,7 +1285,7 @@
                         <!-- Support Me -->
                         <Border Style="{StaticResource PremiumCardStyle}">
                             <StackPanel>
-                                <TextBlock Text="{DynamicResource i18n_Section_SupportMe}" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource ThemeWarningBrush}" Margin="0,0,0,6"/>
+                                <TextBlock Text="{DynamicResource i18n_Section_SupportMe}" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource ThemeSecondaryBrush}" Margin="0,0,0,6"/>
                                 <TextBlock Text="{DynamicResource i18n_SupportMe_Coffee}" Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.9" FontWeight="SemiBold" FontSize="12" Margin="0,0,0,4"/>
                                 <TextBlock Foreground="{DynamicResource ThemeTextBrush}" Opacity="0.7" TextWrapping="Wrap" Margin="0,0,0,8" FontSize="11" Text="{DynamicResource i18n_SupportMe_Desc}"/>
                                 <Button Cursor="Hand" Padding="0" BorderThickness="0" Background="Transparent" HorizontalAlignment="Left" Click="SupportMe_Click">

@@ -525,8 +525,8 @@ namespace DailyPrayerTime.Native
             var s = SettingsManager.Current;
 
             s.LocationName = LocationNameInput.Text;
-            if (double.TryParse(LatInput.Text, out double lat)) s.Latitude = lat;
-            if (double.TryParse(LngInput.Text, out double lng)) s.Longitude = lng;
+            if (double.TryParse(UiFormat.AsciiDigits(LatInput.Text), out double lat)) s.Latitude = lat;
+            if (double.TryParse(UiFormat.AsciiDigits(LngInput.Text), out double lng)) s.Longitude = lng;
 
             if (MethodInput.SelectedItem is System.Windows.Controls.ComboBoxItem methodItem)
             {
@@ -535,8 +535,8 @@ namespace DailyPrayerTime.Native
 
             if (s.Method == "MANUAL")
             {
-                if (double.TryParse(FajrAngleInput.Text, out double fa)) s.FajrAngle = fa;
-                if (double.TryParse(IshaAngleInput.Text, out double ia)) s.IshaAngle = ia;
+                if (double.TryParse(UiFormat.AsciiDigits(FajrAngleInput.Text), out double fa)) s.FajrAngle = fa;
+                if (double.TryParse(UiFormat.AsciiDigits(IshaAngleInput.Text), out double ia)) s.IshaAngle = ia;
                 s.HighLatitudeRule = HighLatRuleInput.SelectedIndex;
             }
 
@@ -621,19 +621,19 @@ namespace DailyPrayerTime.Native
             s.MaghribJamaatTime = GetTimeFromInputs(MaghribHourInput, MaghribMinuteInput, MaghribAmPmInput, !is24h);
             s.IshaJamaatTime = GetTimeFromInputs(IshaHourInput, IshaMinuteInput, IshaAmPmInput, !is24h);
 
-            if (int.TryParse(JamaatPopupOffsetInput.Text, out int offset)) s.JamaatPopupOffset = offset;
-            if (int.TryParse(JamaatCloseOffsetInput.Text, out int closeOffset)) s.JamaatCloseOffset = closeOffset;
+            if (int.TryParse(UiFormat.AsciiDigits(JamaatPopupOffsetInput.Text), out int offset)) s.JamaatPopupOffset = offset;
+            if (int.TryParse(UiFormat.AsciiDigits(JamaatCloseOffsetInput.Text), out int closeOffset)) s.JamaatCloseOffset = closeOffset;
             s.UseSeparateJamaatOffsets = UseSeparateJamaatOffsetsInput.IsChecked ?? false;
-            if (int.TryParse(JamaatOffsetFajrInput.Text, out int oFajr)) s.JamaatOffsetFajr = oFajr;
-            if (int.TryParse(JamaatOffsetDhuhrInput.Text, out int oDhuhr)) s.JamaatOffsetDhuhr = oDhuhr;
-            if (int.TryParse(JamaatOffsetAsrInput.Text, out int oAsr)) s.JamaatOffsetAsr = oAsr;
-            if (int.TryParse(JamaatOffsetMaghribInput.Text, out int oMaghrib)) s.JamaatOffsetMaghrib = oMaghrib;
-            if (int.TryParse(JamaatOffsetIshaInput.Text, out int oIsha)) s.JamaatOffsetIsha = oIsha;
-            if (int.TryParse(JamaatEndOffsetFajrInput.Text, out int eFajr)) s.JamaatEndOffsetFajr = eFajr;
-            if (int.TryParse(JamaatEndOffsetDhuhrInput.Text, out int eDhuhr)) s.JamaatEndOffsetDhuhr = eDhuhr;
-            if (int.TryParse(JamaatEndOffsetAsrInput.Text, out int eAsr)) s.JamaatEndOffsetAsr = eAsr;
-            if (int.TryParse(JamaatEndOffsetMaghribInput.Text, out int eMaghrib)) s.JamaatEndOffsetMaghrib = eMaghrib;
-            if (int.TryParse(JamaatEndOffsetIshaInput.Text, out int eIsha)) s.JamaatEndOffsetIsha = eIsha;
+            if (int.TryParse(UiFormat.AsciiDigits(JamaatOffsetFajrInput.Text), out int oFajr)) s.JamaatOffsetFajr = oFajr;
+            if (int.TryParse(UiFormat.AsciiDigits(JamaatOffsetDhuhrInput.Text), out int oDhuhr)) s.JamaatOffsetDhuhr = oDhuhr;
+            if (int.TryParse(UiFormat.AsciiDigits(JamaatOffsetAsrInput.Text), out int oAsr)) s.JamaatOffsetAsr = oAsr;
+            if (int.TryParse(UiFormat.AsciiDigits(JamaatOffsetMaghribInput.Text), out int oMaghrib)) s.JamaatOffsetMaghrib = oMaghrib;
+            if (int.TryParse(UiFormat.AsciiDigits(JamaatOffsetIshaInput.Text), out int oIsha)) s.JamaatOffsetIsha = oIsha;
+            if (int.TryParse(UiFormat.AsciiDigits(JamaatEndOffsetFajrInput.Text), out int eFajr)) s.JamaatEndOffsetFajr = eFajr;
+            if (int.TryParse(UiFormat.AsciiDigits(JamaatEndOffsetDhuhrInput.Text), out int eDhuhr)) s.JamaatEndOffsetDhuhr = eDhuhr;
+            if (int.TryParse(UiFormat.AsciiDigits(JamaatEndOffsetAsrInput.Text), out int eAsr)) s.JamaatEndOffsetAsr = eAsr;
+            if (int.TryParse(UiFormat.AsciiDigits(JamaatEndOffsetMaghribInput.Text), out int eMaghrib)) s.JamaatEndOffsetMaghrib = eMaghrib;
+            if (int.TryParse(UiFormat.AsciiDigits(JamaatEndOffsetIshaInput.Text), out int eIsha)) s.JamaatEndOffsetIsha = eIsha;
             
             s.AdhanSoundPath = AdhanSoundPathInput.Text;
             s.AdhanPopupEnabled = AdhanPopupEnabledInput.IsChecked ?? true;
@@ -654,11 +654,11 @@ namespace DailyPrayerTime.Native
             s.ReminderAsr = ReminderAsrInput.IsChecked ?? true;
             s.ReminderMaghrib = ReminderMaghribInput.IsChecked ?? true;
             s.ReminderIsha = ReminderIshaInput.IsChecked ?? true;
-            s.PreAdhanOffset = int.TryParse(PreAdhanOffsetInput.Text, out int pao) ? pao : 10;
+            s.PreAdhanOffset = int.TryParse(UiFormat.AsciiDigits(PreAdhanOffsetInput.Text), out int pao) ? pao : 10;
             
             s.TrackerEnabled = TrackerEnabledInput.IsChecked ?? true;
             s.DeedPopupEnabled = DeedPopupEnabledInput.IsChecked ?? true;
-            s.DeedPopupOffsetMinutes = int.TryParse(TrackerPopupOffsetInput.Text, out int tpo) ? tpo : 15;
+            s.DeedPopupOffsetMinutes = int.TryParse(UiFormat.AsciiDigits(TrackerPopupOffsetInput.Text), out int tpo) ? tpo : 15;
             s.DailySummaryPopupEnabled = DailySummaryPopupEnabledInput.IsChecked ?? true;
             s.DailySummaryPopupTime = GetTimeFromInputs(DailySummaryHourInput, DailySummaryMinuteInput, DailySummaryAmPmInput, !is24h);
             s.AutoTrackRamadan = AutoTrackRamadanInput.IsChecked ?? true;
@@ -698,8 +698,8 @@ namespace DailyPrayerTime.Native
                 s.AutoBackupLocation = AutoBackupLocationText.Text;
             }
 
-            if (int.TryParse(SuhurOffsetInput.Text, out int soff)) s.SuhurOffset = soff;
-            if (int.TryParse(IftarOffsetInput.Text, out int ioff)) s.IftarOffset = ioff;
+            if (int.TryParse(UiFormat.AsciiDigits(SuhurOffsetInput.Text), out int soff)) s.SuhurOffset = soff;
+            if (int.TryParse(UiFormat.AsciiDigits(IftarOffsetInput.Text), out int ioff)) s.IftarOffset = ioff;
 
             if (LanguageSelector.SelectedItem is ComboBoxItem langItem && langItem.Tag is string lang)
             {
@@ -708,7 +708,7 @@ namespace DailyPrayerTime.Native
 
             s.PrayerSoundEnabled = PrayerSoundEnabledInput.IsChecked ?? true;
             s.AutoDndOnPrayer = AutoDndOnPrayerInput.IsChecked ?? false;
-            if (int.TryParse(DndDurationMinutesInput.Text, out int dndDuration)) s.DndDurationMinutes = dndDuration;
+            if (int.TryParse(UiFormat.AsciiDigits(DndDurationMinutesInput.Text), out int dndDuration)) s.DndDurationMinutes = dndDuration;
 
             s.DhikrReminderEnabled = DhikrReminderEnabledInput.IsChecked ?? false;
             if (DhikrIntervalInput.SelectedItem is ComboBoxItem dhikrItem && int.TryParse(dhikrItem.Tag?.ToString(), out int dhikrInterval))

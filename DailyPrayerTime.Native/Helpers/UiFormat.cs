@@ -59,6 +59,29 @@ namespace DailyPrayerTime.Native
             return s;
         }
 
+        /// <summary>
+        /// Converts Bangla, Arabic-Indic, Eastern Arabic and Devanagari digits typed by the
+        /// user into ASCII 0-9 so the text can be parsed.
+        /// </summary>
+        public static string AsciiDigits(string? text)
+        {
+            if (string.IsNullOrEmpty(text)) return text ?? "";
+            var sb = new StringBuilder(text.Length);
+            foreach (char ch in text)
+            {
+                int d = ch switch
+                {
+                    >= '০' and <= '৯' => ch - '০', // Bangla
+                    >= '٠' and <= '٩' => ch - '٠', // Arabic-Indic
+                    >= '۰' and <= '۹' => ch - '۰', // Eastern Arabic
+                    >= '०' and <= '९' => ch - '०', // Devanagari
+                    _ => -1
+                };
+                sb.Append(d >= 0 ? (char)('0' + d) : ch);
+            }
+            return sb.ToString();
+        }
+
         public static string LocalDigits(int value) => LocalDigits(value.ToString(CultureInfo.InvariantCulture));
     }
 }
