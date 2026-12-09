@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.0.0] - 2026-12-09
+
 ### Added
 
 - **Islamic Calendar Tab**: New seventh bottom tab with a month grid showing Gregorian, Hijri (Umm al-Qura plus the user's Hijri adjustment) and Bangla dates (revised Bangladesh calendar: 1 Boishakh = 14 April, Falgun 30 days in leap years). Lists Islamic events for the month and the next five upcoming events; night observances are marked on the evening they begin. Bangla dates can be hidden. Week starts on Saturday for Bangla and Arabic.

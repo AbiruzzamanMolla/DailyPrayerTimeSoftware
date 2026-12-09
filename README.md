@@ -28,11 +28,11 @@
 | **WinGet (Recommended)**       | `winget install AbiruzzamanMolla.DailyPrayerTimer`                                                                      |
 | **Scoop**                      | `scoop bucket add abiruzzaman https://github.com/AbiruzzamanMolla/scoop-bucket`<br>`scoop install dailyprayertimer`     |
 | **Chocolatey (Verified)**      | `choco install dailyprayertimer`                                                                                        |
-| **Windows (64-bit Installer)** | [DailyPrayerTimer_Setup_v2.11.0_x64.exe](https://github.com/AbiruzzamanMolla/DailyPrayerTimeSoftware/releases/latest)    |
-| **Windows (32-bit Installer)** | [DailyPrayerTimer_Setup_v2.11.0_x86.exe](https://github.com/AbiruzzamanMolla/DailyPrayerTimeSoftware/releases/latest)    |
-| **Windows (64-bit Portable)**  | [DailyPrayerTimer_v2.11.0_Portable_x64.exe](https://github.com/AbiruzzamanMolla/DailyPrayerTimeSoftware/releases/latest) |
+| **Windows (64-bit Installer)** | [DailyPrayerTimer_Setup_v3.0.0_x64.exe](https://github.com/AbiruzzamanMolla/DailyPrayerTimeSoftware/releases/latest)    |
+| **Windows (32-bit Installer)** | [DailyPrayerTimer_Setup_v3.0.0_x86.exe](https://github.com/AbiruzzamanMolla/DailyPrayerTimeSoftware/releases/latest)    |
+| **Windows (64-bit Portable)**  | [DailyPrayerTimer_v3.0.0_Portable_x64.exe](https://github.com/AbiruzzamanMolla/DailyPrayerTimeSoftware/releases/latest) |
 
-> **Version 2.11.0** is the current stable release. See the [full changelog](CHANGELOG.md) for details.
+> **Version 3.0.0** is the current stable release. See the [full changelog](CHANGELOG.md) for details.
 
 1. **Package Managers**: Open any terminal (PowerShell, CMD, or Terminal) and run the respective command above.
 2. **Manual**: Download the installer matching your system.
@@ -77,6 +77,17 @@
 - **Dhikr Counter**: 5 Arabic dhikr phrases (SubhanAllah, Alhamdulillah, Allahu Akbar, La ilaha illallah, Astaghfirullah). Tap, click, or press Space/Enter to count. Includes decrement, reset, and target-snap buttons. Auto-saves daily totals.
 - **Dua Library**: 26 after-salaam duas + 1 Witr dua with full Arabic text, transliteration, and translation in both English and Bangla. Accordion-style expandable cards. Language selector toggles between English and Bangla.
 
+### 📖 Library: Quran, Hadith & Adhkar
+- **Quran Reader**: Uthmani Arabic for all 114 surahs with translations from [QuranEnc.com](https://quranenc.com) in Bangla, English, Hindi, Indonesian, Malayalam, Tamil and Telugu, footnotes, "Continue reading", text size and per-verse copy with reference.
+- **Quran Recitation**: Verse-by-verse audio from [EveryAyah.com](https://everyayah.com) with eight reciters; optional per-surah download for offline listening.
+- **Hadith & Adhkar**: The full [HadeethEnc.com](https://hadeethenc.com) library in Arabic, Bangla and English (adhkar in all app languages) with grade, source, explanation, topic chips (including Hajj & Umrah) and search. Hadith of the Day on Home.
+- **Search by Meaning & Ask (optional, on-device AI)**: Off by default. A small multilingual model (about 129 MB) finds verses and hadith by meaning. Ask shows the closest texts word for word with their reference, never writes answers of its own, and declines ruling (fatwa) questions. Nothing leaves the computer.
+
+### 📅 Islamic Calendar & Desktop Widget
+- **Calendar Tab**: Gregorian, Hijri and Bangla dates with Islamic events and the next upcoming ones.
+- **Desktop Widget**: Optional card on the desktop with the Hijri date, the current prayer's countdown and today's times.
+- **Weekly Summary in Words**: The Tracker's Weekly tab sums up your week in a few sentences straight from your tracker numbers.
+
 ### 🌙 Ramadan Module
 - **Ramadan Status**: Live countdown showing current Ramadan day (1-30) with progress bar.
 - **Daily Duas**: Curated daily supplications with Arabic, transliteration, and translation.
@@ -86,7 +97,7 @@
 - **Eid Takbeer Notification**: Optional toast notification on Eid day with the full Takbeer text, calculated via UmAlQuraCalendar.
 
 ### 💻 UI & Integration
-- **6-Tab Navigation**: Home, Salat, Tracker, Qibla, Tasbih, Ramadan — quick access to all features from the bottom bar.
+- **8-Tab Navigation**: Home, Salat, Tracker, Qibla, Tasbih, Ramadan, Calendar, Library — quick access to all features from the bottom bar.
 - **Premium Glassmorphism UI**: Modern design with semi-transparent backgrounds, vibrant Islamic Green gradients, and custom titlebar-less navigation.
 - **Embedded Settings Panel**: SPA-style settings integrated directly inside the main application window (no more separate modal windows) with dynamic bottom tab navigation auto-hiding.
 - **Built-in System Log Viewer**: Diagnostic card inside the settings help tab supporting interactive selections between application events (`app_log.txt`) and audio event logs (`audio_log.txt`), featuring dynamic clipboard copy state transitions.
@@ -100,7 +111,7 @@
 - **Zen & Full Screen Modes**: Immersive focus modes. F11 full screen now properly hides the taskbar, title bar, and bottom navigation. Zen Mode now collapses bottom tabs, checklist tracker cards, and remote API notice banners while keeping the 5-prayer times grid visible.
 - **Theme Customization**: Full control over primary/secondary colors and background gradients.
 - **Smart Update System**: Automatic version checks on startup with manual "Check for Updates" options.
-- **Language Support**: English and Bangla (বাংলা) full UI localization, with framework for adding more languages.
+- **Language Support**: Full UI in English, Bangla (বাংলা, with Bangla digits), Arabic (right-to-left), Hindi, Indonesian, Malayalam, Tamil and Telugu, including the translated Help tab.
 
 ### 🛡️ Data & Reliability
 - **Automatic Data Backup**: Scheduled backups to your preferred directory to keep your progress and settings safe.
