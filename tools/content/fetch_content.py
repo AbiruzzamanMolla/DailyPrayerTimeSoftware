@@ -38,7 +38,7 @@ QURAN_TRANSLATIONS = {
 }
 
 # Hadith: full library in these languages; dhikr/dua subset in the others.
-HADITH_FULL_LANGS = ["bn", "en"]
+HADITH_FULL_LANGS = ["ar", "bn", "en"]
 HADITH_DHIKR_LANGS = ["hi", "id", "ml", "ta", "te"]
 # Category roots whose subtree is treated as "Adhkar & Duas" in the app.
 DHIKR_ROOT_CATEGORIES = {"268", "465"}  # supplication & remembrance; adhkar of salah

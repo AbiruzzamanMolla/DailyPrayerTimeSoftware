@@ -18,6 +18,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Content Sources Card**: Settings › Support lists QuranEnc, HadeethEnc and IslamHouse.
 - **Content Fetch Tool**: `tools/content/fetch_content.py` downloads the bundled content into `Assets/Content`; `check` mode reports outdated translations before a release.
 - **Leaderboard Opt-In**: New "Show me on the global leaderboard" setting. New installs start opted out, so monthly statistics are only published after the user turns it on; existing users stay on the board. Opting out removes the current month's entry.
+- **Right-to-Left Layout for Arabic**: Every window mirrors when the UI language is Arabic and switches back live when the language changes. Clock times use the Arabic AM/PM marks (ص/م); countdowns use a clock form (`7:09:53`) that reads correctly right to left.
+- **Bangla Digits**: With Bangla selected, all numbers in the interface (times, countdowns, counts, dates) are drawn with Bangla digits. Stored data and inputs keep Latin digits.
+- **Arabic Hadith Library**: The full HadeethEnc library in Arabic, so Arabic users get the Hadith tab and Hadith of the Day in Arabic instead of English.
 
 ### Changed
 
@@ -27,6 +30,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Home Layout**: Content is aligned to the top instead of being vertically centred, removing the empty band above the hero card (Zen mode still centres).
 - **Full Localization Pass**: Settings (Leaderboard, Cycle, Cloud sync, theme presets, logs), Tasbih, Tracker, Cycle, Leaderboard, sign-in window, the home prayer grid and tracker, sync/status messages and Ramadan day labels now follow the UI language instead of showing English. Deed checkboxes ("4 Sunnah", "Morning adhkar", ...) display translated while stored tracker data stays unchanged. Tracker and highlight dates use the UI language's month and Hijri names.
 - **Shorter Countdown Units**: Bangla, Hindi, Malayalam, Tamil, Telugu and Indonesian use short unit forms (e.g. `0ঘ 45মি 26সে`), so the hero countdown no longer gets clipped; previous values were transliterated English letters or full words.
+- **Help Tab Rewritten and Translated**: Settings › Help is now a short, current guide (prayer times, adhan and reminders, tracker, library, tasbih/Qibla/Ramadan/calendar, taskbar, language, privacy) in all eight languages, loaded from `i18n/help/{lang}.json`. The outdated "What's new 2.10.0" card was removed; the diagnostic log viewer stays, with translated title and theme colours.
+- **Daily Summary Scrollbar**: The summary popup uses the slim themed scrollbar, shown only when the list overflows.
 
 ### Fixed
 
