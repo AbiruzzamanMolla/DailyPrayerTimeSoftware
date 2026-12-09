@@ -38,7 +38,8 @@
         { "term": "Al-Qur'an", "text": "Cari surah berdasarkan nama atau nomor dan baca dengan terjemahan dalam bahasa Anda. Lanjutkan membaca membuka ayat terakhir yang Anda baca. Anda bisa mengubah ukuran teks, menyalin ayat beserta rujukannya, dan menampilkan catatan kaki. Tekan putar untuk mendengar murotal ayat demi ayat dari EveryAyah.com, pilih qari, atau unduh surah untuk didengar tanpa internet." },
         { "term": "Hadis dan zikir", "text": "Telusuri menurut topik atau cari. Setiap kartu menampilkan hadis, derajat, dan sumbernya, dan bisa dibuka untuk teks lengkap serta penjelasannya." },
         { "term": "Sumber", "text": "Terjemahan berasal dari QuranEnc.com dan HadeethEnc.com dan bisa dipakai tanpa internet." },
-        { "term": "Cari berdasarkan makna (AI opsional)", "text": "Nonaktif secara bawaan. Aktifkan di Pengaturan › Dukungan & Kontak untuk menemukan hadis dan ayat berdasarkan makna, selain kata yang sama persis. Model kecil diunduh sekali dan hanya berjalan di komputer ini. Hasil bisa kurang tepat; selalu baca teksnya sendiri." }
+        { "term": "Cari berdasarkan makna (AI opsional)", "text": "Nonaktif secara bawaan. Aktifkan di Pengaturan › Dukungan & Kontak untuk menemukan hadis dan ayat berdasarkan makna, selain kata yang sama persis. Model kecil diunduh sekali dan hanya berjalan di komputer ini. Hasil bisa kurang tepat; selalu baca teksnya sendiri." },
+        { "term": "Tanya (AI opsional)", "text": "Tulis pertanyaan di bagian Tanya, lalu aplikasi menampilkan ayat dan hadis terdekat dari Pustaka, kata demi kata beserta rujukannya. Aplikasi tidak menulis jawaban sendiri, tidak menampilkan apa pun tanpa rujukan, dan menolak pertanyaan hukum (halal, haram, boleh…): tanyakan kepada ulama yang kompeten. Memerlukan pencarian makna aktif." }
       ]
     },
     {

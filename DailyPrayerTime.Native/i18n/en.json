@@ -840,5 +840,18 @@
   "Lib_AiRelatedFmt": "{0} related by meaning (on-device AI, may be imprecise)",
   "Lib_AiVersesFmt": "{0} verses related by meaning (on-device AI, may be imprecise)",
   "Lib_AiNoResults": "No verses found by meaning.",
-  "Lib_SearchSurahOrMeaning": "Search surah, or a topic by meaning"
+  "Lib_SearchSurahOrMeaning": "Search surah, or a topic by meaning",
+  "Lib_Ask": "Ask",
+  "Ask_Placeholder": "Ask a question, e.g. virtue of patience",
+  "Ask_Button": "Ask",
+  "Ask_Intro": "Answers are texts from the Library, shown exactly as published with their reference. The app does not write answers and does not give rulings.",
+  "Ask_NeedsAi": "Asking needs search by meaning. Turn it on in Settings › Support & Contact (on-device, optional).",
+  "Ask_FatwaRefusal": "This looks like a question about a religious ruling (fatwa: halal, haram, permissible…). The app does not give rulings; please ask a qualified scholar. You can still browse related hadith in the Library.",
+  "Ask_NoAnswer": "No Quran verse or hadith with a reference matched this question closely enough, so nothing is shown.",
+  "Ask_ResultsNote": "Closest texts in the Library, unchanged, with their references. Matching is done by a small on-device AI model and can be imprecise: read each text and its source.",
+  "Ask_Searching": "Searching the Library…",
+  "Ask_Error": "Something went wrong while searching. Please try again.",
+  "Ask_KindQuran": "Quran",
+  "Ask_KindHadith": "Hadith",
+  "Ask_Open": "Open in Library"
 }

@@ -52,6 +52,20 @@ namespace DailyPrayerTime.Native.Views
         public bool IsPlaying { get => _isPlaying; set => Set(ref _isPlaying, value); }
     }
 
+    /// <summary>One answer in the Ask section: a stored text with its reference.</summary>
+    public class AskResultItem
+    {
+        public string Kind { get; init; } = "";
+        public string Arabic { get; init; } = "";
+        public string Text { get; init; } = "";
+        public string Reference { get; init; } = "";
+        public string Source { get; init; } = "";
+        public bool HasArabic => !string.IsNullOrWhiteSpace(Arabic);
+        public int Sura { get; init; }
+        public int Ayah { get; init; }
+        public string HadithId { get; init; } = "";
+    }
+
     public class HadithCardItem : NotifyBase
     {
         public HadithItem Source { get; init; } = new();
@@ -140,6 +154,7 @@ namespace DailyPrayerTime.Native.Views
                 string section = SettingsManager.Current.LibraryLastSection;
                 if (section == "hadith") SectionHadith.IsChecked = true;
                 else if (section == "adhkar") SectionAdhkar.IsChecked = true;
+                else if (section == "ask") SectionAsk.IsChecked = true;
                 else SectionQuran.IsChecked = true;
             }
             finally
@@ -170,7 +185,8 @@ namespace DailyPrayerTime.Native.Views
         {
             if (_loading || !IsInitialized) return;
             SettingsManager.Current.LibraryLastSection =
-                SectionHadith.IsChecked == true ? "hadith" : SectionAdhkar.IsChecked == true ? "adhkar" : "quran";
+                SectionHadith.IsChecked == true ? "hadith" : SectionAdhkar.IsChecked == true ? "adhkar"
+                : SectionAsk.IsChecked == true ? "ask" : "quran";
             SettingsManager.Save();
             ShowSection();
         }
@@ -178,8 +194,19 @@ namespace DailyPrayerTime.Native.Views
         private void ShowSection()
         {
             bool quran = SectionQuran.IsChecked == true;
-            HadithPanel.Visibility = quran ? Visibility.Collapsed : Visibility.Visible;
-            if (quran)
+            bool ask = SectionAsk.IsChecked == true;
+            AskPanel.Visibility = ask ? Visibility.Visible : Visibility.Collapsed;
+            HadithPanel.Visibility = quran || ask ? Visibility.Collapsed : Visibility.Visible;
+            if (ask)
+            {
+                StopAudio();
+                QuranIndexPanel.Visibility = Visibility.Collapsed;
+                QuranReaderPanel.Visibility = Visibility.Collapsed;
+                ShowEmpty(false);
+                UpdateAskIntro();
+                SetAttribution($"{L("Lib_HadithSourceLabel", "Hadith, translation and explanation")}: ", "HadeethEnc.com", ContentService.HadithSourceUrl);
+            }
+            else if (quran)
             {
                 ShowQuranView(_inReader);
             }
@@ -254,20 +281,25 @@ namespace DailyPrayerTime.Native.Views
         private static bool WantsSemantic(string query) =>
             SemanticSearchService.IsEnabled && query.Length >= 3 && !query.All(char.IsDigit);
 
-        /// <summary>Adds verses that match the search by meaning below the surah matches.</summary>
-        private async void RunQuranSemantic()
+        private sealed record QuranCorpus(string Key, List<(int Sura, int Ayah)> Refs, Func<int, string> Text, string SourceTitle);
+
+        /// <summary>All verses in the selected translation (Arabic when "Arabic only").</summary>
+        /// <param name="forLang">When set, use that language's default translation (Arabic text for "ar")
+        /// instead of the reader's selection.</param>
+        private QuranCorpus? GetQuranCorpus(string? forLang = null)
         {
-            string query = SuraSearchBox.Text.Trim();
-            if (!WantsSemantic(query)) return;
-            int version = _aiVersion;
-
             var arabic = ContentService.GetQuranArabic();
-            if (arabic == null) return;
-            string trKey = TranslationCombo.SelectedItem is ComboBoxItem ti ? (string)ti.Tag : "";
+            if (arabic == null) return null;
+            string trKey;
+            if (forLang == "ar") trKey = "";
+            else if (forLang != null) trKey = ContentService.DefaultTranslationKey(forLang) ?? "";
+            else
+            {
+                trKey = TranslationCombo.SelectedItem is ComboBoxItem ti ? (string)ti.Tag : "";
+                if (string.IsNullOrEmpty(trKey)) trKey = ContentService.DefaultTranslationKey(_lang) ?? "";
+            }
             var translation = string.IsNullOrEmpty(trKey) ? null : ContentService.GetQuranTranslation(trKey);
-            string key = translation != null ? $"quran-{trKey}-{translation.Version}" : "quran-ar";
-
-            var refs = new List<(int Sura, int Ayah)>();
+            var refs = new List<(int, int)>();
             for (int s = 0; s < arabic.Suras.Count; s++)
                 for (int a = 0; a < arabic.Suras[s].Count; a++) refs.Add((s + 1, a + 1));
             string Text(int i)
@@ -276,6 +308,26 @@ namespace DailyPrayerTime.Native.Views
                 string? t = translation?.Suras.ElementAtOrDefault(s - 1)?.ElementAtOrDefault(a - 1)?.ElementAtOrDefault(0);
                 return string.IsNullOrWhiteSpace(t) ? arabic.Suras[s - 1][a - 1] : t;
             }
+            string key = translation != null ? $"quran-{trKey}-{translation.Version}" : "quran-ar";
+            string title = translation != null ? $"{translation.Title} (v{translation.Version}) — QuranEnc.com" : "QuranEnc.com";
+            return new QuranCorpus(key, refs, Text, title);
+        }
+
+        private static string HadithIndexKey(HadithCollection src) =>
+            $"hadith-{src.Language}-{src.Scope}-{src.Fetched}-{src.Hadeeths.Count}";
+
+        /// <summary>Adds verses that match the search by meaning below the surah matches.</summary>
+        private async void RunQuranSemantic()
+        {
+            string query = SuraSearchBox.Text.Trim();
+            if (!WantsSemantic(query)) return;
+            int version = _aiVersion;
+
+            var corpus = GetQuranCorpus();
+            if (corpus == null) return;
+            string key = corpus.Key;
+            var refs = corpus.Refs;
+            var Text = corpus.Text;
 
             var progress = new Progress<double>(p =>
             {
@@ -713,6 +765,160 @@ namespace DailyPrayerTime.Native.Views
             }
         }
 
+        // ---------- Ask ----------
+        // Answers are only texts already in the Library, shown verbatim with their reference.
+        // Nothing is generated; ruling (fatwa) questions are declined.
+
+        private const float AskMinScore = 0.845f;
+
+        /// <summary>Language of the question by its script; Latin keeps a Latin UI language (en/id), else English.</summary>
+        private string QuestionLanguage(string q)
+        {
+            foreach (char c in q)
+            {
+                if (c >= 'ঀ' && c <= '৿') return "bn";
+                if (c >= '؀' && c <= 'ۿ') return "ar";
+                if (c >= 'ऀ' && c <= 'ॿ') return "hi";
+                if (c >= 'ഀ' && c <= 'ൿ') return "ml";
+                if (c >= '஀' && c <= '௿') return "ta";
+                if (c >= 'ఀ' && c <= '౿') return "te";
+            }
+            return _lang is "en" or "id" ? _lang : "en";
+        }
+
+        private static int WordCount(string text) =>
+            text.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries).Length;
+
+        private void UpdateAskIntro()
+        {
+            AskStatus.SetResourceReference(TextBlock.TextProperty,
+                SemanticSearchService.IsEnabled ? "Ask_Intro" : "Ask_NeedsAi");
+        }
+
+        private void AskBox_TextChanged(object sender, TextChangedEventArgs e) =>
+            AskPlaceholder.Visibility = AskBox.Text.Length == 0 ? Visibility.Visible : Visibility.Collapsed;
+
+        private void AskBox_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key == Key.Enter) { e.Handled = true; RunAsk(); }
+        }
+
+        private void Ask_Click(object sender, RoutedEventArgs e) => RunAsk();
+
+        private async void RunAsk()
+        {
+            string question = AskBox.Text.Trim();
+            if (question.Length < 3) return;
+            int version = ++_aiVersion;
+            AskResults.ItemsSource = null;
+
+            if (!SemanticSearchService.IsEnabled) { UpdateAskIntro(); return; }
+            if (FatwaGuard.IsRulingQuestion(question))
+            {
+                AskStatus.SetResourceReference(TextBlock.TextProperty, "Ask_FatwaRefusal");
+                return;
+            }
+
+            // Search the texts in the language the question is written in: the small model matches
+            // poorly across languages (a Bangla question against English verses).
+            string askLang = QuestionLanguage(question);
+            var hadiths = ContentService.GetHadithLibrary(askLang);
+            var corpus = GetQuranCorpus(askLang == _lang ? null : askLang);
+            void Preparing(double p)
+            {
+                if (version != _aiVersion) return;
+                AskStatus.Text = string.Format(L("Lib_AiPreparingFmt", "Preparing search by meaning… {0}%"), Digits((int)(p * 100)));
+            }
+            AskStatus.Text = L("Ask_Searching", "Searching the Library…");
+
+            try
+            {
+                var results = new List<AskResultItem>();
+                if (corpus != null)
+                {
+                    var index = await SemanticSearchService.GetIndexAsync(corpus.Key,
+                        () => corpus.Refs.Select((_, i) => corpus.Text(i)).ToList(), new Progress<double>(Preparing));
+                    if (version != _aiVersion) return;
+                    var hits = await System.Threading.Tasks.Task.Run(() =>
+                        Rerank(SemanticSearchService.Search(index, question, 30), question, corpus.Text)
+                            // Very short verses ("The Most Merciful") sit close to almost any query; they are not answers.
+                            .Where(h => h.Score >= AskMinScore && WordCount(corpus.Text(h.Index)) >= 6).Take(3).ToList());
+                    var arabic = ContentService.GetQuranArabic();
+                    foreach (var h in hits)
+                    {
+                        var (s, a) = corpus.Refs[h.Index];
+                        string arText = arabic?.Suras.ElementAtOrDefault(s - 1)?.ElementAtOrDefault(a - 1) ?? "";
+                        string text = corpus.Text(h.Index);
+                        results.Add(new AskResultItem
+                        {
+                            Kind = L("Ask_KindQuran", "Quran"),
+                            Arabic = arText,
+                            Text = text == arText ? "" : text,
+                            Reference = $"{ContentService.SuraName(s, _lang)} {Digits(s)}:{Digits(a)}",
+                            Source = corpus.SourceTitle,
+                            Sura = s,
+                            Ayah = a,
+                        });
+                    }
+                }
+
+                if (hadiths != null)
+                {
+                    var all = hadiths.Hadeeths;
+                    var index = await SemanticSearchService.GetIndexAsync(HadithIndexKey(hadiths),
+                        () => all.Select(h => $"{h.Title} {h.Hadeeth}").ToList(), new Progress<double>(Preparing));
+                    if (version != _aiVersion) return;
+                    var hits = await System.Threading.Tasks.Task.Run(() =>
+                        Rerank(SemanticSearchService.Search(index, question, 15), question, i => $"{all[i].Title} {all[i].Hadeeth}")
+                            .Where(h => h.Score >= AskMinScore).Take(3).ToList());
+                    foreach (var h in hits)
+                    {
+                        var item = all[h.Index];
+                        string grade = string.IsNullOrWhiteSpace(item.Grade) ? "" : $" · {item.Grade}";
+                        results.Add(new AskResultItem
+                        {
+                            Kind = L("Ask_KindHadith", "Hadith"),
+                            Arabic = item.HadeethAr == item.Hadeeth ? "" : item.HadeethAr,
+                            Text = item.Hadeeth,
+                            Reference = $"{item.Attribution}{grade}",
+                            Source = $"HadeethEnc.com · #{item.Id}",
+                            HadithId = item.Id,
+                        });
+                    }
+                }
+
+                if (version != _aiVersion) return;
+                // Every item carries its reference; with nothing above the score floor, show nothing.
+                AskResults.ItemsSource = results;
+                AskStatus.SetResourceReference(TextBlock.TextProperty, results.Count > 0 ? "Ask_ResultsNote" : "Ask_NoAnswer");
+                ScrollListToTop(AskResults);
+            }
+            catch (Exception ex)
+            {
+                AppLogger.Log($"Ask failed: {ex.Message}");
+                if (version == _aiVersion) AskStatus.SetResourceReference(TextBlock.TextProperty, "Ask_Error");
+            }
+        }
+
+        private void AskOpen_Click(object sender, RoutedEventArgs e)
+        {
+            if (sender is not FrameworkElement fe || fe.Tag is not AskResultItem item) return;
+            if (item.Sura > 0)
+            {
+                _loading = true;
+                SectionQuran.IsChecked = true;
+                _loading = false;
+                SettingsManager.Current.LibraryLastSection = "quran";
+                AskPanel.Visibility = Visibility.Collapsed;
+                HadithPanel.Visibility = Visibility.Collapsed;
+                OpenSura(item.Sura, item.Ayah);
+            }
+            else if (item.HadithId != "")
+            {
+                OpenHadith(item.HadithId);
+            }
+        }
+
         // ---------- Text size ----------
 
         private void TextSmaller_Click(object sender, RoutedEventArgs e) => ChangeTextSize(-1);
@@ -911,7 +1117,7 @@ namespace DailyPrayerTime.Native.Views
             var src = _hadithSource;
             if (src == null) return;
             var all = src.Hadeeths;
-            string key = $"hadith-{src.Language}-{src.Scope}-{src.Fetched}-{all.Count}";
+            string key = HadithIndexKey(src);
             string keywordCount = string.Format(L("Lib_ResultCount", "{0} hadith"), Digits(keywordHits.Count));
 
             var progress = new Progress<double>(p =>

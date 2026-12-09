@@ -38,7 +38,8 @@
         { "term": "Quran", "text": "Search surahs by name or number and read with a translation in your language. Continue reading opens the last verse you read. You can change the text size, copy a verse with its reference and show footnotes. Press play to hear the recitation verse by verse from EveryAyah.com, choose a reciter, or download a surah to listen offline." },
         { "term": "Hadith and adhkar", "text": "Browse by topic or search. Each card shows the hadith, its grade and source, and can be expanded for the full text and explanation." },
         { "term": "Sources", "text": "Translations come from QuranEnc.com and HadeethEnc.com and work offline." },
-        { "term": "Search by meaning (optional AI)", "text": "Off by default. Turn it on in Settings › Support & Contact to find hadith and verses by meaning as well as by exact words. It downloads a small model once and runs only on this computer. Results can be imprecise; always read the text itself." }
+        { "term": "Search by meaning (optional AI)", "text": "Off by default. Turn it on in Settings › Support & Contact to find hadith and verses by meaning as well as by exact words. It downloads a small model once and runs only on this computer. Results can be imprecise; always read the text itself." },
+        { "term": "Ask (optional AI)", "text": "Write a question in the Ask section and the app shows the closest Quran verses and hadith from the Library, word for word and with their reference. It never writes an answer of its own, shows nothing without a reference, and declines questions asking for a ruling (halal, haram, permissible…): ask a qualified scholar for those. Needs search by meaning to be on." }
       ]
     },
     {

@@ -307,12 +307,67 @@
 
         <!-- Section switch -->
         <Border Grid.Row="0" Background="{DynamicResource ThemeCardBgBrush}" CornerRadius="10" Padding="3" Margin="0,0,6,12">
-            <UniformGrid Columns="3">
+            <UniformGrid Columns="4">
                 <RadioButton x:Name="SectionQuran" GroupName="LibSection" Style="{StaticResource SegmentStyle}" Content="{DynamicResource Lib_Quran}" IsChecked="True" Checked="Section_Checked"/>
                 <RadioButton x:Name="SectionHadith" GroupName="LibSection" Style="{StaticResource SegmentStyle}" Content="{DynamicResource Lib_Hadith}" Checked="Section_Checked"/>
                 <RadioButton x:Name="SectionAdhkar" GroupName="LibSection" Style="{StaticResource SegmentStyle}" Content="{DynamicResource Lib_Adhkar}" Checked="Section_Checked"/>
+                <RadioButton x:Name="SectionAsk" GroupName="LibSection" Style="{StaticResource SegmentStyle}" Content="{DynamicResource Lib_Ask}" Checked="Section_Checked"/>
             </UniformGrid>
         </Border>
+
+        <!-- ============ ASK: answers are stored texts with references, never generated ============ -->
+        <Grid x:Name="AskPanel" Grid.Row="1" Visibility="Collapsed">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <Border Style="{StaticResource FieldBorder}" Margin="0,0,6,8">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBox x:Name="AskBox" Style="{StaticResource FieldText}" Margin="10,0,0,0" KeyDown="AskBox_KeyDown" TextChanged="AskBox_TextChanged"
+                             AutomationProperties.Name="{DynamicResource Ask_Placeholder}"/>
+                    <TextBlock x:Name="AskPlaceholder" Text="{DynamicResource Ask_Placeholder}" FontSize="12" Margin="12,0,0,0" VerticalAlignment="Center"
+                               Foreground="{DynamicResource ThemeTextMutedBrush}" IsHitTestVisible="False" TextTrimming="CharacterEllipsis"/>
+                    <Button Grid.Column="1" Style="{StaticResource GhostButton}" Click="Ask_Click" Padding="10,5" Margin="4,0"
+                            ToolTip="{DynamicResource Ask_Button}" AutomationProperties.Name="{DynamicResource Ask_Button}">
+                        <TextBlock Text="{DynamicResource Ask_Button}" FontSize="12" FontWeight="SemiBold"/>
+                    </Button>
+                </Grid>
+            </Border>
+
+            <TextBlock x:Name="AskStatus" Grid.Row="1" FontSize="11" Margin="2,0,6,10" TextWrapping="Wrap"
+                       Foreground="{DynamicResource ThemeTextMutedBrush}" Text="{DynamicResource Ask_Intro}"/>
+
+            <ItemsControl x:Name="AskResults" Grid.Row="2" Template="{StaticResource ListShell}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Background="{DynamicResource ThemeCardBgBrush}" BorderBrush="{DynamicResource ThemeCardBorderBrush}" BorderThickness="1"
+                                CornerRadius="10" Padding="14,12" Margin="0,0,0,10">
+                            <StackPanel>
+                                <TextBlock Text="{Binding Kind}" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource ThemeAccentBrush}"/>
+                                <TextBox Text="{Binding Arabic, Mode=OneWay}" Style="{StaticResource ReadText}" FontFamily="{StaticResource QuranFont}" FontSize="20"
+                                         FlowDirection="RightToLeft" TextAlignment="Left" Margin="0,6,0,0"
+                                         Visibility="{Binding HasArabic, Converter={StaticResource BoolToVis}}"/>
+                                <TextBox Text="{Binding Text, Mode=OneWay}" Style="{StaticResource ReadText}" FontSize="13" Margin="0,6,0,0"/>
+                                <TextBlock Text="{Binding Reference}" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource ThemeTextBrush}" Margin="0,8,0,0" TextWrapping="Wrap"/>
+                                <TextBlock Text="{Binding Source}" FontSize="10" Foreground="{DynamicResource ThemeTextMutedBrush}" Margin="0,2,0,0" TextWrapping="Wrap"/>
+                                <Button Style="{StaticResource GhostButton}" Click="AskOpen_Click" Tag="{Binding}" HorizontalAlignment="Right" Padding="8,4" Margin="0,4,0,0">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="{DynamicResource Ask_Open}" FontSize="11" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                                        <Path Style="{StaticResource Icon}" Data="{StaticResource IcoNext}" Width="10" Height="10"/>
+                                    </StackPanel>
+                                </Button>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </Grid>
 
         <!-- ============ QURAN: surah index ============ -->
         <Grid x:Name="QuranIndexPanel" Grid.Row="1">

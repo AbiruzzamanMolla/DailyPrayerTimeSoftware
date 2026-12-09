@@ -840,5 +840,18 @@
   "Lib_AiRelatedFmt": "{0} terkait makna (AI di perangkat, bisa kurang tepat)",
   "Lib_AiVersesFmt": "{0} ayat terkait makna (AI di perangkat, bisa kurang tepat)",
   "Lib_AiNoResults": "Tidak ada ayat yang ditemukan berdasarkan makna.",
-  "Lib_SearchSurahOrMeaning": "Cari surah, atau topik berdasarkan makna"
+  "Lib_SearchSurahOrMeaning": "Cari surah, atau topik berdasarkan makna",
+  "Lib_Ask": "Tanya",
+  "Ask_Placeholder": "Tulis pertanyaan, mis. keutamaan sabar",
+  "Ask_Button": "Tanya",
+  "Ask_Intro": "Jawaban berupa teks dari Pustaka, ditampilkan persis seperti diterbitkan beserta rujukannya. Aplikasi tidak menulis jawaban dan tidak memberi fatwa.",
+  "Ask_NeedsAi": "Fitur tanya memerlukan pencarian makna. Aktifkan di Pengaturan › Dukungan & Kontak (di perangkat, opsional).",
+  "Ask_FatwaRefusal": "Ini tampaknya pertanyaan tentang hukum syar'i (fatwa: halal, haram, boleh…). Aplikasi tidak memberi fatwa; silakan tanyakan kepada ulama yang kompeten. Anda tetap bisa membaca hadis terkait di Pustaka.",
+  "Ask_NoAnswer": "Tidak ada ayat atau hadis berujukan yang cukup cocok dengan pertanyaan ini, jadi tidak ada yang ditampilkan.",
+  "Ask_ResultsNote": "Teks terdekat di Pustaka, tanpa perubahan, beserta rujukannya. Pencocokan dilakukan model AI kecil di perangkat dan bisa kurang tepat: bacalah setiap teks dan sumbernya.",
+  "Ask_Searching": "Mencari di Pustaka…",
+  "Ask_Error": "Terjadi kesalahan saat mencari. Silakan coba lagi.",
+  "Ask_KindQuran": "Al-Qur'an",
+  "Ask_KindHadith": "Hadis",
+  "Ask_Open": "Buka di Pustaka"
 }
