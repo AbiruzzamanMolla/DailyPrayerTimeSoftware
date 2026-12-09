@@ -17,7 +17,8 @@ namespace DailyPrayerTime.Native.Services
             double dLon = lon1 - lon2;
 
             double y = Math.Sin(dLon);
-            double x = Math.Cos(lat1) * Math.Tan(lat2) - Math.Sin(lat1) * Math.Cos(dLon);
+            // Great-circle initial bearing from the user (lat2) towards the Kaaba (lat1).
+            double x = Math.Cos(lat2) * Math.Tan(lat1) - Math.Sin(lat2) * Math.Cos(dLon);
 
             double bearing = Math.Atan2(y, x);
             bearing = RadToDeg(bearing);

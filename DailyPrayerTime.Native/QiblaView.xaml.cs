@@ -31,7 +31,6 @@ namespace DailyPrayerTime.Native
                 string dir = GetCompassDirection(bearing);
 
                 ArrowRotation.Angle = bearing;
-                ShaftRotation.Angle = bearing;
 
                 BearingText.Text = $"{bearing:F1}°";
                 DirectionText.Text = string.Format(LocalizationManager.Instance.GetString("Qibla_Bearing"), dir);
