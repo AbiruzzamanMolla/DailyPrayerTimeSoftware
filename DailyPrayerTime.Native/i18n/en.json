@@ -799,5 +799,22 @@
   "RDua_9": "Our Lord, grant us spouses and offspring who will be the comfort of our eyes, and make us leaders of the righteous.",
   "RDua_10": "O Allah, do not hold me accountable for what the foolish among me have done.",
   "S_LogsTitle": "Diagnostic logs",
-  "S_LogsDesc": "If something goes wrong, choose a log, then copy it and send it to the developer."
+  "S_LogsDesc": "If something goes wrong, choose a log, then copy it and send it to the developer.",
+  "Lib_Play": "Play recitation",
+  "Lib_Pause": "Pause",
+  "Lib_Stop": "Stop",
+  "Lib_Reciter": "Reciter",
+  "Lib_PlayFromHere": "Play from this verse",
+  "Lib_Basmala": "Basmala",
+  "Lib_VerseFmt": "Verse {0}",
+  "Lib_AudioError": "Could not play the recitation. Check your internet connection.",
+  "Lib_DownloadSurah": "Download this surah for offline listening",
+  "Lib_RemoveDownload": "Remove downloaded audio",
+  "Lib_RemoveDownloadConfirm": "Remove the downloaded audio of this surah? You can still stream it.",
+  "Lib_DownloadRemoved": "Downloaded audio removed.",
+  "Lib_CancelDownload": "Cancel download",
+  "Lib_DownloadingFmt": "Downloading {0} of {1}",
+  "Lib_Downloaded": "Saved for offline listening.",
+  "Lib_DownloadCancelled": "Download cancelled.",
+  "Lib_DownloadFailed": "Download failed. Check your internet connection."
 }

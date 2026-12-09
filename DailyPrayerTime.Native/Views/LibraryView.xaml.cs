@@ -44,6 +44,9 @@ namespace DailyPrayerTime.Native.Views
 
         private bool _showFootnotes;
         public bool ShowFootnotes { get => _showFootnotes; set => Set(ref _showFootnotes, value); }
+
+        private bool _isPlaying;
+        public bool IsPlaying { get => _isPlaying; set => Set(ref _isPlaying, value); }
     }
 
     public class HadithCardItem : NotifyBase
@@ -87,6 +90,14 @@ namespace DailyPrayerTime.Native.Views
         private readonly DispatcherTimer _searchDebounce;
         private readonly DispatcherTimer _positionSave;
 
+        // Recitation playback
+        private readonly System.Windows.Media.MediaPlayer _player = new();
+        private int _playSura;          // 0 = nothing loaded
+        private int _playAyah;
+        private bool _playBasmala;      // playing the basmala before verse 1
+        private bool _paused;
+        private System.Threading.CancellationTokenSource? _downloadCts;
+
         public LibraryView()
         {
             InitializeComponent();
@@ -95,6 +106,12 @@ namespace DailyPrayerTime.Native.Views
             _positionSave = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1.5) };
             _positionSave.Tick += (_, _) => { _positionSave.Stop(); SettingsManager.Save(); };
             ApplyTextSizes();
+            _player.MediaEnded += (_, _) => OnRecitationEnded();
+            _player.MediaFailed += (_, _) =>
+            {
+                StopAudio();
+                ShowAudioStatus(L("Lib_AudioError", "Could not play the recitation. Check your internet connection."));
+            };
         }
 
         public void LoadData()
@@ -105,6 +122,7 @@ namespace DailyPrayerTime.Native.Views
                 _lang = LocalizationManager.Instance.CurrentLanguage;
                 BuildSuraList();
                 PopulateTranslationCombo();
+                PopulateReciterCombo();
 
                 string section = SettingsManager.Current.LibraryLastSection;
                 if (section == "hadith") SectionHadith.IsChecked = true;
@@ -220,7 +238,11 @@ namespace DailyPrayerTime.Native.Views
             OpenSura(Math.Clamp(s.QuranLastSura, 1, 114), Math.Max(1, s.QuranLastAyah));
         }
 
-        private void BackToIndex_Click(object sender, RoutedEventArgs e) => ShowQuranView(reader: false);
+        private void BackToIndex_Click(object sender, RoutedEventArgs e)
+        {
+            StopAudio();
+            ShowQuranView(reader: false);
+        }
 
         private void ShowQuranView(bool reader)
         {
@@ -327,6 +349,11 @@ namespace DailyPrayerTime.Native.Views
             PrevSuraBtn.IsEnabled = sura > 1;
             NextSuraBtn.IsEnabled = sura < 114;
 
+            // Keep playing across a translation change; a different surah stops the recitation.
+            if (_playSura != 0 && _playSura != sura) StopAudio();
+            else if (_playSura == sura && !_playBasmala && _playAyah <= items.Count) items[_playAyah - 1].IsPlaying = true;
+            UpdateDownloadButton();
+
             int target = Math.Clamp(scrollToAyah, 1, ayat.Count) - 1;
             Dispatcher.BeginInvoke(DispatcherPriority.Loaded, () =>
             {
@@ -373,6 +400,199 @@ namespace DailyPrayerTime.Native.Views
             string text = string.Join(Environment.NewLine + Environment.NewLine,
                 new[] { a.Arabic, a.Translation, $"[{reference}] {source}" }.Where(s => !string.IsNullOrWhiteSpace(s)));
             CopyToClipboard(text, fe);
+        }
+
+        // ---------- Recitation ----------
+
+        private string ReciterId => QuranAudioService.Get(SettingsManager.Current.QuranReciter).Id;
+
+        private List<AyahItem>? CurrentAyat => AyahList.ItemsSource as List<AyahItem>;
+
+        private void PopulateReciterCombo()
+        {
+            var items = QuranAudioService.Reciters
+                .Select(r => new ComboBoxItem { Content = _lang == "ar" ? r.ArabicName : r.Name, Tag = r.Id, ToolTip = $"{r.Name} — EveryAyah.com" })
+                .ToList();
+            ReciterCombo.ItemsSource = items;
+            ReciterCombo.SelectedItem = items.FirstOrDefault(i => (string)i.Tag == ReciterId) ?? items[0];
+        }
+
+        private void ReciterCombo_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (_loading || ReciterCombo.SelectedItem is not ComboBoxItem item) return;
+            if ((string)item.Tag == SettingsManager.Current.QuranReciter) return;
+            SettingsManager.Current.QuranReciter = (string)item.Tag;
+            SettingsManager.Save();
+            UpdateDownloadButton();
+            if (_playSura != 0 && !_paused) PlayCurrent(); // same verse, new voice
+        }
+
+        private void PlayPause_Click(object sender, RoutedEventArgs e)
+        {
+            if (_playSura == 0) { StartRecitation(CurrentTopAyah()); return; }
+            if (_paused) { _player.Play(); _paused = false; }
+            else { _player.Pause(); _paused = true; }
+            UpdatePlayerButtons();
+        }
+
+        private void StopAudio_Click(object sender, RoutedEventArgs e) => StopAudio();
+
+        private void PlayAyah_Click(object sender, RoutedEventArgs e)
+        {
+            if (sender is FrameworkElement fe && fe.Tag is AyahItem a) StartRecitation(a.Number);
+        }
+
+        private void StartRecitation(int ayah)
+        {
+            var ayat = CurrentAyat;
+            if (ayat == null || ayat.Count == 0) return;
+            _playSura = _readerSura;
+            _playAyah = Math.Clamp(ayah, 1, ayat.Count);
+            // Al-Fatihah has the basmala as verse 1; At-Tawbah has none.
+            _playBasmala = _playAyah == 1 && _playSura != 1 && _playSura != 9;
+            PlayCurrent();
+        }
+
+        private void PlayCurrent()
+        {
+            var ayat = CurrentAyat;
+            if (ayat == null || _playSura == 0) return;
+            foreach (var a in ayat) a.IsPlaying = false;
+
+            var uri = _playBasmala
+                ? QuranAudioService.GetSource(ReciterId, 1, 1)
+                : QuranAudioService.GetSource(ReciterId, _playSura, _playAyah);
+            _player.Open(uri);
+            _player.Play();
+            _paused = false;
+
+            if (!_playBasmala)
+            {
+                ayat[_playAyah - 1].IsPlaying = true;
+                BringAyahIntoView(_playAyah);
+            }
+            var reciter = QuranAudioService.Get(ReciterId);
+            string verse = _playBasmala
+                ? L("Lib_Basmala", "Basmala")
+                : string.Format(L("Lib_VerseFmt", "Verse {0}"), Digits(_playAyah));
+            ShowAudioStatus($"{(_lang == "ar" ? reciter.ArabicName : reciter.Name)} · {verse} · EveryAyah.com");
+            UpdatePlayerButtons();
+        }
+
+        private void OnRecitationEnded()
+        {
+            var ayat = CurrentAyat;
+            if (ayat == null || _playSura == 0) return;
+            if (_playBasmala) _playBasmala = false;
+            else if (_playAyah < ayat.Count) _playAyah++;
+            else { StopAudio(); return; }
+            PlayCurrent();
+        }
+
+        private void StopAudio()
+        {
+            bool wasPlaying = _playSura != 0;
+            _player.Stop();
+            _player.Close();
+            _playSura = 0;
+            _playBasmala = false;
+            _paused = false;
+            if (CurrentAyat is { } ayat) foreach (var a in ayat) a.IsPlaying = false;
+            if (wasPlaying && _downloadCts == null) AudioStatus.Visibility = Visibility.Collapsed;
+            UpdatePlayerButtons();
+        }
+
+        private void BringAyahIntoView(int ayah)
+        {
+            var sv = GetScroll(AyahList);
+            if (sv == null) return;
+            int index = ayah - 1;
+            // Item-based scrolling: offsets are item indexes.
+            if (index < sv.VerticalOffset || index >= sv.VerticalOffset + Math.Max(1, sv.ViewportHeight - 1))
+                sv.ScrollToVerticalOffset(index);
+        }
+
+        private void UpdatePlayerButtons()
+        {
+            bool playing = _playSura != 0 && !_paused;
+            PlayPauseIcon.Data = (System.Windows.Media.Geometry)FindResource(playing ? "IcoPause" : "IcoPlay");
+            string tip = playing ? L("Lib_Pause", "Pause") : L("Lib_Play", "Play");
+            PlayPauseBtn.ToolTip = tip;
+            System.Windows.Automation.AutomationProperties.SetName(PlayPauseBtn, tip);
+            StopBtn.IsEnabled = _playSura != 0;
+        }
+
+        private void ShowAudioStatus(string text)
+        {
+            AudioStatus.Text = text;
+            AudioStatus.Visibility = Visibility.Visible;
+        }
+
+        private void UpdateDownloadButton()
+        {
+            if (_downloadCts != null) return; // keeps the cancel state while downloading
+            int count = CurrentAyat?.Count ?? 0;
+            bool downloaded = count > 0 && QuranAudioService.IsSuraDownloaded(ReciterId, _readerSura, count);
+            DownloadIcon.Data = (System.Windows.Media.Geometry)FindResource(downloaded ? "IcoTrash" : "IcoDownload");
+            string tip = downloaded
+                ? L("Lib_RemoveDownload", "Remove downloaded audio")
+                : L("Lib_DownloadSurah", "Download this surah for offline listening");
+            DownloadBtn.ToolTip = tip;
+            System.Windows.Automation.AutomationProperties.SetName(DownloadBtn, tip);
+        }
+
+        private async void DownloadSura_Click(object sender, RoutedEventArgs e)
+        {
+            if (_downloadCts != null) { _downloadCts.Cancel(); return; }
+
+            int count = CurrentAyat?.Count ?? 0;
+            if (count == 0) return;
+            int sura = _readerSura;
+            string reciter = ReciterId;
+
+            if (QuranAudioService.IsSuraDownloaded(reciter, sura, count))
+            {
+                var owner = Window.GetWindow(this);
+                var answer = owner != null
+                    ? System.Windows.MessageBox.Show(owner,
+                        L("Lib_RemoveDownloadConfirm", "Remove the downloaded audio of this surah? You can still stream it."),
+                        ContentService.SuraName(sura, _lang), MessageBoxButton.YesNo, MessageBoxImage.Question)
+                    : MessageBoxResult.No;
+                if (answer != MessageBoxResult.Yes) return;
+                if (_playSura == sura) StopAudio();
+                try { QuranAudioService.DeleteSura(reciter, sura); }
+                catch (Exception ex) { AppLogger.Log($"Quran audio delete failed: {ex.Message}"); }
+                ShowAudioStatus(L("Lib_DownloadRemoved", "Downloaded audio removed."));
+                UpdateDownloadButton();
+                return;
+            }
+
+            _downloadCts = new System.Threading.CancellationTokenSource();
+            DownloadIcon.Data = (System.Windows.Media.Geometry)FindResource("IcoClose");
+            DownloadBtn.ToolTip = L("Lib_CancelDownload", "Cancel download");
+            string fmt = L("Lib_DownloadingFmt", "Downloading {0} of {1}");
+            ShowAudioStatus(string.Format(fmt, Digits(0), Digits(count)));
+            var progress = new Progress<int>(n => ShowAudioStatus(string.Format(fmt, Digits(n), Digits(count))));
+            try
+            {
+                await QuranAudioService.DownloadSuraAsync(reciter, sura, count, progress, _downloadCts.Token);
+                ShowAudioStatus(L("Lib_Downloaded", "Saved for offline listening."));
+            }
+            catch (OperationCanceledException)
+            {
+                ShowAudioStatus(L("Lib_DownloadCancelled", "Download cancelled."));
+            }
+            catch (Exception ex)
+            {
+                AppLogger.Log($"Quran audio download failed: {ex.Message}");
+                ShowAudioStatus(L("Lib_DownloadFailed", "Download failed. Check your internet connection."));
+            }
+            finally
+            {
+                _downloadCts.Dispose();
+                _downloadCts = null;
+                UpdateDownloadButton();
+            }
         }
 
         // ---------- Text size ----------

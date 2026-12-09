@@ -21,6 +21,11 @@
         <Geometry x:Key="IcoCopy">M9 9h10v10H9z M5 15V5h10</Geometry>
         <Geometry x:Key="IcoOpen">M14 4h6v6 M20 4l-9 9 M18 14v5H5V6h5</Geometry>
         <Geometry x:Key="IcoClose">M7 7 L17 17 M17 7 L7 17</Geometry>
+        <Geometry x:Key="IcoPlay">M8 5 L19 12 L8 19 Z</Geometry>
+        <Geometry x:Key="IcoPause">M8 5 V19 M16 5 V19</Geometry>
+        <Geometry x:Key="IcoStop">M7 7 H17 V17 H7 Z</Geometry>
+        <Geometry x:Key="IcoDownload">M12 4 V15 M7 10 L12 15 L17 10 M5 20 H19</Geometry>
+        <Geometry x:Key="IcoTrash">M5 7 H19 M10 7 V4 H14 V7 M7 7 L8 20 H16 L17 7</Geometry>
         <Geometry x:Key="IcoNote">M6 4h9l4 4v12H6z M9 12h7 M9 16h5</Geometry>
 
         <!-- Slim scrollbar -->
@@ -394,6 +399,7 @@
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
                 <RowDefinition Height="*"/>
             </Grid.RowDefinitions>
 
@@ -445,7 +451,41 @@
                 </Button>
             </Grid>
 
-            <ItemsControl x:Name="AyahList" Grid.Row="2" Template="{StaticResource ListShell}" ItemsPanel="{StaticResource VirtualPanel}"
+            <!-- Recitation: streamed from EveryAyah.com, optional per-surah download -->
+            <Border Grid.Row="2" Margin="0,0,6,8" Padding="6,4" CornerRadius="8" Background="{DynamicResource ThemeCardBgBrush}"
+                    BorderBrush="{DynamicResource ThemeCardBorderBrush}" BorderThickness="1">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <Button x:Name="PlayPauseBtn" Style="{StaticResource GhostButton}" Click="PlayPause_Click" Padding="7"
+                            ToolTip="{DynamicResource Lib_Play}" AutomationProperties.Name="{DynamicResource Lib_Play}">
+                        <Path x:Name="PlayPauseIcon" Style="{StaticResource Icon}" Data="{StaticResource IcoPlay}" FlowDirection="LeftToRight"/>
+                    </Button>
+                    <Button x:Name="StopBtn" Grid.Column="1" Style="{StaticResource GhostButton}" Click="StopAudio_Click" Padding="7" IsEnabled="False"
+                            ToolTip="{DynamicResource Lib_Stop}" AutomationProperties.Name="{DynamicResource Lib_Stop}">
+                        <Path Style="{StaticResource Icon}" Data="{StaticResource IcoStop}" Width="12" Height="12"/>
+                    </Button>
+                    <ComboBox x:Name="ReciterCombo" Grid.Column="2" Margin="6,0" FontSize="11" VerticalAlignment="Center"
+                              Foreground="{DynamicResource ThemeTextBrush}" SelectionChanged="ReciterCombo_SelectionChanged"
+                              AutomationProperties.Name="{DynamicResource Lib_Reciter}" ToolTip="{DynamicResource Lib_Reciter}"/>
+                    <Button x:Name="DownloadBtn" Grid.Column="3" Style="{StaticResource GhostButton}" Click="DownloadSura_Click" Padding="7"
+                            ToolTip="{DynamicResource Lib_DownloadSurah}" AutomationProperties.Name="{DynamicResource Lib_DownloadSurah}">
+                        <Path x:Name="DownloadIcon" Style="{StaticResource Icon}" Data="{StaticResource IcoDownload}"/>
+                    </Button>
+                    <TextBlock x:Name="AudioStatus" Grid.Row="1" Grid.ColumnSpan="4" FontSize="10" Margin="6,0,6,3" TextWrapping="Wrap"
+                               Foreground="{DynamicResource ThemeTextMutedBrush}" Visibility="Collapsed"/>
+                </Grid>
+            </Border>
+
+            <ItemsControl x:Name="AyahList" Grid.Row="3" Template="{StaticResource ListShell}" ItemsPanel="{StaticResource VirtualPanel}"
                           VirtualizingStackPanel.IsVirtualizing="True" VirtualizingStackPanel.VirtualizationMode="Recycling" ScrollViewer.CanContentScroll="True">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
@@ -459,10 +499,10 @@
                                         <ColumnDefinition Width="*"/>
                                     </Grid.ColumnDefinitions>
                                     <TextBlock Text="{Binding Number}" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource ThemeSecondaryBrush}" Margin="0,2,10,0" MinWidth="18"/>
-                                    <TextBox Grid.Column="1" Text="{Binding Translation, Mode=OneWay}" Style="{StaticResource ReadText}" FontSize="{DynamicResource LibTextSize}"
+                                    <TextBox Grid.Column="1" Text="{Binding Translation, Mode=OneWay}" Style="{StaticResource ReadText}" FontSize="{DynamicResource LibTextSize}" FlowDirection="LeftToRight"
                                              Visibility="{Binding HasTranslation, Converter={StaticResource BoolToVis}}"/>
                                 </Grid>
-                                <TextBox Text="{Binding Footnotes, Mode=OneWay}" Style="{StaticResource ReadText}" FontSize="11" Foreground="{DynamicResource ThemeTextMutedBrush}" Margin="28,8,0,0"
+                                <TextBox Text="{Binding Footnotes, Mode=OneWay}" Style="{StaticResource ReadText}" FontSize="11" FlowDirection="LeftToRight" Foreground="{DynamicResource ThemeTextMutedBrush}" Margin="28,8,0,0"
                                          Visibility="{Binding ShowFootnotes, Converter={StaticResource BoolToVis}}"/>
                                 <StackPanel x:Name="Actions" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,6,0,0" Opacity="0.55">
                                     <Button Style="{StaticResource GhostButton}" Click="ToggleFootnotes_Click" Tag="{Binding}" Padding="7,4"
@@ -471,6 +511,10 @@
                                             <Path Style="{StaticResource Icon}" Data="{StaticResource IcoNote}" Width="12" Height="12" Margin="0,0,5,0"/>
                                             <TextBlock Text="{DynamicResource Lib_Footnotes}" VerticalAlignment="Center" FontSize="10"/>
                                         </StackPanel>
+                                    </Button>
+                                    <Button Style="{StaticResource GhostButton}" Click="PlayAyah_Click" Tag="{Binding}" Padding="7,4"
+                                            ToolTip="{DynamicResource Lib_PlayFromHere}" AutomationProperties.Name="{DynamicResource Lib_PlayFromHere}">
+                                        <Path Style="{StaticResource Icon}" Data="{StaticResource IcoPlay}" Width="11" Height="11" FlowDirection="LeftToRight"/>
                                     </Button>
                                     <Button Style="{StaticResource GhostButton}" Click="CopyAyah_Click" Tag="{Binding}" Padding="7,4"
                                             ToolTip="{DynamicResource Lib_Copy}" AutomationProperties.Name="{DynamicResource Lib_Copy}">
@@ -483,6 +527,9 @@
                             <Trigger SourceName="Row" Property="IsMouseOver" Value="True">
                                 <Setter TargetName="Actions" Property="Opacity" Value="1"/>
                             </Trigger>
+                            <DataTrigger Binding="{Binding IsPlaying}" Value="True">
+                                <Setter TargetName="Row" Property="Background" Value="{DynamicResource ThemeSecondaryTranslucentBrush}"/>
+                            </DataTrigger>
                         </DataTemplate.Triggers>
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>

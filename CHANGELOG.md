@@ -21,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Right-to-Left Layout for Arabic**: Every window mirrors when the UI language is Arabic and switches back live when the language changes. Clock times use the Arabic AM/PM marks (ص/م); countdowns use a clock form (`7:09:53`) that reads correctly right to left.
 - **Bangla Digits**: With Bangla selected, all numbers in the interface (times, countdowns, counts, dates) are drawn with Bangla digits. Stored data and inputs keep Latin digits.
 - **Arabic Hadith Library**: The full HadeethEnc library in Arabic, so Arabic users get the Hadith tab and Hadith of the Day in Arabic instead of English.
+- **Quran Recitation**: The Quran reader plays verse-by-verse recitation streamed from [EveryAyah.com](https://everyayah.com) with eight reciters (Alafasy, Abdul Basit, Al-Husary, Al-Minshawi, As-Sudais, Ash-Shuraim, Al-Muaiqly, Ad-Dossari). Playback continues verse to verse (with the basmala before verse 1), highlights and follows the current verse, and can start from any verse. Nothing is downloaded unless the user presses download for a surah; downloaded surahs play offline and can be removed again.
 
 ### Changed
 

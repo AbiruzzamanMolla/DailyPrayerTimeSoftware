@@ -1277,6 +1277,9 @@
                                     <TextBlock Margin="0,0,20,6" Foreground="{DynamicResource ThemeTextBrush}" FontSize="11">
                                         <Hyperlink NavigateUri="https://islamhouse.com" RequestNavigate="Hyperlink_RequestNavigate">IslamHouse.com</Hyperlink>
                                     </TextBlock>
+                                    <TextBlock Margin="0,0,20,6" Foreground="{DynamicResource ThemeTextBrush}" FontSize="11">
+                                        <Hyperlink NavigateUri="https://everyayah.com" RequestNavigate="Hyperlink_RequestNavigate">EveryAyah.com</Hyperlink>
+                                    </TextBlock>
                                 </WrapPanel>
                                 <CheckBox x:Name="ShowDailyHadithInput" Content="{DynamicResource Setting_ShowDailyHadith}" Margin="0,6,0,0" Foreground="{DynamicResource ThemeTextBrush}"/>
                             </StackPanel>

@@ -799,5 +799,22 @@
   "RDua_9": "Ya Tuhan kami, anugerahkanlah kepada kami pasangan dan keturunan sebagai penyejuk hati, dan jadikanlah kami pemimpin bagi orang-orang yang bertakwa.",
   "RDua_10": "Ya Allah, janganlah Engkau menghukumku karena perbuatan orang-orang bodoh di antara kami.",
   "S_LogsTitle": "Log diagnostik",
-  "S_LogsDesc": "Jika terjadi masalah, pilih log, salin, lalu kirim ke pengembang."
+  "S_LogsDesc": "Jika terjadi masalah, pilih log, salin, lalu kirim ke pengembang.",
+  "Lib_Play": "Putar murotal",
+  "Lib_Pause": "Jeda",
+  "Lib_Stop": "Berhenti",
+  "Lib_Reciter": "Qari",
+  "Lib_PlayFromHere": "Putar dari ayat ini",
+  "Lib_Basmala": "Basmalah",
+  "Lib_VerseFmt": "Ayat {0}",
+  "Lib_AudioError": "Murotal tidak dapat diputar. Periksa koneksi internet Anda.",
+  "Lib_DownloadSurah": "Unduh surah ini untuk didengar tanpa internet",
+  "Lib_RemoveDownload": "Hapus audio unduhan",
+  "Lib_RemoveDownloadConfirm": "Hapus audio unduhan surah ini? Anda tetap bisa memutarnya secara online.",
+  "Lib_DownloadRemoved": "Audio unduhan dihapus.",
+  "Lib_CancelDownload": "Batalkan unduhan",
+  "Lib_DownloadingFmt": "Mengunduh {0} dari {1}",
+  "Lib_Downloaded": "Tersimpan untuk didengar tanpa internet.",
+  "Lib_DownloadCancelled": "Unduhan dibatalkan.",
+  "Lib_DownloadFailed": "Unduhan gagal. Periksa koneksi internet Anda."
 }
