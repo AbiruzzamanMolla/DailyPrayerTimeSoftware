@@ -430,11 +430,11 @@ namespace DailyPrayerTime.Native
             bool is24h = selectedItem?.Tag?.ToString() == "24h";
             string fmt = is24h ? "HH:mm" : "hh:mm tt";
 
-            FajrRangeHint.Text = string.Format(LocalizationManager.Instance.GetString("Hint_Today"), _today.Fajr.ToString(fmt), _today.Sunrise.ToString(fmt));
-            DhuhrRangeHint.Text = string.Format(LocalizationManager.Instance.GetString("Hint_Today"), _today.Dhuhr.ToString(fmt), _today.Asr.ToString(fmt));
-            AsrRangeHint.Text = string.Format(LocalizationManager.Instance.GetString("Hint_Today"), _today.Asr.ToString(fmt), _today.Maghrib.ToString(fmt));
-            MaghribRangeHint.Text = string.Format(LocalizationManager.Instance.GetString("Hint_Today"), _today.Maghrib.ToString(fmt), _today.Isha.ToString(fmt));
-            IshaRangeHint.Text = string.Format(LocalizationManager.Instance.GetString("Hint_Today"), _today.Isha.ToString(fmt), _tomorrow.Fajr.ToString(fmt));
+            FajrRangeHint.Text = string.Format(LocalizationManager.Instance.GetString("Hint_Today"), _today.Fajr.ToUiTime(fmt), _today.Sunrise.ToUiTime(fmt));
+            DhuhrRangeHint.Text = string.Format(LocalizationManager.Instance.GetString("Hint_Today"), _today.Dhuhr.ToUiTime(fmt), _today.Asr.ToUiTime(fmt));
+            AsrRangeHint.Text = string.Format(LocalizationManager.Instance.GetString("Hint_Today"), _today.Asr.ToUiTime(fmt), _today.Maghrib.ToUiTime(fmt));
+            MaghribRangeHint.Text = string.Format(LocalizationManager.Instance.GetString("Hint_Today"), _today.Maghrib.ToUiTime(fmt), _today.Isha.ToUiTime(fmt));
+            IshaRangeHint.Text = string.Format(LocalizationManager.Instance.GetString("Hint_Today"), _today.Isha.ToUiTime(fmt), _tomorrow.Fajr.ToUiTime(fmt));
 
             FilterCombo(FajrHourInput, FajrMinuteInput, FajrAmPmInput, _today.Fajr, _today.Sunrise, is24h);
             FilterCombo(DhuhrHourInput, DhuhrMinuteInput, DhuhrAmPmInput, _today.Dhuhr, _today.Asr, is24h);
@@ -1176,7 +1176,81 @@ namespace DailyPrayerTime.Native
                 {
                     SettingsTabControl.SelectedIndex = idx;
                 }
+                if (idx == 5) BuildHelp();
             }
+        }
+
+        private string _helpLang = "";
+
+        private sealed class HelpDoc
+        {
+            public string Title { get; set; } = "";
+            public string Intro { get; set; } = "";
+            public List<HelpSection> Sections { get; set; } = new();
+        }
+        private sealed class HelpSection
+        {
+            public string Title { get; set; } = "";
+            public List<HelpItem> Items { get; set; } = new();
+        }
+        private sealed class HelpItem
+        {
+            public string Term { get; set; } = "";
+            public string Text { get; set; } = "";
+        }
+
+        /// <summary>Builds the Help tab from i18n/help/{lang}.json (falls back to English).</summary>
+        private void BuildHelp()
+        {
+            string lang = LocalizationManager.Instance.CurrentLanguage;
+            if (_helpLang == lang && HelpPanel.Children.Count > 0) return;
+
+            string dir = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "i18n", "help");
+            string file = Path.Combine(dir, $"{lang}.json");
+            if (!File.Exists(file)) file = Path.Combine(dir, "en.json");
+            HelpDoc? doc = null;
+            try { doc = Newtonsoft.Json.JsonConvert.DeserializeObject<HelpDoc>(File.ReadAllText(file)); }
+            catch (Exception ex) { AudioLogger.Log($"Help load failed: {ex.Message}"); }
+            if (doc == null) return;
+
+            HelpPanel.Children.Clear();
+            var cardStyle = (Style)FindResource("PremiumCardStyle");
+            TextBlock Para(string text, double size, bool bold = false, double opacity = 0.85) => new TextBlock
+            {
+                Text = text, FontSize = size, TextWrapping = TextWrapping.Wrap, Opacity = opacity,
+                FontWeight = bold ? FontWeights.SemiBold : FontWeights.Normal,
+            };
+
+            var head = new StackPanel();
+            var title = Para(doc.Title, 18, true, 1);
+            title.SetResourceReference(TextBlock.ForegroundProperty, "ThemeSecondaryBrush");
+            head.Children.Add(title);
+            var intro = Para(doc.Intro, 12.5);
+            intro.Margin = new Thickness(0, 6, 0, 0);
+            intro.SetResourceReference(TextBlock.ForegroundProperty, "ThemeTextBrush");
+            head.Children.Add(intro);
+            HelpPanel.Children.Add(new Border { Style = cardStyle, Child = head });
+
+            foreach (var section in doc.Sections)
+            {
+                var panel = new StackPanel();
+                var st = Para(section.Title, 15, true, 1);
+                st.Margin = new Thickness(0, 0, 0, 6);
+                st.SetResourceReference(TextBlock.ForegroundProperty, "ThemeSecondaryBrush");
+                panel.Children.Add(st);
+                foreach (var item in section.Items)
+                {
+                    var tb = new TextBlock { TextWrapping = TextWrapping.Wrap, FontSize = 12, Margin = new Thickness(0, 4, 0, 4), LineHeight = 19 };
+                    tb.SetResourceReference(TextBlock.ForegroundProperty, "ThemeTextBrush");
+                    tb.Inlines.Add(new System.Windows.Documents.Run(item.Term) { FontWeight = FontWeights.SemiBold });
+                    var body = new System.Windows.Documents.Run("  " + item.Text);
+                    body.SetResourceReference(System.Windows.Documents.TextElement.ForegroundProperty, "ThemeTextMutedBrush");
+                    tb.Inlines.Add(body);
+                    panel.Children.Add(tb);
+                }
+                HelpPanel.Children.Add(new Border { Style = cardStyle, Child = panel });
+            }
+            _helpLang = lang;
         }
 
         private void SettingsTabControl_SelectionChanged(object sender, SelectionChangedEventArgs e)

@@ -797,5 +797,7 @@
   "RDua_7": "Ya Tuhanku, lapangkanlah dadaku dan mudahkanlah urusanku.",
   "RDua_8": "Ya Allah, jadikanlah aku termasuk orang-orang yang bertobat dan orang-orang yang menyucikan diri.",
   "RDua_9": "Ya Tuhan kami, anugerahkanlah kepada kami pasangan dan keturunan sebagai penyejuk hati, dan jadikanlah kami pemimpin bagi orang-orang yang bertakwa.",
-  "RDua_10": "Ya Allah, janganlah Engkau menghukumku karena perbuatan orang-orang bodoh di antara kami."
+  "RDua_10": "Ya Allah, janganlah Engkau menghukumku karena perbuatan orang-orang bodoh di antara kami.",
+  "S_LogsTitle": "Log diagnostik",
+  "S_LogsDesc": "Jika terjadi masalah, pilih log, salin, lalu kirim ke pengembang."
 }

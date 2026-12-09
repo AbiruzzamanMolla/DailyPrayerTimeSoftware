@@ -797,5 +797,7 @@
   "RDua_7": "My Lord, expand my chest and make my task easy.",
   "RDua_8": "O Allah, make me among those who repent and purify themselves.",
   "RDua_9": "Our Lord, grant us spouses and offspring who will be the comfort of our eyes, and make us leaders of the righteous.",
-  "RDua_10": "O Allah, do not hold me accountable for what the foolish among me have done."
+  "RDua_10": "O Allah, do not hold me accountable for what the foolish among me have done.",
+  "S_LogsTitle": "Diagnostic logs",
+  "S_LogsDesc": "If something goes wrong, choose a log, then copy it and send it to the developer."
 }

@@ -1,0 +1,75 @@
+{
+  "title": "Daily Prayer Timer guide",
+  "intro": "Assalamu alaikum. This guide explains each part of the app and the settings that control it.",
+  "sections": [
+    {
+      "title": "Prayer times",
+      "items": [
+        { "term": "Location", "text": "Search for your city in Settings > Prayer Times, or type the latitude and longitude yourself. All times are calculated from these coordinates." },
+        { "term": "Calculation method", "text": "Pick the method your local mosque or country follows (Karachi, Muslim World League, Umm al-Qura, ISNA and others). Manual lets you set your own Fajr and Isha angles." },
+        { "term": "Asr school", "text": "Hanafi starts Asr when a shadow is twice an object's length; the standard (Shafi'i, Maliki, Hanbali) opinion starts it at once its length." },
+        { "term": "Adjustments", "text": "Shift the Hijri date by up to two days to match the local moon sighting, and add or subtract minutes from Suhur and Iftar." },
+        { "term": "Jamaat times", "text": "Enter your mosque's congregation times. Reminders and the deed tracker use them." }
+      ]
+    },
+    {
+      "title": "Adhan and reminders",
+      "items": [
+        { "term": "Adhan", "text": "Turn the Adhan on or off for each prayer and for Tahajjud, choose a recitation or your own audio file, and set the volume." },
+        { "term": "Before and after jamaat", "text": "A countdown window (or full screen) appears a set number of minutes before jamaat. You can close it with Esc if you allowed that in Settings." },
+        { "term": "Ending soon", "text": "A notification warns you shortly before a prayer's time ends." },
+        { "term": "Dhikr and durood", "text": "Optional reminders play a short dhikr or durood at the interval you choose." },
+        { "term": "Do not disturb", "text": "Pause sounds and popups for a while from the tray menu, for example during a meeting." }
+      ]
+    },
+    {
+      "title": "Tracker",
+      "items": [
+        { "term": "Daily deeds", "text": "Tick the fard, sunnah, witr and nafl prayers and your morning and evening adhkar. A fard prayer left unticked after its time ends is counted as missed (qadha)." },
+        { "term": "Popups", "text": "After jamaat the app asks which parts of the prayer you completed, and at night it shows a short summary of the day. Choose Later to skip without saving." },
+        { "term": "Weekly, monthly and yearly", "text": "See your progress over time. The Card button creates a shareable image of your monthly summary." },
+        { "term": "Backup and cloud sync", "text": "Export or restore your data, schedule automatic backups, or sign in with Google to sync your tracker, tasbih, Ramadan and cycle data." },
+        { "term": "Leaderboard", "text": "Optional and off by default. If you join, your monthly totals are shown with your name or anonymously." }
+      ]
+    },
+    {
+      "title": "Library",
+      "items": [
+        { "term": "Quran", "text": "Search surahs by name or number and read with a translation in your language. Continue reading opens the last verse you read. You can change the text size, copy a verse with its reference and show footnotes." },
+        { "term": "Hadith and adhkar", "text": "Browse by topic or search. Each card shows the hadith, its grade and source, and can be expanded for the full text and explanation." },
+        { "term": "Sources", "text": "Translations come from QuranEnc.com and HadeethEnc.com and work offline." }
+      ]
+    },
+    {
+      "title": "Tasbih, Qibla, Ramadan and calendar",
+      "items": [
+        { "term": "Tasbih", "text": "Count dhikr with a click or the space bar, set a target, and listen to the dhikr. Daily totals are saved to the tracker." },
+        { "term": "Qibla", "text": "Shows the direction of the Kaaba from your location in degrees from north. Line it up with a physical compass." },
+        { "term": "Ramadan", "text": "Shows the Ramadan day or the days until Ramadan, a daily dua, a preparation checklist, and an optional Eid takbeer reminder." },
+        { "term": "Calendar", "text": "A month view with Hijri and Bangla dates and upcoming Islamic days such as Laylat al-Qadr and the Eids." },
+        { "term": "Cycle tracker", "text": "Optional. Tracks the menstrual cycle according to the selected madhab and pauses prayer tracking during the period." }
+      ]
+    },
+    {
+      "title": "Desktop and taskbar",
+      "items": [
+        { "term": "Taskbar timer", "text": "Shows the countdown on the Windows taskbar. Right-click it to move it next to the tray, to the centre or to the left." },
+        { "term": "Floating overlay", "text": "A small always-on-top timer. Drag it anywhere; hover to see the current and next prayer. Click-through mode lets mouse clicks pass through it." },
+        { "term": "Tray menu", "text": "Click the tray icon for a quick view of the times and toggles. The app can start with Windows, minimised to the tray." }
+      ]
+    },
+    {
+      "title": "Language and appearance",
+      "items": [
+        { "term": "Language", "text": "English, Bangla, Arabic, Hindi, Indonesian, Malayalam, Tamil and Telugu. Arabic is shown right to left and Bangla uses Bangla digits." },
+        { "term": "Themes", "text": "Choose a preset or set your own colours, background and font size in Layout & Theme. Zen mode hides everything except the countdown." }
+      ]
+    },
+    {
+      "title": "Privacy",
+      "items": [
+        { "term": "Your data", "text": "Everything is stored on your computer. Cloud sync and the leaderboard are used only if you turn them on. An anonymous install ID is used to count active users; no personal data is sent." }
+      ]
+    }
+  ]
+}

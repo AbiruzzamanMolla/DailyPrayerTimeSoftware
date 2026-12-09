@@ -1,0 +1,75 @@
+{
+  "title": "Panduan Daily Prayer Timer",
+  "intro": "Assalamu'alaikum. Panduan ini menjelaskan setiap bagian aplikasi dan pengaturannya.",
+  "sections": [
+    {
+      "title": "Waktu salat",
+      "items": [
+        { "term": "Lokasi", "text": "Cari kota Anda di Pengaturan > Waktu Salat, atau ketik lintang dan bujur sendiri. Semua waktu dihitung dari koordinat ini." },
+        { "term": "Metode perhitungan", "text": "Pilih metode yang dipakai masjid atau negara Anda (Kemenag/MoRA, Liga Muslim Dunia, Umm al-Qura, ISNA, dan lainnya). Manual memungkinkan Anda mengatur sudut Subuh dan Isya sendiri." },
+        { "term": "Mazhab Asar", "text": "Menurut Hanafi, Asar dimulai saat bayangan dua kali panjang benda; menurut jumhur (Syafi'i, Maliki, Hanbali) saat bayangan sama panjang dengan benda." },
+        { "term": "Penyesuaian", "text": "Geser tanggal Hijriah hingga dua hari agar sesuai dengan rukyat setempat, dan tambah atau kurangi menit untuk sahur dan berbuka." },
+        { "term": "Waktu jamaah", "text": "Masukkan waktu salat berjamaah di masjid Anda. Pengingat dan pelacak amalan menggunakannya." }
+      ]
+    },
+    {
+      "title": "Azan dan pengingat",
+      "items": [
+        { "term": "Azan", "text": "Nyalakan atau matikan azan untuk tiap salat dan tahajud, pilih muazin atau file audio Anda sendiri, dan atur volumenya." },
+        { "term": "Sebelum jamaah", "text": "Jendela hitung mundur (atau layar penuh) muncul beberapa menit sebelum jamaah. Bisa ditutup dengan Esc jika diizinkan di Pengaturan." },
+        { "term": "Waktu hampir habis", "text": "Notifikasi mengingatkan Anda sesaat sebelum waktu salat berakhir." },
+        { "term": "Zikir dan selawat", "text": "Pengingat opsional memutar zikir atau selawat singkat pada interval pilihan Anda." },
+        { "term": "Jangan ganggu", "text": "Hentikan suara dan popup sementara dari menu tray, misalnya saat rapat." }
+      ]
+    },
+    {
+      "title": "Pelacak",
+      "items": [
+        { "term": "Amalan harian", "text": "Centang salat fardu, sunah, witir, dan nafilah serta zikir pagi dan petang. Salat fardu yang belum dicentang setelah waktunya habis dihitung terlewat (qada)." },
+        { "term": "Popup", "text": "Setelah jamaah, aplikasi menanyakan bagian salat yang sudah Anda kerjakan, dan pada malam hari menampilkan ringkasan singkat. Pilih Nanti untuk melewati tanpa menyimpan." },
+        { "term": "Mingguan, bulanan, dan tahunan", "text": "Lihat perkembangan Anda dari waktu ke waktu. Tombol Kartu membuat gambar ringkasan bulanan yang bisa dibagikan." },
+        { "term": "Cadangan dan sinkronisasi", "text": "Ekspor atau pulihkan data, jadwalkan cadangan otomatis, atau masuk dengan Google untuk menyinkronkan data pelacak, tasbih, Ramadan, dan siklus." },
+        { "term": "Papan peringkat", "text": "Opsional dan nonaktif secara bawaan. Jika ikut, total bulanan Anda tampil dengan nama Anda atau secara anonim." }
+      ]
+    },
+    {
+      "title": "Pustaka",
+      "items": [
+        { "term": "Al-Qur'an", "text": "Cari surah berdasarkan nama atau nomor dan baca dengan terjemahan dalam bahasa Anda. Lanjutkan membaca membuka ayat terakhir yang Anda baca. Anda bisa mengubah ukuran teks, menyalin ayat beserta rujukannya, dan menampilkan catatan kaki." },
+        { "term": "Hadis dan zikir", "text": "Telusuri menurut topik atau cari. Setiap kartu menampilkan hadis, derajat, dan sumbernya, dan bisa dibuka untuk teks lengkap serta penjelasannya." },
+        { "term": "Sumber", "text": "Terjemahan berasal dari QuranEnc.com dan HadeethEnc.com dan bisa dipakai tanpa internet." }
+      ]
+    },
+    {
+      "title": "Tasbih, kiblat, Ramadan, dan kalender",
+      "items": [
+        { "term": "Tasbih", "text": "Hitung zikir dengan klik atau tombol spasi, tentukan target, dan dengarkan zikirnya. Total harian disimpan ke pelacak." },
+        { "term": "Kiblat", "text": "Menampilkan arah Ka'bah dari lokasi Anda dalam derajat dari utara. Cocokkan dengan kompas." },
+        { "term": "Ramadan", "text": "Menampilkan hari Ramadan atau sisa hari menuju Ramadan, doa harian, daftar persiapan, dan pengingat takbir Id opsional." },
+        { "term": "Kalender", "text": "Tampilan bulanan dengan tanggal Hijriah dan Bangla serta hari-hari Islam mendatang seperti Lailatul Qadar dan kedua hari raya." },
+        { "term": "Pelacak siklus", "text": "Opsional. Melacak siklus haid sesuai mazhab yang dipilih dan menghentikan pelacakan salat selama masa haid." }
+      ]
+    },
+    {
+      "title": "Desktop dan taskbar",
+      "items": [
+        { "term": "Timer taskbar", "text": "Menampilkan hitung mundur di taskbar Windows. Klik kanan untuk memindahkannya ke dekat tray, ke tengah, atau ke kiri." },
+        { "term": "Overlay mengambang", "text": "Timer kecil yang selalu di atas. Seret ke mana saja; arahkan mouse untuk melihat salat saat ini dan berikutnya. Mode tembus klik membuat klik mouse melewatinya." },
+        { "term": "Menu tray", "text": "Klik ikon tray untuk melihat waktu dan pengaturan cepat. Aplikasi dapat berjalan saat Windows dimulai, diperkecil ke tray." }
+      ]
+    },
+    {
+      "title": "Bahasa dan tampilan",
+      "items": [
+        { "term": "Bahasa", "text": "Inggris, Bangla, Arab, Hindi, Indonesia, Malayalam, Tamil, dan Telugu. Bahasa Arab ditampilkan dari kanan ke kiri." },
+        { "term": "Tema", "text": "Pilih preset atau atur warna, latar, dan ukuran huruf sendiri di Tata Letak & Tema. Mode Zen menyembunyikan semuanya kecuali hitung mundur." }
+      ]
+    },
+    {
+      "title": "Privasi",
+      "items": [
+        { "term": "Data Anda", "text": "Semua tersimpan di komputer Anda. Sinkronisasi cloud dan papan peringkat hanya dipakai jika Anda mengaktifkannya. ID instalasi anonim dipakai untuk menghitung pengguna aktif; tidak ada data pribadi yang dikirim." }
+      ]
+    }
+  ]
+}
